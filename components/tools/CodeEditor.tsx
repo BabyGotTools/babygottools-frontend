@@ -40,7 +40,7 @@ export default function CodeEditor({
 
   return (
     <div className="flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-2xl relative">
-      <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between gap-2">
+      <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <div className="flex items-center gap-space-sm min-w-0">
           <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
             <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
@@ -97,7 +97,7 @@ export default function CodeEditor({
       </div>
 
       {footerSlot !== undefined && (
-        <div className="bg-surface-container-low px-space-md py-2 flex items-center justify-between gap-2 text-label-mono-xs font-label-mono-xs text-on-surface-variant">
+        <div className="bg-surface-container-low px-space-md py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-label-mono-xs font-label-mono-xs text-on-surface-variant">
           {footerSlot}
         </div>
       )}

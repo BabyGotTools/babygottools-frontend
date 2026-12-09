@@ -1,6 +1,6 @@
 ﻿"use client";
 
-/** Password Generator â€” CSPRNG passwords & diceware-style passphrases. */
+/** Password Generator — CSPRNG passwords & diceware-style passphrases. */
 
 import { useCallback, useEffect, useState } from "react";
 import Icon from "@/components/common/Icon";
@@ -92,14 +92,14 @@ function generatePassword(opts: PasswordOptions): string {
   if (opts.excludeAmbiguous) pool = [...pool].filter((c) => !AMBIGUOUS.has(c)).join("");
 
   // Guarantee at least one char from each selected set, then fill the rest
-  // uniformly from the merged pool (unbiased â€” positions are shuffled later).
+  // uniformly from the merged pool (unbiased — positions are shuffled later).
   const chars: string[] = sets.map((set) => {
     const filtered = opts.excludeAmbiguous ? [...set].filter((c) => !AMBIGUOUS.has(c)).join("") : set;
     return pickChar(filtered.length > 0 ? filtered : set);
   });
   while (chars.length < opts.length) chars.push(pickChar(pool));
 
-  // Fisherâ€“Yates with CSPRNG for uniform shuffling.
+  // Fisher–Yates with CSPRNG for uniform shuffling.
   for (let i = chars.length - 1; i > 0; i--) {
     const j = rejectionSample(i + 1);
     [chars[i], chars[j]] = [chars[j], chars[i]];
@@ -252,7 +252,7 @@ export function PasswordGeneratorWorkspace() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-space-md mb-space-lg">
         {/* output list */}
         <div className="flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-2xl">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
@@ -276,7 +276,7 @@ export function PasswordGeneratorWorkspace() {
             ) : output.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center gap-2">
                 <Icon name="password" size={36} className="text-outline-variant" />
-                <p className="text-on-surface-variant font-body-sm text-body-sm">Press Generate â€” results come from the browser's CSPRNG and are never stored.</p>
+                <p className="text-on-surface-variant font-body-sm text-body-sm">Press Generate — results come from the browser's CSPRNG and are never stored.</p>
               </div>
             ) : (
               output.map((pw, i) => (
@@ -290,7 +290,7 @@ export function PasswordGeneratorWorkspace() {
           <div className="bg-surface-container-low px-space-md py-2 flex items-center justify-between flex-wrap gap-1 text-label-mono-xs font-label-mono-xs">
             <div className="flex items-center gap-2 min-w-0 text-secondary">
               <Icon name="enhanced_encryption" size={16} className="flex-shrink-0" />
-              <span className="font-semibold truncate">crypto.getRandomValues() â€¢ never transmitted or logged</span>
+              <span className="font-semibold truncate">crypto.getRandomValues() • never transmitted or logged</span>
             </div>
             <span className="text-on-surface-variant flex-shrink-0">{output.length} results</span>
           </div>
@@ -298,7 +298,7 @@ export function PasswordGeneratorWorkspace() {
 
         {/* entropy meter */}
         <div className="bg-surface-container rounded-xl overflow-hidden shadow-2xl h-fit">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
@@ -312,7 +312,7 @@ export function PasswordGeneratorWorkspace() {
               <div className="flex items-center justify-between mb-1">
                 <span className="font-label-mono-xs font-label-mono-xs text-on-surface-variant uppercase tracking-wide">Strength</span>
                 <span className={`font-label-mono-md font-label-mono-md font-semibold ${strength.color}`}>
-                  {strength.label} â€” {bits} bits
+                  {strength.label} — {bits} bits
                 </span>
               </div>
               <div className="h-2.5 rounded-full bg-surface-container-high overflow-hidden">
@@ -386,7 +386,7 @@ export function PasswordGeneratorWorkspace() {
             </div>
             <div className="flex items-start gap-2 text-label-mono-md font-label-mono-md text-on-surface-variant">
               <Icon name="info" size={16} className="text-tertiary mt-0.5 flex-shrink-0" />
-              <span>Reload the page and everything is gone â€” results exist only in this tab's memory.</span>
+              <span>Reload the page and everything is gone — results exist only in this tab's memory.</span>
             </div>
           </div>
         </div>

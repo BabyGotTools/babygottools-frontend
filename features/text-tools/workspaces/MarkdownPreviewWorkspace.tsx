@@ -1,6 +1,6 @@
 ﻿"use client";
 
-/** Markdown Live Preview â€” GFM render + sanitized sandboxed iframe preview. */
+/** Markdown Live Preview — GFM render + sanitized sandboxed iframe preview. */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Icon from "@/components/common/Icon";
@@ -20,7 +20,7 @@ This is a **live preview**. Edit the left pane and the right pane updates instan
 
 | Feature | Status |
 | --- | --- |
-| Tables | âœ“ |
+| Tables | ✓ |
 | Code | \`inline\` |
 
 > Blockquotes, images and links work too.
@@ -100,7 +100,7 @@ export function MarkdownPreviewWorkspace() {
       </div>
       <button type="button" onClick={() => void render()} disabled={busy} className={`${RIBBON_MAIN_ACTION} ${busy ? "opacity-60" : ""}`}>
         <Icon name={busy ? "progress_activity" : "visibility"} size={16} className={busy ? "animate-spin" : ""} />
-        <span>{busy ? "Renderingâ€¦" : "Re-render"}</span>
+        <span>{busy ? "Rendering…" : "Re-render"}</span>
       </button>
     </div>
   );
@@ -116,10 +116,10 @@ export function MarkdownPreviewWorkspace() {
           onChange={setMarkdown}
           title="Markdown Source"
           chip="GFM"
-          placeholder={"# Start writing markdownâ€¦"}
+          placeholder={"# Start writing markdown…"}
         />
         <div className="flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-2xl relative">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between gap-2">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm min-w-0">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
@@ -158,7 +158,7 @@ export function MarkdownPreviewWorkspace() {
             <div className={`flex items-center gap-2 min-w-0 ${error ? "text-error" : html ? "text-secondary" : "text-on-surface-variant"}`}>
               <Icon name={error ? "close" : html ? "verified" : "hourglass_empty"} size={16} className="flex-shrink-0" />
               <span className="font-semibold truncate">
-                {error ? error.slice(0, 72) : html ? "Rendered & sanitized â€¢ scripts stripped by DOMPurify" : "Awaiting input"}
+                {error ? error.slice(0, 72) : html ? "Rendered & sanitized • scripts stripped by DOMPurify" : "Awaiting input"}
               </span>
             </div>
             <div className="flex items-center gap-3 text-on-surface-variant flex-shrink-0">

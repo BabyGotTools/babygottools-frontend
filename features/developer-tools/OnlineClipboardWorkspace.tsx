@@ -217,7 +217,7 @@ export default function OnlineClipboardWorkspace({ tool }: { tool: DevTool }) {
   }, [tab]);
 
   const ribbon = usePortalRibbon(
-    <div className="mt-space-lg pt-space-md flex items-center gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+    <div className="flex flex-wrap items-center gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
       <span className="text-label-mono-xs font-label-mono-xs text-on-surface-variant">
         Anonymous relay • 6-character CSPRNG code • server shreds messages automatically (no IPs, no accounts)
       </span>

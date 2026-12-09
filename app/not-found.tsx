@@ -4,7 +4,6 @@ import Icon from "@/components/common/Icon";
 export default function NotFound() {
   return (
     <div className="relative w-full overflow-hidden">
-      <div className="absolute -top-40 right-1/4 w-96 h-96 bg-error-container/10 rounded-full blur-3xl pointer-events-none"></div>
       <div className="w-full max-w-7xl mx-auto px-gutter-desktop py-space-xl relative">
         <div className="bg-surface-container rounded-xl p-space-xl shadow-xl text-center max-w-xl mx-auto">
           <div className="w-16 h-16 rounded-xl bg-surface-container-lowest shadow-inner flex items-center justify-center mx-auto mb-space-md">

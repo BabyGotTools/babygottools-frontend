@@ -1,101 +1,57 @@
-"use client";
-
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import EmptyState from "../common/EmptyState";
-import HeroSection from "../home/HeroSection";
-import CategoryNavigation from "../home/CategoryNavigation";
-import PopularTools from "../home/PopularTools";
-import ToolCategorySection from "../home/ToolCategorySection";
-import WhySection from "../home/WhySection";
-import MetricsStrip from "../home/MetricsStrip";
-import MainLayout from "../layout/MainLayout";
-import { hubs, popularTools } from "@/data/tools";
-
-/** Case-insensitive search across tool name, description and category. */
-function matches(query: string, ...texts: string[]) {
-  const q = query.toLowerCase().trim();
-  if (!q) return true;
-  return texts.some((t) => t.toLowerCase().includes(q));
-}
+import Link from "next/link";
+import Icon from "@/components/common/Icon";
+import HeroSection from "@/components/home/HeroSection";
+import PopularTools from "@/components/home/PopularTools";
+import ToolCategorySection from "@/components/home/ToolCategorySection";
+import WhySection from "@/components/home/WhySection";
+import { CATALOG, GROUPS, POPULAR, TOOL_COUNT, byGroup } from "@/lib/catalog";
 
 export default function HomePage() {
-  const [query, setQuery] = useState("");
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({ "cat-dev": false, "cat-pdf": false });
-  const searchRef = useRef<HTMLInputElement | null>(null);
-
-  const focusSearch = useCallback(() => {
-    if (searchRef.current) {
-      searchRef.current.focus();
-      searchRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  }, []);
-
-  /* ⌘K / Ctrl+K focuses the global search (per the reference script) */
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        focusSearch();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [focusSearch]);
-
-  const searching = query.trim().length > 0;
-
-  const filteredHubs = useMemo(
-    () =>
-      hubs
-        .map((hub) => {
-          if (searching) {
-            const visibleTools = [...hub.tools, ...hub.more].filter((t) => matches(query, t.title, t.desc));
-            return { hub, visibleTools, foundAny: visibleTools.length > 0 };
-          }
-          const isExpanded = Boolean(expanded[hub.id]);
-          return {
-            hub,
-            visibleTools: isExpanded ? [...hub.tools, ...hub.more] : hub.tools,
-            foundAny: true,
-          };
-        })
-        .filter((entry) => entry.foundAny),
-    [query, searching, expanded]
-  );
-
-  const filteredPopular = useMemo(
-    () =>
-      searching
-        ? popularTools.filter((t) => matches(query, t.title, t.desc, t.category))
-        : popularTools,
-    [query, searching]
-  );
-
-  const nothingFound = searching && filteredHubs.length === 0 && filteredPopular.length === 0;
-
-  const toggleMore = (id: string) => setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
-
   return (
-    <MainLayout onSearchFocus={focusSearch}>
-      <HeroSection query={query} onQueryChange={setQuery} searchRef={searchRef} />
-      <CategoryNavigation />
+    <>
+      <HeroSection tools={CATALOG} count={TOOL_COUNT} />
+      <PopularTools tools={POPULAR} />
 
-      {filteredPopular.length > 0 && <PopularTools tools={filteredPopular} />}
-
-      {filteredHubs.map(({ hub, visibleTools }) => (
-        <ToolCategorySection
-          key={hub.id}
-          hub={hub}
-          tools={visibleTools}
-          expanded={Boolean(expanded[hub.id])}
-          onToggleMore={() => toggleMore(hub.id)}
-        />
-      ))}
-
-      {nothingFound && <EmptyState query={query.trim()} />}
+      <section id="all-tools" className="wrap pt-24" aria-labelledby="all-tools-h">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4">
+          <h2 id="all-tools-h" className="font-headline-xl text-headline-xl max-w-[16ch]">
+            All {TOOL_COUNT} tools, sorted by what you are working on
+          </h2>
+          <nav className="flex flex-wrap gap-2" aria-label="Jump to a category">
+            {GROUPS.map((g) => (
+              <a key={g.id} href={`#${g.id}`} className="chip">
+                {g.label}
+                <span className="ml-1.5 text-tx-faint">{byGroup(g.id).length}</span>
+              </a>
+            ))}
+          </nav>
+        </div>
+        {GROUPS.map((g) => (
+          <ToolCategorySection key={g.id} group={g} tools={byGroup(g.id)} />
+        ))}
+      </section>
 
       <WhySection />
-      <MetricsStrip />
-    </MainLayout>
+
+      <section className="wrap pt-24" aria-labelledby="close-h">
+        <div className="rounded-[28px] bg-inverse-surface text-inverse-on-surface px-6 py-14 sm:px-12 sm:py-16 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <h2 id="close-h" className="font-headline-xl text-headline-xl max-w-[18ch]">
+            Got a file to fix? Open the tool, drop it in, save the result.
+          </h2>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/tools/merge-pdf" className="btn btn-mint">
+              Merge a PDF
+              <Icon name="arrow_forward" size={18} />
+            </Link>
+            <Link
+              href="/tools/image-compressor"
+              className="btn text-inverse-on-surface shadow-[inset_0_0_0_1px_currentColor] hover:opacity-80"
+            >
+              Compress an image
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

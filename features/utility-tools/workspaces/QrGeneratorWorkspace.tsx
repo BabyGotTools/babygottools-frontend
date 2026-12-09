@@ -1,6 +1,6 @@
 ﻿"use client";
 
-/** QR Code Generator â€” `qrcode` lib, SVG/PNG export, logo overlay, contrast guard. */
+/** QR Code Generator — `qrcode` lib, SVG/PNG export, logo overlay, contrast guard. */
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Icon from "@/components/common/Icon";
@@ -12,10 +12,10 @@ import { useRibbonPortal } from "@/hooks/useRibbonPortal";
 type EcLevel = "L" | "M" | "Q" | "H";
 
 const EC_LABEL: Record<EcLevel, string> = {
-  L: "L â€” 7% recovery",
-  M: "M â€” 15% recovery",
-  Q: "Q â€” 25% recovery",
-  H: "H â€” 30% recovery",
+  L: "L — 7% recovery",
+  M: "M — 15% recovery",
+  Q: "Q — 25% recovery",
+  H: "H — 30% recovery",
 };
 
 /** Relative luminance (WCAG-ish) for the contrast guard. */
@@ -212,7 +212,7 @@ export function QrGeneratorWorkspace() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-space-md mb-space-lg">
         {/* controls */}
         <div className="bg-surface-container rounded-xl overflow-hidden shadow-2xl">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
@@ -271,14 +271,14 @@ export function QrGeneratorWorkspace() {
               <div className="flex items-start gap-2 text-tertiary text-label-mono-md font-label-mono-md">
                 <Icon name="warning" size={16} className="mt-0.5 flex-shrink-0" />
                 <span>
-                  Contrast ratio {contrast.toFixed(1)}:1 is below the 2.5:1 reliability threshold â€” scanners may struggle with this color pair.
+                  Contrast ratio {contrast.toFixed(1)}:1 is below the 2.5:1 reliability threshold — scanners may struggle with this color pair.
                 </span>
               </div>
             )}
             {logoDataUrl && (
               <div className="flex items-center gap-2 text-label-mono-md font-label-mono-md text-on-surface-variant">
                 <Icon name="info" size={16} className="text-tertiary flex-shrink-0" />
-                <span>Logo overlays the center â€” keep EC level at Q or H so the code stays scannable.</span>
+                <span>Logo overlays the center — keep EC level at Q or H so the code stays scannable.</span>
               </div>
             )}
           </div>
@@ -286,7 +286,7 @@ export function QrGeneratorWorkspace() {
 
         {/* output */}
         <div className="flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-2xl">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between gap-2">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm min-w-0">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
@@ -319,23 +319,23 @@ export function QrGeneratorWorkspace() {
                 <p className="text-error font-semibold max-w-xs break-words">{error}</p>
               </div>
             ) : svg ? (
-              <div className="p-3 rounded-xl bg-white shadow-inner max-w-full" style={{ maxWidth: 420 }}>
-                <div ref={canvasHost} className="max-w-full" dangerouslySetInnerHTML={{ __html: svg }} />
+              <div className="p-3 rounded-xl bg-white shadow-inner w-full" style={{ maxWidth: 420 }}>
+                <div ref={canvasHost} className="max-w-full [&_svg]:block [&_svg]:w-full [&_svg]:h-auto" dangerouslySetInnerHTML={{ __html: svg }} />
                 <div className="mt-2 text-center font-label-mono-xs font-label-mono-xs text-on-surface-variant">
-                  {size}Ã—{size}px Â· EC {ecLevel} Â· margin {margin}
+                  {size}×{size}px · EC {ecLevel} · margin {margin}
                 </div>
               </div>
             ) : (
               <div className="flex flex-col items-center justify-center text-center gap-2">
                 <Icon name="qr_code_2" size={36} className="text-outline-variant" />
-                <p className="text-on-surface-variant font-body-sm text-body-sm">Enter a URL or text â€” the QR code renders instantly.</p>
+                <p className="text-on-surface-variant font-body-sm text-body-sm">Enter a URL or text — the QR code renders instantly.</p>
               </div>
             )}
           </div>
           <div className="bg-surface-container-low px-space-md py-2 flex items-center justify-between flex-wrap gap-1 text-label-mono-xs font-label-mono-xs">
             <div className="flex items-center gap-2 min-w-0 text-secondary">
               <Icon name={svg ? "verified" : "hourglass_empty"} size={16} className="flex-shrink-0" />
-              <span className="font-semibold truncate">{svg ? "Generated locally â€¢ no tracking pixels" : "Awaiting content"}</span>
+              <span className="font-semibold truncate">{svg ? "Generated locally • no tracking pixels" : "Awaiting content"}</span>
             </div>
             <div className="flex items-center gap-3 text-on-surface-variant flex-shrink-0">
               {contrast >= 2.5 && <span>contrast {contrast.toFixed(1)}:1</span>}

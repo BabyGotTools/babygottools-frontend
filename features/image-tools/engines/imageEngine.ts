@@ -316,7 +316,7 @@ export async function readExifSummary(file: File): Promise<ExifSummary> {
     if (!parsed || Object.keys(parsed).length === 0) return { hasExif: false, fields: [], gps: false };
     const fields: ExifSummary["fields"] = [];
     let gps = false;
-    for (const [tag, value] of Object.entries(parsed)) {
+    for (const [tag, value] of Object.entries(parsed as Record<string, unknown>)) {
       const lower = tag.toLowerCase();
       if (lower.startsWith("gps")) gps = true;
       if (tag === "ifd0" || tag === "exif" || tag === "gps" || tag === "interop") continue; // block containers

@@ -156,12 +156,10 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/kreuzberg/kreuzberg_wasm_bg.wasm",
+        // The table engine's wasm is served in parts (Cloudflare's 25 MiB
+        // asset limit); see scripts/split-kreuzberg-wasm.mjs.
+        source: "/kreuzberg/kreuzberg_wasm_bg.wasm.:part",
         headers: [
-          {
-            key: "Content-Type",
-            value: "application/wasm",
-          },
           {
             key: "Cache-Control",
             value: "public, max-age=31536000, immutable",

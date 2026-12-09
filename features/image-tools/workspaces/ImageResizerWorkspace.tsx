@@ -1,6 +1,6 @@
 ﻿"use client";
 
-/** Image Resizer & Aspect Ratio workspace â€” precise scaling, batch ZIP. */
+/** Image Resizer & Aspect Ratio workspace — precise scaling, batch ZIP. */
 
 import { useCallback, useEffect, useState } from "react";
 import Icon from "@/components/common/Icon";
@@ -87,8 +87,8 @@ export function ImageResizerWorkspace() {
     if (images.length === 0) return setError("Load at least one image first.");
     const w = width ?? 0;
     const h = height ?? 0;
-    if (!Number.isFinite(w) || !Number.isFinite(h) || w < 1 || h < 1) return setError("Enter target dimensions of at least 1Ã—1 pixels.");
-    if (w > 16384 || h > 16384) return setError("Target dimensions exceed the 16384Ã—16384 canvas limit most browsers enforce.");
+    if (!Number.isFinite(w) || !Number.isFinite(h) || w < 1 || h < 1) return setError("Enter target dimensions of at least 1×1 pixels.");
+    if (w > 16384 || h > 16384) return setError("Target dimensions exceed the 16384×16384 canvas limit most browsers enforce.");
     setBusy(true);
     setError(null);
     setResults([]);
@@ -150,7 +150,7 @@ export function ImageResizerWorkspace() {
       </div>
       <button type="button" onClick={() => void resize()} disabled={busy || loading} className={`${RIBBON_MAIN_ACTION} ${busy || loading ? "opacity-60" : ""}`}>
         <Icon name={busy ? "progress_activity" : "aspect_ratio"} size={16} className={busy ? "animate-spin" : ""} />
-        <span>{busy ? "Resizingâ€¦" : "Resize Images"}</span>
+        <span>{busy ? "Resizing…" : "Resize Images"}</span>
       </button>
     </div>
   );
@@ -182,7 +182,7 @@ export function ImageResizerWorkspace() {
           >
             <Icon name={loading ? "progress_activity" : "cloud_upload"} size={32} className={`mx-auto mb-2 text-secondary ${loading ? "animate-spin" : ""}`} />
             <p className="font-body-md text-body-md text-on-surface font-semibold">Drop images here or click to browse</p>
-            <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">Batch resizing supported â€” processed locally, never uploaded.</p>
+            <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">Batch resizing supported — processed locally, never uploaded.</p>
           </div>
           <input
             id="imgresize-file"
@@ -208,7 +208,7 @@ export function ImageResizerWorkspace() {
                       className="w-full h-16 object-contain rounded"
                     />
                     <div className="font-label-mono-xs font-label-mono-xs text-on-surface-variant truncate text-center" title={img.name}>
-                      {img.width}Ã—{img.height}
+                      {img.width}×{img.height}
                     </div>
                   </div>
                 ))}
@@ -222,7 +222,7 @@ export function ImageResizerWorkspace() {
 
         {/* dimension controls */}
         <div className="bg-surface-container rounded-xl overflow-hidden shadow-2xl">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
@@ -276,7 +276,7 @@ export function ImageResizerWorkspace() {
               <div className="flex items-center gap-2 text-label-mono-md font-label-mono-md text-on-surface-variant">
                 <Icon name="info" size={16} className="text-tertiary flex-shrink-0" />
                 <span>
-                  Original: {images[0].width}Ã—{images[0].height} Â· {bytesToLabel(images[0].size)} Â· aspect {(ratio).toFixed(3)}
+                  Original: {images[0].width}×{images[0].height} · {bytesToLabel(images[0].size)} · aspect {(ratio).toFixed(3)}
                 </span>
               </div>
             )}
@@ -323,7 +323,7 @@ export function ImageResizerWorkspace() {
                     {r.name}
                   </div>
                   <div className="font-label-mono-xs font-label-mono-xs text-on-surface-variant">
-                    {r.from.w}Ã—{r.from.h} â†’ {r.to.w}Ã—{r.to.h} Â· {bytesToLabel(r.size)}
+                    {r.from.w}×{r.from.h} → {r.to.w}×{r.to.h} · {bytesToLabel(r.size)}
                   </div>
                 </div>
                 <button

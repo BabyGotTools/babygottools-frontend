@@ -1,6 +1,6 @@
 ﻿"use client";
 
-/** Image to Data URI / Base64 workspace â€” byte-exact, three snippet styles. */
+/** Image to Data URI / Base64 workspace — byte-exact, three snippet styles. */
 
 import { useCallback, useState } from "react";
 import Icon from "@/components/common/Icon";
@@ -78,7 +78,7 @@ export function ImageDataUriWorkspace() {
       </div>
       <span className="inline-flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-tertiary/10 text-tertiary text-label-mono-md font-label-mono-md">
         <Icon name="verified" size={16} />
-        <span>Byte-exact â€” no re-encoding</span>
+        <span>Byte-exact — no re-encoding</span>
       </span>
     </div>
   );
@@ -96,7 +96,7 @@ export function ImageDataUriWorkspace() {
       >
         {/* left: dropzone + preview */}
         <div className="flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-2xl">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
@@ -131,7 +131,7 @@ export function ImageDataUriWorkspace() {
                   {image.name}
                 </div>
                 <div className="font-label-mono-xs font-label-mono-xs text-on-surface-variant">
-                  {image.width}Ã—{image.height} Â· {bytesToLabel(image.size)}
+                  {image.width}×{image.height} · {bytesToLabel(image.size)}
                 </div>
               </div>
             ) : loading ? (
@@ -140,7 +140,7 @@ export function ImageDataUriWorkspace() {
               <>
                 <Icon name="cloud_upload" size={32} className="mx-auto mb-2 text-secondary" />
                 <p className="font-body-md text-body-md text-on-surface font-semibold">Drop an image here or click to browse</p>
-                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">Small assets (icons, logos) inline best â€” the overhead report tells you.</p>
+                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">Small assets (icons, logos) inline best — the overhead report tells you.</p>
               </>
             )}
           </div>
@@ -159,7 +159,7 @@ export function ImageDataUriWorkspace() {
 
         {/* right: output */}
         <div className="flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-2xl">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between gap-2">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm min-w-0">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
@@ -191,12 +191,12 @@ export function ImageDataUriWorkspace() {
           <div className="bg-surface-container-low px-space-md py-2 flex items-center justify-between flex-wrap gap-1 text-label-mono-xs font-label-mono-xs">
             <div className="flex items-center gap-2 min-w-0 text-secondary">
               <Icon name={dataUri ? "verified" : "hourglass_empty"} size={16} className="flex-shrink-0" />
-              <span className="font-semibold truncate">{dataUri ? "Encoded â€¢ nothing was transmitted" : "Awaiting image"}</span>
+              <span className="font-semibold truncate">{dataUri ? "Encoded • nothing was transmitted" : "Awaiting image"}</span>
             </div>
             {dataUri && image && (
               <div className="flex items-center gap-3 text-on-surface-variant flex-shrink-0">
                 <span>
-                  {bytesToLabel(image.size)} â†’ <span className="text-secondary font-semibold">{bytesToLabel(dataUri.length)}</span>
+                  {bytesToLabel(image.size)} → <span className="text-secondary font-semibold">{bytesToLabel(dataUri.length)}</span>
                 </span>
                 <span className={overhead > 0 ? "text-tertiary" : "text-secondary"}>
                   {overhead >= 0 ? "+" : ""}

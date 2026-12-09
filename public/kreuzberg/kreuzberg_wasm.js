@@ -2171,8 +2171,30 @@ const cachedTextEncoder = new TextEncoder();
 
 let WASM_VECTOR_LEN = 0;
 
-const wasmUrl = new URL('kreuzberg_wasm_bg.wasm', import.meta.url);
-const wasmInstantiated = await WebAssembly.instantiateStreaming(fetch(wasmUrl), __wbg_get_imports());
+// Baby Got Tools: the ~87 MiB module is served in parts because Cloudflare
+// Workers caps a single static asset at 25 MiB. The parts are listed in
+// kreuzberg_wasm_bg.parts.json (scripts/split-kreuzberg-wasm.mjs writes it);
+// they are fetched in parallel and joined before instantiation.
+async function __bgt_load_wasm_bytes() {
+    const manifestUrl = new URL('kreuzberg_wasm_bg.parts.json', import.meta.url);
+    const manifestRes = await fetch(manifestUrl);
+    if (!manifestRes.ok) throw new Error(`Table engine manifest failed to load (${manifestRes.status})`);
+    const manifest = await manifestRes.json();
+    const buffers = await Promise.all(manifest.parts.map(async (name) => {
+        const res = await fetch(new URL(name, import.meta.url));
+        if (!res.ok) throw new Error(`Table engine part ${name} failed to load (${res.status})`);
+        return new Uint8Array(await res.arrayBuffer());
+    }));
+    const bytes = new Uint8Array(manifest.size);
+    let offset = 0;
+    for (const part of buffers) {
+        bytes.set(part, offset);
+        offset += part.byteLength;
+    }
+    if (offset !== manifest.size) throw new Error(`Table engine download was incomplete (${offset} of ${manifest.size} bytes)`);
+    return bytes;
+}
+const wasmInstantiated = await WebAssembly.instantiate(await __bgt_load_wasm_bytes(), __wbg_get_imports());
 const wasmInstance = wasmInstantiated.instance;
 const wasm = wasmInstance.exports;
 wasm.__wbindgen_start();

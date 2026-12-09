@@ -51,7 +51,7 @@ function OutputPane({
 }) {
   return (
     <div className="flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-2xl relative">
-      <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between gap-2">
+      <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <div className="flex items-center gap-space-sm min-w-0">
           <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
             <span className="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
@@ -73,7 +73,7 @@ function OutputPane({
         <div className="bg-surface-container-low px-space-md py-2 flex items-center justify-between flex-wrap gap-1 text-label-mono-xs font-label-mono-xs">
           <div className="flex items-center gap-2 min-w-0 text-secondary">
             <Icon name="verified" size={16} className="flex-shrink-0" />
-            <span className="font-semibold truncate">{output ? "Processed successfully â€¢ 100% Client Memory" : "Awaiting input"}</span>
+            <span className="font-semibold truncate">{output ? "Processed successfully • 100% Client Memory" : "Awaiting input"}</span>
           </div>
           <div className="flex items-center gap-3 text-on-surface-variant flex-shrink-0">
             {stats.map((s) => (
@@ -81,7 +81,7 @@ function OutputPane({
                 {s.label}: <span className="text-secondary font-semibold">{s.value}</span>
               </span>
             ))}
-            <span className="hidden sm:inline">â€¢</span>
+            <span className="hidden sm:inline">•</span>
             <span>{output ? bytesLabel(output) : ""}</span>
           </div>
         </div>
@@ -126,7 +126,7 @@ export function CaseConverterWorkspace() {
           <span>Clear</span>
         </button>
         <span className="hidden sm:inline text-label-mono-xs font-label-mono-xs text-on-surface-variant">
-          Conversion is live â€” pick a style and start typing
+          Conversion is live — pick a style and start typing
         </span>
       </div>
       <button type="button" onClick={process} disabled={input.trim().length === 0} className={`${RIBBON_MAIN_ACTION} ${input.trim().length === 0 ? "opacity-60" : ""}`}>
@@ -146,7 +146,7 @@ export function CaseConverterWorkspace() {
           onChange={setInput}
           title="Input Text"
           chip="ANY CASE"
-          placeholder="Type or paste text â€” the converted output appears live on the right"
+          placeholder="Type or paste text — the converted output appears live on the right"
           minHeight={300}
         />
         <OutputPane
@@ -162,7 +162,7 @@ export function CaseConverterWorkspace() {
               <code>{output}</code>
             </pre>
           ) : (
-            <EmptyOutput icon="match_case" message="Converted text appears here â€” live, as you type." />
+            <EmptyOutput icon="match_case" message="Converted text appears here — live, as you type." />
           )}
         </OutputPane>
       </div>
@@ -217,8 +217,8 @@ export function RemoveDuplicatesWorkspace() {
     { label: "Ignore case", value: ignoreCase, set: setIgnoreCase },
     { label: "Trim whitespace", value: trim, set: setTrim },
     { label: "Remove empty lines", value: removeEmpty, set: setRemoveEmpty },
-    { label: "Sort Aâ†’Z", value: sort, set: setSort },
-    { label: "Sort Zâ†’A", value: sortDesc, set: setSortDesc },
+    { label: "Sort A→Z", value: sort, set: setSort },
+    { label: "Sort Z→A", value: sortDesc, set: setSortDesc },
   ];
 
   const ribbon = (
@@ -275,7 +275,7 @@ export function RemoveDuplicatesWorkspace() {
               <code>{result.output}</code>
             </pre>
           ) : (
-            <EmptyOutput icon="playlist_remove" message="Paste a list on the left â€” duplicates are removed live." />
+            <EmptyOutput icon="playlist_remove" message="Paste a list on the left — duplicates are removed live." />
           )}
         </OutputPane>
       </div>
@@ -283,7 +283,7 @@ export function RemoveDuplicatesWorkspace() {
       {result.stats.original > 0 && result.stats.removed === 0 && (
         <div className="bg-surface-container rounded-xl p-space-md mb-space-lg shadow-md flex items-center gap-2 text-label-mono-md font-label-mono-md text-on-surface-variant">
           <Icon name="info" size={16} className="text-tertiary flex-shrink-0" />
-          <span>No duplicates found in {result.stats.original} lines â€” every line is already unique.</span>
+          <span>No duplicates found in {result.stats.original} lines — every line is already unique.</span>
         </div>
       )}
 
@@ -376,14 +376,14 @@ export function LoremIpsumWorkspace() {
     <>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-space-md mb-space-lg">
         <div className="flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-2xl relative">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
               </span>
               <span className="font-headline-sm text-headline-sm text-on-surface">Generator Controls</span>
             </div>
-            <span className="text-label-mono-xs font-label-mono-xs text-on-surface-variant">Instant â€¢ In-browser</span>
+            <span className="text-label-mono-xs font-label-mono-xs text-on-surface-variant">Instant • In-browser</span>
           </div>
           <div className="bg-surface-container-lowest p-space-md space-y-space-md flex-1">
             <div>
@@ -406,7 +406,7 @@ export function LoremIpsumWorkspace() {
             </div>
             <div>
               <div className="font-label-mono-xs font-label-mono-xs text-on-surface-variant mb-space-xs uppercase tracking-wide">
-                Count â€” max {unit === "paragraphs" ? 50 : unit === "sentences" ? 200 : 5000}
+                Count — max {unit === "paragraphs" ? 50 : unit === "sentences" ? 200 : 5000}
               </div>
               <input
                 type="range"
@@ -421,7 +421,7 @@ export function LoremIpsumWorkspace() {
             </div>
             <label className="flex items-center gap-2 cursor-pointer select-none">
               <input type="checkbox" checked={classicStart} onChange={(e) => setClassicStart(e.target.checked)} className="accent-secondary" />
-              <span className="font-body-md text-body-md text-on-surface">Start with the classic â€œLorem ipsum dolor sit ametâ€¦â€</span>
+              <span className="font-body-md text-body-md text-on-surface">Start with the classic “Lorem ipsum dolor sit amet…”</span>
             </label>
             {error && (
               <div className="flex items-center gap-2 text-error text-label-mono-md font-label-mono-md">
@@ -480,7 +480,7 @@ export function InvisibleCharWorkspace() {
       <div className="bg-surface-container rounded-xl p-space-md mb-space-lg shadow-md">
         <div className="font-headline-sm text-headline-sm text-on-surface mb-space-sm flex items-center gap-2">
           <Icon name="format_shapes" size={18} className="text-secondary" />
-          Invisible Characters â€” click to copy
+          Invisible Characters — click to copy
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-sm">
           {INVISIBLE_CHARS.map((c) => (
@@ -509,7 +509,7 @@ export function InvisibleCharWorkspace() {
           <div className="mt-space-sm flex items-center gap-2 text-secondary text-label-mono-md font-label-mono-md">
             <Icon name="check_circle" size={16} />
             <span>
-              Copied <strong>{copiedChar}</strong> â€” paste it anywhere to use it.
+              Copied <strong>{copiedChar}</strong> — paste it anywhere to use it.
             </span>
           </div>
         )}
@@ -538,7 +538,7 @@ export function InvisibleCharWorkspace() {
           ) : scan.total === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center gap-2">
               <Icon name="check_circle" size={36} className="text-secondary" />
-              <p className="text-on-surface-variant font-body-sm text-body-sm">No tracked invisible characters found â€” this text is clean.</p>
+              <p className="text-on-surface-variant font-body-sm text-body-sm">No tracked invisible characters found — this text is clean.</p>
             </div>
           ) : (
             <div className="space-y-1">
@@ -547,10 +547,10 @@ export function InvisibleCharWorkspace() {
                   <span className="truncate">
                     <strong>{info.name}</strong> <span className="text-on-surface-variant font-label-mono-xs">({info.codepoint})</span>
                   </span>
-                  <span className="text-label-mono-md font-label-mono-md text-error font-semibold">Ã—{count}</span>
+                  <span className="text-label-mono-md font-label-mono-md text-error font-semibold">×{count}</span>
                 </div>
               ))}
-              <p className="pt-space-xs text-on-surface-variant font-body-sm text-body-sm">The cleaned copy (tracked characters removed) is above â€” copy or download it.</p>
+              <p className="pt-space-xs text-on-surface-variant font-body-sm text-body-sm">The cleaned copy (tracked characters removed) is above — copy or download it.</p>
             </div>
           )}
         </OutputPane>

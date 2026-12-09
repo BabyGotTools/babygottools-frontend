@@ -8,8 +8,8 @@ import type { DevTool } from "@/data/devToolTypes";
 /**
  * Maps a tool slug to its lazily-bundled workspace (same pattern as the PDF
  * loader). Every workspace pulls its own engines (Parsimmon, jsquash WASM,
- * marked, highlight.jsâ€¦), so `/tools/[slug]` ships only the code the opened
- * tool actually runs â€” the hero, capabilities, related tools and FAQs stay
+ * marked, highlight.js…), so `/tools/[slug]` ships only the code the opened
+ * tool actually runs — the hero, capabilities, related tools and FAQs stay
  * server-rendered for crawlers.
  */
 
@@ -298,7 +298,7 @@ function WorkspaceSkeleton() {
       <div className="lg:col-span-5 flex flex-col gap-space-sm">
         <div className="h-72 rounded-xl bg-surface-container-low" />
       </div>
-      <span className="sr-only">Loading workspaceâ€¦</span>
+      <span className="sr-only">Loading workspace…</span>
     </div>
   );
 }

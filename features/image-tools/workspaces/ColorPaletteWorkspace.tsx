@@ -1,6 +1,6 @@
 ﻿"use client";
 
-/** Color Palette Extractor workspace â€” median-cut quantization + exports. */
+/** Color Palette Extractor workspace — median-cut quantization + exports. */
 
 import { useCallback, useState } from "react";
 import Icon from "@/components/common/Icon";
@@ -103,7 +103,7 @@ export function ColorPaletteWorkspace() {
         {/* left: image + swatches */}
         <div className="flex flex-col gap-space-md">
           <div className="bg-surface-container rounded-xl overflow-hidden shadow-2xl">
-            <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between">
+            <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
               <div className="flex items-center gap-space-sm">
                 <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
                   <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
@@ -133,7 +133,7 @@ export function ColorPaletteWorkspace() {
                     {image.name}
                   </div>
                   <div className="font-label-mono-xs font-label-mono-xs text-on-surface-variant">
-                    {image.width}Ã—{image.height}
+                    {image.width}×{image.height}
                   </div>
                 </div>
               ) : loading ? (
@@ -181,7 +181,7 @@ export function ColorPaletteWorkspace() {
                       <div className="min-w-0 flex-1">
                         <div className="font-label-mono-md font-label-mono-md text-on-surface font-semibold">{c.hex.toUpperCase()}</div>
                         <div className="font-label-mono-xs font-label-mono-xs text-on-surface-variant truncate">
-                          rgb({c.r}, {c.g}, {c.b}) Â· hsl({hsl.h}, {hsl.s}%, {hsl.l}%)
+                          rgb({c.r}, {c.g}, {c.b}) · hsl({hsl.h}, {hsl.s}%, {hsl.l}%)
                         </div>
                       </div>
                       <span className="font-label-mono-xs font-label-mono-xs text-on-surface-variant flex-shrink-0">{Math.round(c.share * 100)}%</span>
@@ -196,7 +196,7 @@ export function ColorPaletteWorkspace() {
 
         {/* right: exports */}
         <div className="bg-surface-container rounded-xl overflow-hidden shadow-2xl h-fit">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between gap-2">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm min-w-0">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
@@ -212,7 +212,7 @@ export function ColorPaletteWorkspace() {
             {palette.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center gap-2">
                 <Icon name="palette" size={36} className="text-outline-variant" />
-                <p className="text-on-surface-variant font-body-sm text-body-sm">Load an image to extract its palette â€” HEX, RGB and HSL with share stats.</p>
+                <p className="text-on-surface-variant font-body-sm text-body-sm">Load an image to extract its palette — HEX, RGB and HSL with share stats.</p>
               </div>
             ) : (
               <>

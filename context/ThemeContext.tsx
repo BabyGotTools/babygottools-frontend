@@ -15,10 +15,10 @@ interface ThemeContextValue {
 /**
  * Theme context — controls the .dark/.light class on <html>.
  * The initial class is applied by the inline script in the root layout
- * (localStorage → system preference → dark fallback) to prevent flashing.
+ * (localStorage → system preference → light fallback) to prevent flashing.
  */
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "dark",
+  theme: "light",
   setTheme: () => {},
   toggle: () => {},
 });
@@ -28,8 +28,8 @@ function resolveTheme(): Theme {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  // `dark` matches the SSR default (<html class="dark">); synced after hydration.
-  const [theme, setThemeState] = useState<Theme>("dark");
+  // `light` matches the SSR default (<html class="light">); synced after hydration.
+  const [theme, setThemeState] = useState<Theme>("light");
 
   /* Pick up the theme the pre-paint script already applied — no DOM write needed. */
   useEffect(() => {

@@ -1,14 +1,18 @@
 import { ImageResponse } from "next/og";
+import { TOOL_COUNT } from "@/lib/catalog";
 
 /**
- * Default Open Graph image for routes that don't specify a page-specific one
- * (tool and hub pages set their own title/description but reuse this image
- * automatically via Next's metadata file convention). Rendered at build time
- * with the same palette as styles/themes.css — no external assets or fonts.
+ * Default share image (tool and hub pages reuse it through Next's metadata
+ * file convention). Same palette as styles/themes.css: white, ink and mint.
  */
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Baby Got Tools — free, browser-based online tools";
+export const alt = "Baby Got Tools — free PDF, image and text tools that keep your files on your device";
+
+const INK = "#232323";
+const MINT = "#a1ffcb";
+const MINT_INK = "#0b3d2a";
+const GREY = "#50504e";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -19,101 +23,52 @@ export default function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "#0f131d",
-          color: "#dfe2f1",
-          position: "relative",
+          justifyContent: "space-between",
+          background: "#ffffff",
+          color: INK,
+          padding: "72px 80px",
         }}
       >
-        {/* Accent glow */}
-        <div
-          style={{
-            position: "absolute",
-            top: -180,
-            right: -140,
-            width: 620,
-            height: 620,
-            borderRadius: 9999,
-            background: "radial-gradient(circle, rgba(93,230,255,0.14) 0%, rgba(93,230,255,0) 70%)",
-            display: "flex",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            bottom: -220,
-            left: -120,
-            width: 680,
-            height: 680,
-            borderRadius: 9999,
-            background: "radial-gradient(circle, rgba(208,188,255,0.12) 0%, rgba(208,188,255,0) 70%)",
-            display: "flex",
-          }}
-        />
-
-        {/* Logo chip — pure CSS diamond (no font dependency) */}
-        <div
-          style={{
-            display: "flex",
-            width: 92,
-            height: 92,
-            borderRadius: 24,
-            background: "#171b26",
-            border: "2px solid #262a35",
-            alignItems: "center",
-            justifyContent: "center",
-            marginBottom: 40,
-          }}
-        >
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <div
             style={{
               display: "flex",
-              width: 34,
-              height: 34,
-              background: "#5de6ff",
-              borderRadius: 4,
-              transform: "rotate(45deg)",
+              width: 64,
+              height: 64,
+              borderRadius: 18,
+              background: MINT,
+              color: MINT_INK,
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 42,
+              fontWeight: 700,
+              paddingBottom: 6,
             }}
-          />
+          >
+            b
+          </div>
+          <div style={{ display: "flex", fontSize: 36, letterSpacing: -1 }}>Baby Got Tools</div>
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            fontSize: 68,
-            fontWeight: 700,
-            color: "#dfe2f1",
-            letterSpacing: -2,
-          }}
-        >
-          Baby Got Tools
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", fontSize: 76, lineHeight: 1.04, letterSpacing: -3, maxWidth: 940 }}>
+            PDF, image and text tools that keep your files on your device.
+          </div>
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            fontSize: 32,
-            color: "#cbc3d7",
-            marginTop: 18,
-          }}
-        >
-          Every Tool You Need. All in One Place.
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            marginTop: 46,
-            padding: "12px 28px",
-            borderRadius: 9999,
-            border: "1px solid #494454",
-            background: "#1c1f2a",
-            color: "#5de6ff",
-            fontSize: 24,
-          }}
-        >
-          free · browser-based · zero uploads
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 28, color: GREY }}>
+          <div
+            style={{
+              display: "flex",
+              padding: "10px 22px",
+              borderRadius: 9999,
+              background: MINT,
+              color: MINT_INK,
+            }}
+          >
+            {TOOL_COUNT} free tools
+          </div>
+          <div style={{ display: "flex" }}>Nothing uploaded · No account</div>
         </div>
       </div>
     ),

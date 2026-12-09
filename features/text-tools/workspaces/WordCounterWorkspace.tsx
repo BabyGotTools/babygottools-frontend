@@ -1,6 +1,6 @@
 ﻿"use client";
 
-/** Word & Character Counter workspace â€” live statistics dashboard. */
+/** Word & Character Counter workspace — live statistics dashboard. */
 
 import { useMemo, useState } from "react";
 import Icon from "@/components/common/Icon";
@@ -32,7 +32,7 @@ export default function WordCounterWorkspace() {
           type="button"
           onClick={() =>
             setInput(
-              "Paste an essay, blog post or product description here. The counter updates every stat instantly â€” characters, words, sentences, reading time and keyword density."
+              "Paste an essay, blog post or product description here. The counter updates every stat instantly — characters, words, sentences, reading time and keyword density."
             )
           }
           className={RIBBON_BTN}
@@ -47,7 +47,7 @@ export default function WordCounterWorkspace() {
       </div>
       <span className="inline-flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-secondary/10 text-secondary text-label-mono-md font-label-mono-md">
         <Icon name="bolt" size={16} />
-        <span>Live â€” updates as you type</span>
+        <span>Live — updates as you type</span>
       </span>
     </div>
   );
@@ -71,12 +71,12 @@ export default function WordCounterWorkspace() {
           onChange={setInput}
           title="Your Text"
           chip="LIVE STATS"
-          placeholder="Type or paste text â€” every stat updates instantly"
+          placeholder="Type or paste text — every stat updates instantly"
         />
 
         {/* Stats dashboard */}
         <div className="flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-2xl relative">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
@@ -150,7 +150,7 @@ export default function WordCounterWorkspace() {
                             <div className="h-full rounded-full bg-secondary/70" style={{ width: `${Math.min(100, k.density * 8)}%` }} />
                           </div>
                           <span className="font-label-mono-xs font-label-mono-xs text-on-surface-variant whitespace-nowrap">
-                            {k.count}Ã— Â· {k.density}%
+                            {k.count}× · {k.density}%
                           </span>
                         </div>
                       ))}
@@ -163,7 +163,7 @@ export default function WordCounterWorkspace() {
           <div className="bg-surface-container-low px-space-md py-2 flex items-center justify-between flex-wrap gap-1 text-label-mono-xs font-label-mono-xs">
             <div className="flex items-center gap-2 min-w-0 text-secondary">
               <Icon name="verified" size={16} className="flex-shrink-0" />
-              <span className="font-semibold truncate">{input ? "Computed locally â€¢ nothing is transmitted" : "Awaiting input"}</span>
+              <span className="font-semibold truncate">{input ? "Computed locally • nothing is transmitted" : "Awaiting input"}</span>
             </div>
             <div className="flex items-center gap-2 flex-shrink-0">
               <CopyButton

@@ -121,7 +121,7 @@ export const devTools: DevTool[] = tools([
         title: "Web Worker Execution",
         icon: "speed",
         iconTone: "secondary",
-        desc: "Parsing executes in background threads. Large payloads up to 100MB format seamlessly without freezing your browser interface.",
+        desc: "Parsing executes in background threads. Files up to 100 MB format without freezing the page.",
         metaLabel: "Async Parsing",
         metaValue: "Active",
         metaTone: "secondary",

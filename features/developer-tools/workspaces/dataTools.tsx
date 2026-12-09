@@ -252,7 +252,7 @@ export function HtmlViewerWorkspace() {
   const slot = mounted ? document.getElementById("tool-ribbon-slot") : null;
 
   const ribbon = (
-    <div className="mt-space-lg pt-space-md flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+    <div className="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
       <div className="flex flex-wrap items-center gap-space-xs">
         <button type="button" onClick={() => setInput(sampleHtml)} className={RIBBON_BTN}>
           <Icon name="terminal" size={16} />
@@ -349,7 +349,7 @@ export function HtmlViewerWorkspace() {
               </pre>
             )}
           </div>
-          <div className="bg-surface-container-low px-space-md py-2 flex items-center justify-between text-label-mono-xs font-label-mono-xs text-on-surface-variant">
+          <div className="bg-surface-container-low px-space-md py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-label-mono-xs font-label-mono-xs text-on-surface-variant">
             <span className="flex items-center gap-2">
               <Icon name="shield" size={16} className="text-tertiary" />
               <span className="font-semibold text-tertiary">Scripts never execute on this page</span>

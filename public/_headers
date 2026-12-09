@@ -1,0 +1,5 @@
+# Cloudflare static-asset headers (applied to files served from public/).
+# The PDF-to-Excel table engine is ~87 MiB, split into parts that never change
+# for a given version, so browsers keep them for a year.
+/kreuzberg/kreuzberg_wasm_bg.wasm.*
+  Cache-Control: public, max-age=31536000, immutable

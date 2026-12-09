@@ -60,7 +60,7 @@ export function JwtWorkspace() {
   }, [decoded, tab]);
 
   const ribbon = (
-    <div className="mt-space-lg pt-space-md flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+    <div className="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
       <div className="flex flex-wrap items-center gap-space-xs">
         <button type="button" onClick={() => setToken(sampleJwt)} className={RIBBON_BTN}>
           <Icon name="terminal" size={16} />
@@ -232,7 +232,7 @@ export function EncryptWorkspace() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-space-md mb-space-lg">
         <CodeEditor value={plaintext} onChange={setPlaintext} title="Plaintext / Envelope" chip="AES-256-GCM BGT-1" placeholder="Plaintext to encrypt, or a BGT1 envelope to decrypt" minHeight={200} />
         <div className="flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-2xl relative">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center">
                 <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
@@ -303,7 +303,7 @@ export function EncryptWorkspace() {
               <span className="text-on-surface-variant">Results appear here — wrong passwords fail loudly (authenticated encryption).</span>
             )}
           </div>
-          <div className="bg-surface-container-low px-space-md py-2 flex items-center justify-between text-label-mono-xs font-label-mono-xs text-on-surface-variant">
+          <div className="bg-surface-container-low px-space-md py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-label-mono-xs font-label-mono-xs text-on-surface-variant">
             <span className="flex items-center gap-2 text-tertiary">
               <Icon name="shield" size={16} />
               <span className="font-semibold">Zero-knowledge: password &amp; plaintext never leave this tab</span>
@@ -313,7 +313,7 @@ export function EncryptWorkspace() {
         </div>
       </div>
       {usePortalRibbon(
-        <div className="mt-space-lg pt-space-md flex items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+        <div className="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
           <span className="text-label-mono-xs font-label-mono-xs text-on-surface-variant">
             Format: BGT1.&lt;salt b64&gt;.&lt;iv b64&gt;.&lt;ciphertext b64&gt; — portable between devices.
           </span>
@@ -406,7 +406,7 @@ export function TokenWorkspace() {
         </div>
       </div>
       {usePortalRibbon(
-        <div className="mt-space-lg pt-space-md flex items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+        <div className="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
           <span className="text-label-mono-xs font-label-mono-xs text-on-surface-variant">crypto.getRandomValues() only — Math.random() is never used.</span>
         </div>
       )}
@@ -504,7 +504,7 @@ export function UuidWorkspace() {
         </div>
       </div>
       {usePortalRibbon(
-        <div className="mt-space-lg pt-space-md flex items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+        <div className="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
           <span className="text-label-mono-xs font-label-mono-xs text-on-surface-variant">v4 = random • v7 = 48-bit ms timestamp + random tail (RFC 9562) • NanoID = 64-char alphabet</span>
         </div>
       )}
@@ -570,7 +570,7 @@ export function UuidV7Workspace() {
         </div>
       </div>
       {usePortalRibbon(
-        <div className="mt-space-lg pt-space-md flex items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+        <div className="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
           <span className="text-label-mono-xs font-label-mono-xs text-on-surface-variant">48-bit millisecond timestamp keeps B-Tree inserts sequential — no random page splits.</span>
         </div>
       )}

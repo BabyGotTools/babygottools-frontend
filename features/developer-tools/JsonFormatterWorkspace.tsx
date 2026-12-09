@@ -224,7 +224,7 @@ export default function JsonFormatterWorkspace({ tool }: JsonFormatterWorkspaceP
   ];
 
   const ribbon = (
-    <div className="mt-space-lg pt-space-md flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+    <div className="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
       <div className="flex flex-wrap items-center gap-space-xs">
         <button type="button" onClick={handleSample} className={RIBBON_BTN}>
           <Icon name="terminal" size={16} />
@@ -278,21 +278,21 @@ export default function JsonFormatterWorkspace({ tool }: JsonFormatterWorkspaceP
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-space-md mb-space-lg">
         {/* LEFT PANE: raw input editor */}
         <div className="flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-2xl relative">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between gap-2">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm min-w-0">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
               </span>
-              <span className="font-headline-sm text-headline-sm text-on-surface">Input Editor</span>
+              <span className="font-headline-sm text-headline-sm text-on-surface whitespace-nowrap">Input Editor</span>
               <span className="text-label-mono-xs font-label-mono-xs px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant flex-shrink-0">
                 RAW JSON
               </span>
             </div>
             <div className="flex items-center gap-space-sm text-label-mono-xs font-label-mono-xs text-on-surface-variant flex-shrink-0">
-              <span>
+              <span className="hidden sm:inline">
                 Lines: {lineNumberCapped(caret.line, input)} • Col: {caret.col}
               </span>
-              <span className="w-1 h-1 rounded-full bg-surface-container-highest"></span>
+              <span className="hidden sm:inline w-1 h-1 rounded-full bg-surface-container-highest"></span>
               <span>{input ? bytesLabel(input) : "0 B"}</span>
               <span
                 className={`inline-flex items-center gap-1 px-2 py-0.5 rounded ${
@@ -337,7 +337,7 @@ export default function JsonFormatterWorkspace({ tool }: JsonFormatterWorkspaceP
           </div>
 
           {/* Input footer micro-actions */}
-          <div className="bg-surface-container-low px-space-md py-2 flex items-center justify-between gap-2 text-label-mono-xs font-label-mono-xs text-on-surface-variant">
+          <div className="bg-surface-container-low px-space-md py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-label-mono-xs font-label-mono-xs text-on-surface-variant">
             <button
               type="button"
               onClick={() => void handlePaste()}
@@ -348,7 +348,7 @@ export default function JsonFormatterWorkspace({ tool }: JsonFormatterWorkspaceP
             </button>
             <div className="flex items-center gap-2 min-w-0 justify-end">
               {repairNote && <span className="text-primary truncate hidden md:inline">{repairNote}</span>}
-              <span className="text-outline-variant flex-shrink-0">Auto-detecting encoding:</span>
+              <span className="text-outline-variant flex-shrink-0 hidden sm:inline">Auto-detecting encoding:</span>
               <span className="text-on-surface">UTF-8</span>
             </div>
           </div>

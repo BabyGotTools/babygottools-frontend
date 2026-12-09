@@ -31,8 +31,6 @@ export default function PdfToolShell({ tool, children }: PdfToolShellProps) {
         <JsonLdScript key={i} node={node} />
       ))}
 
-      <div className="absolute -top-40 right-1/4 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-20 -left-20 w-80 h-80 bg-secondary/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="w-full max-w-7xl mx-auto px-gutter-desktop py-space-lg flex flex-col gap-space-lg relative">
         {/* Top breadcrumb & status telemetry */}
@@ -40,7 +38,6 @@ export default function PdfToolShell({ tool, children }: PdfToolShellProps) {
           <Breadcrumbs current={title} variant="pdf" />
           <div className="flex items-center gap-2 text-label-sm font-label-sm">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed/40 text-tertiary">
-              <span className="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse" />
               WASM SANDBOX READY
             </span>
             <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-mono-xs font-label-mono-xs">

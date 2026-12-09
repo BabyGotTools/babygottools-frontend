@@ -1,6 +1,6 @@
 ﻿"use client";
 
-/** Image Compressor workspace â€” canvas + WASM (WebP/AVIF) encoding, batch ZIP. */
+/** Image Compressor workspace — canvas + WASM (WebP/AVIF) encoding, batch ZIP. */
 
 import { useCallback, useState } from "react";
 import Icon from "@/components/common/Icon";
@@ -139,7 +139,7 @@ export function ImageCompressorWorkspace() {
       </div>
       <button type="button" onClick={() => void compress()} disabled={busy || loading} className={`${RIBBON_MAIN_ACTION} ${busy || loading ? "opacity-60" : ""}`}>
         <Icon name={busy ? "progress_activity" : "compress"} size={16} className={busy ? "animate-spin" : ""} />
-        <span>{busy ? `Compressing ${images.length} file${images.length === 1 ? "" : "s"}â€¦` : `Compress to ${FORMAT_LABEL[format]}`}</span>
+        <span>{busy ? `Compressing ${images.length} file${images.length === 1 ? "" : "s"}…` : `Compress to ${FORMAT_LABEL[format]}`}</span>
       </button>
     </div>
   );
@@ -170,7 +170,7 @@ export function ImageCompressorWorkspace() {
           <Icon name={loading ? "progress_activity" : "cloud_upload"} size={32} className={`mx-auto mb-2 text-secondary ${loading ? "animate-spin" : ""}`} />
           <p className="font-body-md text-body-md text-on-surface font-semibold">Drop images here or click to browse</p>
           <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
-            PNG, JPEG, WebP, GIF, BMP or AVIF â€” max 50 MB per file. Everything is processed locally; nothing is uploaded.
+            PNG, JPEG, WebP, GIF, BMP or AVIF — max 50 MB per file. Everything is processed locally; nothing is uploaded.
           </p>
         </div>
         <input
@@ -189,7 +189,7 @@ export function ImageCompressorWorkspace() {
         {images.length > 0 && (
           <div className="px-space-md pb-space-md">
             <div className="font-label-mono-md font-label-mono-md text-on-surface-variant py-space-sm">
-              {images.length} image{images.length === 1 ? "" : "s"} queued â€” {bytesToLabel(images.reduce((s, i) => s + i.size, 0))}
+              {images.length} image{images.length === 1 ? "" : "s"} queued — {bytesToLabel(images.reduce((s, i) => s + i.size, 0))}
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-space-sm">
               {images.map((img) => (
@@ -204,7 +204,7 @@ export function ImageCompressorWorkspace() {
                     {img.name}
                   </div>
                   <div className="px-1 font-label-mono-xs font-label-mono-xs text-on-surface-variant">
-                    {img.width}Ã—{img.height} Â· {bytesToLabel(img.size)}
+                    {img.width}×{img.height} · {bytesToLabel(img.size)}
                   </div>
                 </div>
               ))}
@@ -267,13 +267,13 @@ export function ImageCompressorWorkspace() {
                       {r.name}
                     </div>
                     <div className="font-label-mono-xs font-label-mono-xs text-on-surface-variant">
-                      {r.error ? r.error : `${bytesToLabel(r.original)} â†’ ${bytesToLabel(r.compressed)} Â· ${FORMAT_LABEL[r.format]}`}
+                      {r.error ? r.error : `${bytesToLabel(r.original)} → ${bytesToLabel(r.compressed)} · ${FORMAT_LABEL[r.format]}`}
                     </div>
                   </div>
                   {!r.error && (
                     <div className="flex items-center gap-2 flex-shrink-0">
                       <span className={`text-label-mono-md font-label-mono-md font-semibold ${delta !== null && delta > 0 ? "text-secondary" : "text-tertiary"}`}>
-                        {delta !== null && delta > 0 ? `âˆ’${delta}%` : delta === 0 ? "0%" : `+${delta !== null ? -delta : 0}%`}
+                        {delta !== null && delta > 0 ? `−${delta}%` : delta === 0 ? "0%" : `+${delta !== null ? -delta : 0}%`}
                       </span>
                       <button
                         type="button"
@@ -299,8 +299,8 @@ export function ImageCompressorWorkspace() {
           <div className="bg-surface-container-low px-space-md py-2 text-label-mono-xs font-label-mono-xs text-on-surface-variant">
             {successful.length > 0 && (
               <span>
-                Total: {bytesToLabel(totalOriginal)} â†’ {bytesToLabel(totalCompressed)} ({saving >= 0 ? "âˆ’" : "+"}
-                {Math.abs(saving)}%) â€¢ encoded locally, {format === "webp" && !webpNative ? "WebP via WASM codec" : format === "avif" ? "AVIF via WASM codec" : "native canvas encoder"}
+                Total: {bytesToLabel(totalOriginal)} → {bytesToLabel(totalCompressed)} ({saving >= 0 ? "−" : "+"}
+                {Math.abs(saving)}%) • encoded locally, {format === "webp" && !webpNative ? "WebP via WASM codec" : format === "avif" ? "AVIF via WASM codec" : "native canvas encoder"}
               </span>
             )}
           </div>
