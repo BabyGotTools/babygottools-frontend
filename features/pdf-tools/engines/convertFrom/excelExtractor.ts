@@ -7,8 +7,9 @@ import { SCANNED_PDF_MESSAGE } from "./convertFromUtils";
  * The high-level `@kreuzberg/wasm` entry point bundles a ~91 MB `.wasm` file
  * and resolves it through computed dynamic imports, which webpack cannot
  * analyse. We load the published glue module from `/kreuzberg/` instead (the
- * wasm-bindgen glue fetches its sibling `.wasm` file itself), keeping the
- * module out of the JS bundle and off the main thread.
+ * glue fetches the `.wasm` itself, as 20 MiB parts listed in
+ * kreuzberg_wasm_bg.parts.json, because Cloudflare caps one asset at 25 MiB),
+ * keeping the module out of the JS bundle and off the main thread.
  */
 interface KreuzbergGlue {
   extractBytes(

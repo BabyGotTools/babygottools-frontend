@@ -1,53 +1,42 @@
 import Link from "next/link";
-import { footerLinks } from "@/data/tools";
-import { devTools } from "@/data/devTools";
-import { PDF_TOOLS } from "@/data/pdfTools";
+import { GROUPS, TOOL_COUNT, byGroup } from "@/lib/catalog";
 
-const TOOL_COUNT = devTools.length + PDF_TOOLS.length;
+const COLUMNS = GROUPS.filter((g) => g.href).map((g) => ({
+  title: g.title,
+  href: g.href as string,
+  tools: byGroup(g.id).slice(0, 5),
+}));
 
 export default function Footer() {
   return (
-    <footer className="bgt-footer w-full mt-space-xl">
-      <div className="w-full max-w-7xl mx-auto px-gutter-desktop py-space-xl">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-space-lg mb-space-xl">
-          {/* Brand column */}
-          <div className="lg:col-span-2 space-y-space-sm">
-            <div className="flex items-center gap-space-sm">
-              <div className="bgt-logo">
-                <span className="material-symbols-outlined bgt-logo-ic" aria-hidden="true">
-                  handyman
-                </span>
-              </div>
-              <span className="font-headline-sm text-headline-sm tracking-tight text-on-surface">
-                Baby Got Tools
+    <footer className="site-footer">
+      <div className="wrap pt-16 pb-10">
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-x-6 gap-y-10">
+          <div className="col-span-2">
+            <Link href="/" className="inline-flex items-center gap-2.5 min-h-[44px]">
+              <span className="logo-mark" aria-hidden="true">
+                b
               </span>
-            </div>
-            <p className="font-body-md text-body-md text-ft-desc max-w-sm">
-              Little Tools. Big Possibilities. Fast, secure, client-side utility engines engineered
-              for developers, creators, and power users.
+              <span translate="no" className="font-display text-[19px] tracking-[-0.02em]">Baby Got Tools</span>
+            </Link>
+            <p className="mt-3 max-w-xs text-body-md text-on-surface-variant">
+              {TOOL_COUNT} free tools that run in your browser. Your files stay on your device, and nobody asks you
+              to sign up.
             </p>
-            <div className="pt-space-xs">
-              <span className="status-chip">
-                <span className="status-dot" aria-hidden="true"></span>
-                All {TOOL_COUNT} tools online
-              </span>
-            </div>
           </div>
 
-          {/* Link columns — real internal links (crawlable, working) */}
-          {footerLinks.map((col) => (
-            <div className="space-y-space-sm" key={col.heading}>
-              <h3 className="font-label-mono-md text-label-mono-md tracking-wider uppercase ft-head w-mono-strong">
-                {col.heading}
-              </h3>
-              <ul className="space-y-space-xs font-body-sm text-body-sm">
-                {col.links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="transition-colors ft-link inline-flex"
-                    >
-                      {link.label}
+          {COLUMNS.map((col) => (
+            <div key={col.href}>
+              <h2 className="text-label-md font-medium text-on-surface mb-3">
+                <Link href={col.href} className="link-draw">
+                  {col.title}
+                </Link>
+              </h2>
+              <ul className="space-y-0.5">
+                {col.tools.map((t) => (
+                  <li key={t.slug}>
+                    <Link href={`/tools/${t.slug}`} className="ft-link inline-flex min-h-[32px] items-center">
+                      {t.title}
                     </Link>
                   </li>
                 ))}
@@ -56,24 +45,22 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-sm">
-          <p className="font-body-sm text-body-sm text-tx-muted">
-            © {new Date().getFullYear()} Baby Got Tools. Free, privacy-first online tools.
-          </p>
-          <div className="flex items-center gap-space-md font-label-mono-xs text-label-mono-xs w-lxs text-tx-muted">
-            <Link href="/privacy" className="hover:text-on-surface transition-colors">
-              Privacy
-            </Link>
-            <Link href="/terms" className="hover:text-on-surface transition-colors">
-              Terms
-            </Link>
-            <Link href="/about" className="hover:text-on-surface transition-colors">
+        <div className="mt-14 pt-6 border-t border-line flex flex-col sm:flex-row gap-4 sm:items-center justify-between text-body-sm text-on-surface-variant">
+          <p>© {new Date().getFullYear()} Baby Got Tools</p>
+          <nav className="flex flex-wrap gap-x-5" aria-label="Site">
+            <Link href="/about" className="ft-link inline-flex min-h-[44px] items-center">
               About
             </Link>
-            <Link href="/contact" className="hover:text-on-surface transition-colors">
+            <Link href="/contact" className="ft-link inline-flex min-h-[44px] items-center">
               Contact
             </Link>
-          </div>
+            <Link href="/privacy" className="ft-link inline-flex min-h-[44px] items-center">
+              Privacy
+            </Link>
+            <Link href="/terms" className="ft-link inline-flex min-h-[44px] items-center">
+              Terms
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>

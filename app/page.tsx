@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { OG_IMAGE } from "@/lib/site";
+import { TOOL_COUNT } from "@/lib/catalog";
 import HomePage from "@/components/pages/HomePage";
 
+const TITLE = "Baby Got Tools — Free Online PDF, Image & Text Tools";
+const DESCRIPTION = `${TOOL_COUNT} free online tools for PDFs, images, text and code: merge PDFs, compress photos, count words, format JSON. Everything runs in your browser, with no upload and no sign-up.`;
+
 export const metadata: Metadata = {
-  title: { absolute: "Baby Got Tools — Free Online PDF, Developer & Image Tools" },
-  description:
-    "78 free online tools for PDFs, code, images and text — merge PDFs, format JSON, compress WebP, convert files and more. Everything runs in your browser: no uploads, no sign-up.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Baby Got Tools — Free Online PDF, Developer & Image Tools",
-    description:
-      "78 free browser-based tools for PDFs, code, images and text. No uploads, no accounts — processing happens on your device.",
+    title: TITLE,
+    description: DESCRIPTION,
     type: "website",
     url: "/",
     images: [OG_IMAGE],

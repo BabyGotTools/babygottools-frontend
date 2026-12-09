@@ -1,0 +1,11 @@
+{
+  "size": 91193043,
+  "sha256": "2ff112302c9fbc734a7e510e53c7b435ecdc510b254c4b978b77c95a53c79a35",
+  "parts": [
+    "kreuzberg_wasm_bg.wasm.part0",
+    "kreuzberg_wasm_bg.wasm.part1",
+    "kreuzberg_wasm_bg.wasm.part2",
+    "kreuzberg_wasm_bg.wasm.part3",
+    "kreuzberg_wasm_bg.wasm.part4"
+  ]
+}

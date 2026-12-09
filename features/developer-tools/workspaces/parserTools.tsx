@@ -106,7 +106,7 @@ export function RegexWorkspace() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-space-md mb-space-lg">
         <CodeEditor value={text} onChange={setText} title="Test Text" chip="SUBJECT" placeholder="Paste the text to scan…" minHeight={330} />
         <div className="flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-2xl relative">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center">
                 <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
@@ -149,7 +149,7 @@ export function RegexWorkspace() {
               </div>
             )}
           </div>
-          <div className="bg-surface-container-low px-space-md py-2 flex items-center justify-between text-label-mono-xs font-label-mono-xs text-on-surface-variant">
+          <div className="bg-surface-container-low px-space-md py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-label-mono-xs font-label-mono-xs text-on-surface-variant">
             <span className={analysis?.error ? "text-error font-semibold" : "text-secondary font-semibold"}>
               {(analysis?.matches ?? []).length} matches
               {analysis?.error ? " (guarded)" : " • live engine"}
@@ -159,7 +159,7 @@ export function RegexWorkspace() {
         </div>
       </div>
       {usePortalRibbon(
-        <div className="mt-space-lg pt-space-md flex items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+        <div className="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
           <span className="text-label-mono-xs font-label-mono-xs text-on-surface-variant">Native JavaScript engine semantics • runaway patterns guarded (10k cap)</span>
         </div>
       )}
@@ -272,7 +272,7 @@ export function DiffWorkspace() {
         </div>
       )}
       {usePortalRibbon(
-        <div className="mt-space-lg pt-space-md flex items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+        <div className="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
           <span className="text-label-mono-xs font-label-mono-xs text-on-surface-variant">Myers diff algorithm • changes render as you type</span>
         </div>
       )}
@@ -367,7 +367,7 @@ export function JsonCompareWorkspace() {
         </div>
       </div>
       {usePortalRibbon(
-        <div className="mt-space-lg pt-space-md flex items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+        <div className="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
           <div className="flex items-center gap-space-xs">
             <button type="button" onClick={runCompare} className={RIBBON_MAIN_ACTION}>
               <Icon name="difference" size={16} />
@@ -478,7 +478,7 @@ export function CronWorkspace() {
         </div>
       </div>
       {usePortalRibbon(
-        <div className="mt-space-lg pt-space-md flex items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+        <div className="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
           <span className="text-label-mono-xs font-label-mono-xs text-on-surface-variant">Plain-language explanations per field • IANA timezone resolution</span>
         </div>
       )}
@@ -588,13 +588,13 @@ export function QueryStringWorkspace() {
             </div>
           )}
         </div>
-        <div className="bg-surface-container-low px-space-md py-2 flex items-center justify-between gap-2">
+        <div className="bg-surface-container-low px-space-md py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <code className="text-secondary font-label-mono-md text-label-mono-md break-all min-w-0">?{rebuilt}</code>
           <CopyButton value={`${baseUrl ?? ""}?${rebuilt}`} />
         </div>
       </div>
       {usePortalRibbon(
-        <div className="mt-space-lg pt-space-md flex items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+        <div className="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
           <span className="text-label-mono-xs font-label-mono-xs text-on-surface-variant">Edit the table → the rebuilt query string updates below it • round-trip lossless</span>
         </div>
       )}
@@ -632,7 +632,7 @@ export function HttpHeaderWorkspace() {
           }
         />
         <div className="flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-2xl relative">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center">
                 <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
@@ -690,7 +690,7 @@ export function HttpHeaderWorkspace() {
         </div>
       )}
       {usePortalRibbon(
-        <div className="mt-space-lg pt-space-md flex items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+        <div className="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
           <button type="button" onClick={() => setRaw(sampleHeaders)} className={RIBBON_BTN}>
             <Icon name="terminal" size={16} />
             <span>Sample Headers</span>
@@ -780,7 +780,7 @@ export function UnicodeTextWorkspace() {
         </div>
       </div>
       {usePortalRibbon(
-        <div className="mt-space-lg pt-space-md flex items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+        <div className="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
           <span className="text-label-mono-xs font-label-mono-xs text-on-surface-variant">Code points • UTF-8 bytes • UTF-16 units — all counted honestly, per segment</span>
         </div>
       )}
@@ -867,7 +867,7 @@ export function UnicodeSecurityWorkspace() {
         </div>
       </div>
       {usePortalRibbon(
-        <div className="mt-space-lg pt-space-md flex items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+        <div className="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
           <button
             type="button"
             onClick={() => setText(sanitizer.cleaned)}
@@ -974,7 +974,7 @@ export function ApiMockWorkspace() {
         </div>
       </div>
       {usePortalRibbon(
-        <div className="mt-space-lg pt-space-md flex items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+        <div className="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
           <span className="text-label-mono-xs font-label-mono-xs text-on-surface-variant">Presets: success • paginated • 401 • 404 • 422 validation • 500</span>
         </div>
       )}

@@ -132,7 +132,7 @@ export default function FormatterWorkbench({
   const numberCount = Math.max(input.split("\n").length, 24);
   void numberCount;
   const ribbon = (
-    <div className="mt-space-lg pt-space-md flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl">
+    <div className="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm">
       <div className="flex flex-wrap items-center gap-space-xs">
         {sample && (
           <button type="button" onClick={() => setInput(sample)} className={RIBBON_BTN}>
@@ -212,7 +212,7 @@ export default function FormatterWorkbench({
 
         {/* Output pane */}
         <div className="flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-2xl relative">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between gap-2">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm min-w-0">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-tertiary"></span>

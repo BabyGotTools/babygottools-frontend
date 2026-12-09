@@ -1,6 +1,6 @@
 ﻿"use client";
 
-/** Side-by-Side Text Diff workspace â€” Myers diff via the shared diff engine. */
+/** Side-by-Side Text Diff workspace — Myers diff via the shared diff engine. */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Icon from "@/components/common/Icon";
@@ -31,7 +31,7 @@ const ROW_STYLES: Record<DiffRow["type"], string> = {
   same: "text-on-surface-variant",
 };
 
-const MARK: Record<DiffRow["type"], string> = { added: "+", removed: "âˆ’", same: " " };
+const MARK: Record<DiffRow["type"], string> = { added: "+", removed: "−", same: " " };
 
 export function TextDiffWorkspace() {
   const [oldText, setOldText] = useState("");
@@ -53,7 +53,7 @@ export function TextDiffWorkspace() {
     if (normalize(oldText) === normalize(newText)) {
       setRows([]);
       setStats(null);
-      setError("The two texts are identical â€” nothing to diff.");
+      setError("The two texts are identical — nothing to diff.");
       return;
     }
     setBusy(true);
@@ -88,8 +88,8 @@ export function TextDiffWorkspace() {
         <button
           type="button"
           onClick={() => {
-            setOldText("Baby Got Tools â€” the original draft.\nThis line stays the same.\nThis line will be edited.\nThe end.");
-            setNewText("Baby Got Tools â€” the revised draft.\nThis line stays the same.\nThis line has been edited carefully.\nA brand new closing line.\nThe end.");
+            setOldText("Baby Got Tools — the original draft.\nThis line stays the same.\nThis line will be edited.\nThe end.");
+            setNewText("Baby Got Tools — the revised draft.\nThis line stays the same.\nThis line has been edited carefully.\nA brand new closing line.\nThe end.");
           }}
           className={RIBBON_BTN}
         >
@@ -124,7 +124,7 @@ export function TextDiffWorkspace() {
         </button>
         <button type="button" onClick={() => void compare()} disabled={busy} className={`${RIBBON_MAIN_ACTION} ${busy ? "opacity-60" : ""}`}>
           <Icon name={busy ? "progress_activity" : "difference"} size={16} className={busy ? "animate-spin" : ""} />
-          <span>{busy ? "Diffingâ€¦" : "Compare"}</span>
+          <span>{busy ? "Diffing…" : "Compare"}</span>
         </button>
       </div>
     </div>
@@ -149,12 +149,12 @@ export function TextDiffWorkspace() {
             {stats && (
               <span className="flex items-center gap-2 text-label-mono-xs font-label-mono-xs flex-shrink-0">
                 <span className="px-2 py-0.5 rounded bg-secondary-container/20 text-secondary font-semibold">+{stats.added} added</span>
-                <span className="px-2 py-0.5 rounded bg-error-container/25 text-error font-semibold">âˆ’{stats.removed} removed</span>
+                <span className="px-2 py-0.5 rounded bg-error-container/25 text-error font-semibold">−{stats.removed} removed</span>
                 <span className="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant">{stats.same} unchanged</span>
               </span>
             )}
           </div>
-          <span className="text-label-mono-xs font-label-mono-xs text-on-surface-variant flex-shrink-0">Myers diff â€¢ 100% Client Memory</span>
+          <span className="text-label-mono-xs font-label-mono-xs text-on-surface-variant flex-shrink-0">Myers diff • 100% Client Memory</span>
         </div>
         <div className="bg-surface-container-lowest p-space-md font-label-mono-md text-label-mono-md overflow-auto" style={{ height: 340, maxHeight: 560 }}>
           {error ? (
@@ -165,7 +165,7 @@ export function TextDiffWorkspace() {
           ) : rows.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center gap-2">
               <Icon name="difference" size={36} className="text-outline-variant" />
-              <p className="text-on-surface-variant font-body-sm text-body-sm">Press Compare (or âŒ˜+â†µ) to see changes side-by-side.</p>
+              <p className="text-on-surface-variant font-body-sm text-body-sm">Press Compare (or ⌘+↵) to see changes side-by-side.</p>
             </div>
           ) : (
             <div className="min-w-0">

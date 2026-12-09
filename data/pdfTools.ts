@@ -1503,7 +1503,7 @@ export const PDF_TOOLS: PdfTool[] = [
   {
     slug: "delete-pages",
     title: "Delete Pages",
-    desc: "Remove unwanted or blank pages effortlessly without compromising remaining stream xrefs.",
+    desc: "Remove blank or unwanted pages; everything else in the file stays exactly as it was.",
     heroDesc:
       "Remove pages you don't need. Select in the grid or by range, watch the kept-pages preview update, and download a rebuilt document that contains only what remains — with a guard against empty output.",
     heroMeta: "Instant Slice • Kept-Pages Preview",
@@ -1874,7 +1874,7 @@ export const PDF_TOOLS: PdfTool[] = [
   {
     slug: "linearize-pdf",
     title: "Linearize PDF",
-    desc: "Optimize PDF for instantaneous byte-serving streaming over the web before full file download.",
+    desc: "Make a PDF open page by page on the web while the rest is still downloading.",
     heroDesc:
       "Restructure a PDF for byte-serving: the first page becomes viewable while the rest streams in. The qpdf engine performs a true linearization pass (RFC 3778) — not ordinary compression — and the tool validates the result.",
     heroMeta: "RFC 3778 Fast Web View",

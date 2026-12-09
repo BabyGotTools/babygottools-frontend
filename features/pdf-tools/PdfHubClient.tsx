@@ -22,29 +22,29 @@ const PILLARS = [
   {
     icon: "cloud_off",
     iconClass: "bg-tertiary-fixed text-tertiary-container",
-    title: "Zero Server Uploads",
-    desc: "Unlike traditional cloud PDF editors, your confidential contracts, medical records, or tax returns are never transmitted over HTTP. Disconnect your Wi-Fi and every tool executes identically.",
+    title: "Nothing is uploaded",
+    desc: "Most online PDF editors send your file to their servers. Here, your contract, medical letter or tax return is read by this browser tab and never sent anywhere.",
     footIcon: "check_circle",
     footClass: "text-tertiary",
-    foot: "0 KB Network Footprint",
+    foot: "0 bytes of your file sent",
   },
   {
     icon: "memory",
     iconClass: "bg-primary/10 text-primary",
-    title: "WebAssembly & WebWorkers",
-    desc: "C++-compiled engines (qpdf, Tesseract) plus the pdf-lib core run inside dedicated WebWorker threads. Expect desktop-class page reordering, rasterization and byte parsing without a single upload.",
+    title: "Desktop-grade engines in the page",
+    desc: "The same open-source engines desktop apps use (qpdf, Tesseract, pdf-lib) run inside your browser, so reordering pages or reading a scan works without an upload.",
     footIcon: "speed",
     footClass: "text-primary",
-    foot: "Sub-100ms In-Memory Ops",
+    foot: "Runs on your device",
   },
   {
     icon: "flight_takeoff",
     iconClass: "bg-secondary/10 text-secondary",
-    title: "Air-Gapped Capable",
-    desc: "Engineered to satisfy strict SOC2 and HIPAA handling requirements without enterprise software installations. Well suited to defense, legal teams, and healthcare compliance workflows.",
+    title: "Your file, your computer",
+    desc: "Because the work happens locally, there is no copy of your document on anyone's server to leak, keep or delete. Close the tab and it is gone.",
     footIcon: "lock",
     footClass: "text-secondary",
-    foot: "Local Memory Sandbox",
+    foot: "Nothing stored",
   },
 ] as const;
 
@@ -250,8 +250,6 @@ export default function PdfHubClient({ tools }: { tools: PdfToolHubCard[] }) {
 
   return (
     <div className="relative w-full overflow-hidden">
-      <div className="absolute -top-40 right-1/4 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-20 -left-20 w-80 h-80 bg-secondary/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="w-full max-w-7xl mx-auto px-gutter-desktop py-space-md flex flex-col gap-space-lg relative">
         <Breadcrumbs current="PDF & Document Tools" variant="hub" />
@@ -265,7 +263,6 @@ export default function PdfHubClient({ tools }: { tools: PdfToolHubCard[] }) {
                 CATEGORY HUB • {tools.length} CLIENT-SIDE UTILITIES
               </span>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed/40 text-tertiary font-label-sm text-label-sm font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-tertiary-container animate-pulse" />
                 100% In-Browser WASM / WebWorker Engine
               </span>
             </div>
@@ -732,13 +729,13 @@ export default function PdfHubClient({ tools }: { tools: PdfToolHubCard[] }) {
           <div className="flex flex-col gap-1 max-w-2xl">
             <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-tertiary-fixed/50 text-tertiary font-label-sm text-label-sm uppercase font-semibold w-fit">
               <Icon name="verified_user" size={14} />
-              Architecture &amp; Data Sovereignty
+              Privacy
             </span>
             <h2 className="font-headline-lg text-headline-lg text-on-surface font-bold" id="security-heading">
-              Why In-Browser PDF Processing Protects Sensitive Documents
+              Why it matters that your PDF never leaves your computer
             </h2>
             <p className="font-body-md text-body-md text-on-surface-variant">
-              Every byte is manipulated strictly within local WebAssembly sandboxes inside your browser process.
+              The tools below open, edit and save your document inside this browser tab.
             </p>
           </div>
 
@@ -797,27 +794,17 @@ export default function PdfHubClient({ tools }: { tools: PdfToolHubCard[] }) {
             </div>
             <div>
               <h3 className="font-headline-sm text-headline-sm text-on-surface font-semibold">
-                Missing a specialized document converter or AST parser?
+                Missing a PDF tool you need?
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant">
-                We release client-side utilities weekly. Propose a new document format or contribute to our WASM core.
+                Tell us which document job you are stuck on, and we will look at building it next.
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2 flex-shrink-0 w-full sm:w-auto">
-            <button
-              type="button"
-              className="w-full sm:w-auto px-4 py-2 bg-surface-container-lowest text-on-surface font-body-sm text-body-sm font-medium rounded-lg hover:bg-surface-container-high transition-colors shadow-xs"
-            >
-              Request a Tool
-            </button>
-            <button
-              type="button"
-              className="w-full sm:w-auto px-4 py-2 bg-primary text-on-primary font-body-sm text-body-sm font-medium rounded-lg hover:bg-primary-container transition-colors shadow-xs flex items-center justify-center gap-1.5"
-            >
-              <Icon name="code" size={16} />
-              View WASM Core
-            </button>
+            <Link href="/contact" className="btn btn-ink w-full sm:w-auto">
+              Suggest a tool
+            </Link>
           </div>
         </aside>
       </div>

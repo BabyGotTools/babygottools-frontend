@@ -14,7 +14,7 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://babygottools.com"
 ).replace(/\/+$/, "");
 
-export const TAGLINE = "Every Tool You Need. All in One Place.";
+export const TAGLINE = "PDF, image and text tools that keep your files on your device.";
 
 /** Absolute URL for a path like "/tools/json-formatter". */
 export function absoluteUrl(path = "/"): string {

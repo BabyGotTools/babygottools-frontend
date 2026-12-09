@@ -90,8 +90,6 @@ export default function DeveloperToolsHubClient({
   return (
     <div className="relative w-full overflow-hidden">
       {/* Ambient glow decoration */}
-      <div className="absolute -top-40 right-1/4 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute top-20 -left-20 w-80 h-80 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="w-full max-w-7xl mx-auto px-gutter-desktop py-space-md relative">
         {/* Breadcrumb */}
@@ -105,11 +103,9 @@ export default function DeveloperToolsHubClient({
 
         {/* Hero */}
         <div className="bg-surface-container rounded-xl p-space-lg mb-space-lg shadow-xl relative overflow-hidden">
-          <div className="absolute right-0 top-0 w-80 h-full bg-gradient-to-l from-primary/5 via-secondary/5 to-transparent pointer-events-none"></div>
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-space-lg relative z-10">
             <div className="max-w-3xl space-y-space-sm">
               <span className="inline-flex items-center gap-1 px-space-xs py-0.5 rounded bg-surface-container-highest text-primary text-label-mono-xs font-label-mono-xs font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
                 {TOOL_COUNT} UTILITIES RUNNING IN-BROWSER
               </span>
               <h1 className="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">

@@ -36,6 +36,6 @@ export const RIBBON_DIVIDER = "w-px h-4 bg-surface-container-highest mx-1";
  * region instead of floating under the hero description.
  */
 export const RIBBON_ROW =
-  "mt-space-lg pt-space-md border-t border-outline-variant/60 flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low/70 -mx-space-lg -mb-space-lg px-space-lg py-space-sm rounded-b-xl";
+  "flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low px-4 py-3 rounded-[18px] shadow-sm";
 
 export const RIBBON_KBD = "ml-1 px-1 py-0.5 bg-on-primary/20 rounded text-[9px]";

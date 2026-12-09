@@ -4,112 +4,74 @@ import Icon from "@/components/common/Icon";
 import Breadcrumbs from "./Breadcrumbs";
 import HeroMetricsCluster from "./HeroMetricsCluster";
 import { EngineCapabilities, RelatedToolsRow, ToolFaqGrid } from "./ToolSections";
-import { textTone } from "./tone";
 import { devToolSchemas, toolCategoryTrail, JsonLdScript } from "@/lib/jsonld";
 
 export interface ToolPageShellProps {
   tool: DevTool;
-  /** Client-rendered control ribbon rendered inside the hero card. */
+  /** Client-rendered control ribbon rendered under the title. */
   ribbon?: ReactNode;
-  /** Workspace area (p Editors, filter bars, …) rendered between hero and sections. */
+  /** Workspace area rendered between the title and the sections. */
   children?: ReactNode;
 }
 
-const chipClasses: Record<string, string> = {
-  pulse: "inline-flex items-center gap-1 px-space-xs py-0.5 rounded bg-surface-container-high text-secondary text-label-mono-xs font-label-mono-xs",
-  strong:
-    "inline-flex items-center px-space-xs py-0.5 rounded bg-surface-container-highest text-primary text-label-mono-xs font-label-mono-xs font-semibold",
-  soft: "inline-flex items-center px-space-xs py-0.5 rounded bg-surface-container-low text-on-surface-variant text-label-mono-xs font-label-mono-xs",
-};
-
-/** Derive the subject noun for section headings ("Image Compressor — WebP & AVIF" -> "Image Compressor"). */
+/** "Image Compressor — WebP & AVIF" → "Image Compressor" */
 function shortName(tool: DevTool): string {
   const base = tool.alias ?? tool.title;
   return base
-    .replace(/\s*[\u2013\u2014].*$/, "") // em/en dash subtitle
-    .replace(/\s*[&/].*$/, "") // "& Validator", "/ Scripts"
+    .replace(/\s*[–—].*$/, "")
+    .replace(/\s*[&/].*$/, "")
     .trim();
 }
 
-/** Category page for the middle breadcrumb crumb (matches BreadcrumbList JSON-LD). */
 function categoryCrumb(tool: DevTool): { label: string; href: string } {
   const [trail] = toolCategoryTrail(tool);
   return { label: trail.name, href: trail.url ?? "/" };
 }
 
-/** Server-rendered tool page frame mirroring the Stitch tool-page layout. */
+/** Frame shared by every non-PDF tool page. */
 export default function ToolPageShell({ tool, ribbon, children }: ToolPageShellProps) {
   const title = tool.alias ?? tool.title;
   const short = shortName(tool);
 
   return (
-    <div className="relative w-full overflow-hidden">
-      {/* BreadcrumbList + FAQPage + WebApplication structured data */}
+    <div className="wrap pt-6">
       {devToolSchemas(tool).map((node, i) => (
         <JsonLdScript key={i} node={node} />
       ))}
 
-      {/* Ambient glow background decoration */}
-      <div className="absolute -top-40 right-1/4 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute top-20 -left-20 w-80 h-80 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
+      <Breadcrumbs current={title} category={categoryCrumb(tool)} />
 
-      <div className="w-full max-w-7xl mx-auto px-gutter-desktop py-space-md relative">
-        <Breadcrumbs current={title} category={categoryCrumb(tool)} />
-
-        {/* Tool header card */}
-        <div className="bg-surface-container rounded-xl p-space-lg mb-space-lg shadow-xl relative overflow-hidden">
-          <div className="absolute right-0 top-0 w-80 h-full bg-gradient-to-l from-primary/5 via-secondary/5 to-transparent pointer-events-none"></div>
-          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-space-lg relative z-10">
-            <div className="flex items-start gap-space-md max-w-3xl">
-              <div className="w-14 h-14 rounded-xl bg-surface-container-lowest flex items-center justify-center flex-shrink-0 shadow-inner group">
-                <Icon
-                  name={tool.icon}
-                  size={32}
-                  className={`${textTone[tool.accent]} group-hover:scale-110 transition-transform`}
-                />
-              </div>
-              <div className="space-y-space-xs">
-                <div className="flex flex-wrap items-center gap-space-xs">
-                  <h1 className="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">{title}</h1>
-                  {tool.heroChips.map((chip) => (
-                    <span key={chip.label} className={chipClasses[chip.style]}>
-                      {chip.style === "pulse" && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
-                      )}
-                      {chip.label}
-                    </span>
-                  ))}
-                </div>
-                <p className="font-body-md text-body-md text-on-surface-variant max-w-2xl">{tool.heroDesc}</p>
-              </div>
-            </div>
-
-            {/* Quick metrics status cluster */}
-            <HeroMetricsCluster metrics={tool.heroMetrics} />
+      <header className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-6 lg:items-end" data-enter>
+        <div className="max-w-3xl">
+          <div className="flex items-center gap-3">
+            <span className="tile-ic !w-11 !h-11 !rounded-[14px]">
+              <Icon name={tool.icon} size={24} />
+            </span>
+            <ul className="flex flex-wrap gap-1.5" aria-label="Highlights">
+              {tool.heroChips.map((chip) => (
+                <li
+                  key={chip.label}
+                  className="inline-flex items-center h-7 px-2.5 rounded-full bg-surface-container text-label-sm text-on-surface-variant"
+                >
+                  {chip.label}
+                </li>
+              ))}
+            </ul>
           </div>
-
-          {/* Control ribbon: either provided statically or a client portal slot */}
-          {ribbon ?? <div id="tool-ribbon-slot" className="ribbon-slot-anchor" />}
+          <h1 className="mt-5 font-headline-xl text-headline-xl">{title}</h1>
+          <p className="mt-3 text-body-lg text-on-surface-variant max-w-2xl">{tool.heroDesc}</p>
         </div>
+        <HeroMetricsCluster metrics={tool.heroMetrics} />
+      </header>
 
-        {/* Workspace */}
-        {children}
+      {/* Control ribbon: provided statically or filled through a client portal */}
+      <div className="mt-8">{ribbon ?? <div id="tool-ribbon-slot" className="ribbon-slot-anchor mb-4 empty:mb-0" />}</div>
 
-        {/* Engine capabilities */}
-        <EngineCapabilities
-          eyebrow="Engine Architecture"
-          heading={
-            tool.capabilities.length > 0 && tool.slug === "json-formatter"
-              ? "Industrial Strength JSON Tooling"
-              : `Engineered for ${short} Workflows`
-          }
-          items={tool.capabilities}
-        />
+      {children}
 
-        <RelatedToolsRow heading={tool.relatedHeading ?? "Complementary Developer Utilities"} items={tool.related} />
-
-        <ToolFaqGrid heading={tool.faqHeading ?? `Working With ${title}`} faqs={tool.faqs} />
-      </div>
+      <EngineCapabilities heading={`What ${short} handles`} items={tool.capabilities} />
+      <RelatedToolsRow heading={tool.relatedHeading ?? "Tools people use next"} items={tool.related} />
+      <ToolFaqGrid heading={tool.faqHeading ?? `Questions about ${short}`} faqs={tool.faqs} />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 ﻿"use client";
 
-/** Favicon Package Generator â€” multi-size PNGs, .ico, manifest, ZIP. */
+/** Favicon Package Generator — multi-size PNGs, .ico, manifest, ZIP. */
 
 import { useCallback, useState } from "react";
 import Icon from "@/components/common/Icon";
@@ -70,7 +70,7 @@ export function FaviconWorkspace() {
       setIcoBlob(null);
       setError(null);
       if (img.width !== img.height) {
-        setError(`Icons must be square â€” this image is ${img.width}Ã—${img.height}. Crop it to a square and try again.`);
+        setError(`Icons must be square — this image is ${img.width}×${img.height}. Crop it to a square and try again.`);
         return;
       }
       setImage(img);
@@ -119,7 +119,7 @@ export function FaviconWorkspace() {
         {
           name: "README.txt",
           bytes: new TextEncoder().encode(
-            `Favicon package for ${siteName.trim() || "My Site"}\n\n1. Copy every file into your site root.\n2. Paste the <link> tags from the generator into your <head>.\n3. Keep /favicon.ico at the domain root for legacy crawlers.\n\nGenerated locally by Baby Got Tools â€” no uploads.\n`
+            `Favicon package for ${siteName.trim() || "My Site"}\n\n1. Copy every file into your site root.\n2. Paste the <link> tags from the generator into your <head>.\n3. Keep /favicon.ico at the domain root for legacy crawlers.\n\nGenerated locally by Baby Got Tools — no uploads.\n`
           ),
         },
       ])
@@ -158,7 +158,7 @@ export function FaviconWorkspace() {
       </div>
       <button type="button" onClick={() => void generate()} disabled={busy || loading} className={`${RIBBON_MAIN_ACTION} ${busy || loading ? "opacity-60" : ""}`}>
         <Icon name={busy ? "progress_activity" : "grid_on"} size={16} className={busy ? "animate-spin" : ""} />
-        <span>{busy ? "Generatingâ€¦" : "Generate Package"}</span>
+        <span>{busy ? "Generating…" : "Generate Package"}</span>
       </button>
     </div>
   );
@@ -169,7 +169,7 @@ export function FaviconWorkspace() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-space-md mb-space-lg">
         {/* dropzone */}
         <div className="bg-surface-container rounded-xl overflow-hidden shadow-2xl">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
@@ -204,7 +204,7 @@ export function FaviconWorkspace() {
                   {image.name}
                 </div>
                 <div className="font-label-mono-xs font-label-mono-xs text-on-surface-variant">
-                  {image.width}Ã—{image.height} â€” ready to generate
+                  {image.width}×{image.height} — ready to generate
                 </div>
               </div>
             ) : loading ? (
@@ -213,7 +213,7 @@ export function FaviconWorkspace() {
               <>
                 <Icon name="grid_on" size={32} className="mx-auto mb-2 text-secondary" />
                 <p className="font-body-md text-body-md text-on-surface font-semibold">Drop a square icon here or click to browse</p>
-                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">Best source: square PNG, 512Ã—512 or larger, with transparency.</p>
+                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">Best source: square PNG, 512×512 or larger, with transparency.</p>
               </>
             )}
           </div>
@@ -238,7 +238,7 @@ export function FaviconWorkspace() {
 
         {/* preview grid + tags */}
         <div className="bg-surface-container rounded-xl overflow-hidden shadow-2xl">
-          <div className="bg-surface-container-low px-space-md py-space-sm flex items-center justify-between gap-2">
+          <div className="bg-surface-container-low px-space-md py-space-sm flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <div className="flex items-center gap-space-sm min-w-0">
               <span className="w-3 h-3 rounded-full bg-surface-variant flex items-center justify-center flex-shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
@@ -273,7 +273,7 @@ export function FaviconWorkspace() {
               <div className="h-full flex flex-col items-center justify-center text-center gap-2">
                 <Icon name="apps" size={36} className="text-outline-variant" />
                 <p className="text-on-surface-variant font-body-sm text-body-sm">
-                  Generate to get 16â†’512 px PNGs, a multi-resolution .ico, a web manifest and paste-ready tags.
+                  Generate to get 16→512 px PNGs, a multi-resolution .ico, a web manifest and paste-ready tags.
                 </p>
               </div>
             ) : (

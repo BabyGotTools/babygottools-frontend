@@ -6,10 +6,7 @@ import type { HeroMetric } from "@/data/devToolTypes";
 
 export const LATENCY_EVENT = "bgt:engine-latency";
 
-/**
- * Hero right-side metric cluster from the reference:
- * [Engine Latency · live] | [Security Sandboxing · Isolated RAM]
- */
+/** Small facts beside a tool's title; a "live" metric shows the last real run time. */
 export default function HeroMetricsCluster({ metrics }: { metrics: HeroMetric[] }) {
   const [latency, setLatency] = useState<string | null>(null);
 
@@ -24,30 +21,19 @@ export default function HeroMetricsCluster({ metrics }: { metrics: HeroMetric[] 
     return () => window.removeEventListener(LATENCY_EVENT, onLatency);
   }, []);
 
+  if (metrics.length === 0) return null;
+
   return (
-    <div className="flex items-center gap-space-md self-end lg:self-center bg-surface-container-lowest px-space-md py-space-sm rounded-xl">
+    <dl className="flex items-stretch gap-5 self-start lg:self-end rounded-[18px] bg-surface-container-low px-5 py-3.5 shadow-sm">
       {metrics.map((metric, i) => (
-        <div key={metric.label} className={i > 0 ? "flex items-center gap-space-md" : "contents"}>
-          {i > 0 && <div className="w-px h-8 bg-surface-container-highest"></div>}
-          <div className="text-right">
-            <div className="text-label-mono-xs font-label-mono-xs text-on-surface-variant uppercase tracking-wider">
-              {metric.label}
-            </div>
-            {metric.lock ? (
-              <div className="flex items-center gap-1 text-label-mono-md font-label-mono-md text-on-surface font-semibold">
-                <Icon name="lock" size={16} className="text-secondary" />
-                <span>{metric.value}</span>
-              </div>
-            ) : metric.live ? (
-              <div className="text-label-mono-lg font-label-mono-lg text-secondary font-bold">
-                {latency ?? metric.value}
-              </div>
-            ) : (
-              <div className="text-label-mono-lg font-label-mono-lg text-secondary font-bold">{metric.value}</div>
-            )}
-          </div>
+        <div key={metric.label} className={i > 0 ? "pl-5 border-l border-line" : ""}>
+          <dt className="text-label-sm text-on-surface-variant">{metric.label}</dt>
+          <dd className="mt-0.5 flex items-center gap-1 font-mono tabular-nums text-[15px] text-on-surface">
+            {metric.lock && <Icon name="lock" size={15} className="text-on-surface-variant" />}
+            {metric.live ? (latency ?? metric.value) : metric.value}
+          </dd>
         </div>
       ))}
-    </div>
+    </dl>
   );
 }

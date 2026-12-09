@@ -53,7 +53,6 @@ const sections: Section[] = [
 export default function AboutPage() {
   return (
     <div className="relative w-full overflow-hidden">
-      <div className="absolute -top-40 right-1/4 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
       <div className="w-full max-w-3xl mx-auto px-gutter-desktop py-space-xl relative">
         <div className="bg-surface-container rounded-xl p-space-lg md:p-space-xl shadow-xl">
           <div className="flex items-center gap-space-sm mb-space-md">

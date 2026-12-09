@@ -1,6 +1,6 @@
 ﻿"use client";
 
-/** EXIF Metadata Stripper â€” inspect embedded metadata, re-encode clean copies. */
+/** EXIF Metadata Stripper — inspect embedded metadata, re-encode clean copies. */
 
 import { useCallback, useState } from "react";
 import Icon from "@/components/common/Icon";
@@ -115,7 +115,7 @@ export function ExifStripperWorkspace() {
       </div>
       <button type="button" onClick={() => void strip()} disabled={busy || loading} className={`${RIBBON_MAIN_ACTION} ${busy || loading ? "opacity-60" : ""}`}>
         <Icon name={busy ? "progress_activity" : "no_encryption"} size={16} className={busy ? "animate-spin" : ""} />
-        <span>{busy ? "Strippingâ€¦" : "Strip Metadata"}</span>
+        <span>{busy ? "Stripping…" : "Strip Metadata"}</span>
       </button>
     </div>
   );
@@ -146,7 +146,7 @@ export function ExifStripperWorkspace() {
           <Icon name={loading ? "progress_activity" : "cloud_upload"} size={32} className={`mx-auto mb-2 text-secondary ${loading ? "animate-spin" : ""}`} />
           <p className="font-body-md text-body-md text-on-surface font-semibold">Drop photos here or click to browse</p>
           <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
-            Metadata is inspected locally via exifr â€” including GPS coordinates â€” and never leaves your browser.
+            Metadata is inspected locally via exifr — including GPS coordinates — and never leaves your browser.
           </p>
         </div>
         <input
@@ -268,7 +268,7 @@ export function ExifStripperWorkspace() {
                       {r.name}
                     </div>
                     <div className="font-label-mono-xs font-label-mono-xs text-on-surface-variant">
-                      {bytesToLabel(r.original)} â†’ {bytesToLabel(r.blob.size)} {delta > 0 ? `Â· âˆ’${delta}%` : delta < 0 ? `Â· +${-delta}% (re-encode grew the file â€” lower the quality)` : ""}
+                      {bytesToLabel(r.original)} → {bytesToLabel(r.blob.size)} {delta > 0 ? `· −${delta}%` : delta < 0 ? `· +${-delta}% (re-encode grew the file — lower the quality)` : ""}
                     </div>
                   </div>
                   <button
@@ -284,7 +284,7 @@ export function ExifStripperWorkspace() {
             })}
           </div>
           <div className="bg-surface-container-low px-space-md py-2 text-label-mono-xs font-label-mono-xs text-on-surface-variant">
-            Output is re-encoded through the canvas â€” a format that physically cannot carry EXIF blocks.
+            Output is re-encoded through the canvas — a format that physically cannot carry EXIF blocks.
           </div>
         </div>
       )}
