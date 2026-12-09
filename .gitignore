@@ -35,3 +35,10 @@ Desktop.ini
 # editors
 .idea/
 *.swp
+# production env holds public URLs only, so it is committed for Cloudflare builds
+!.env.production
+
+# Cloudflare / OpenNext build output
+.open-next/
+.wrangler/
+.dev.vars
