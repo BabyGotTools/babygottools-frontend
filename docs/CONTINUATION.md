@@ -38,6 +38,12 @@ registry entry has a `kit` field.
 
 On Windows Git Bash, prefix commands that pass `/paths` with `MSYS_NO_PATHCONV=1`.
 
+**Server hygiene (learned the hard way):** stopping a background `next dev`/`next start` task
+does not always kill its Node child. Before any build, make sure nothing listens on port 3200
+(PowerShell: `Get-NetTCPConnection -LocalPort 3200 -State Listen`), stop it if it is our QA
+server, then delete `.next-qa` and build. Never build while a dev server uses `.next-qa`: the
+build ends up missing chunks (`Cannot find module './NNN.js'`) and every tool page returns 500.
+
 ## Adding a tool quickly
 
 Each tool's engine function, spec, registry entry and tests can be appended in one step with a
