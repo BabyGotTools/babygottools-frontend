@@ -6,14 +6,14 @@ configured.
 
 | Field | Value |
 |---|---|
-| Last activity | 2026-12-11 (Text category verified and committed) |
-| Current category | Utilities (2 of 12) — 0 of 78 complete |
+| Last activity | 2026-12-11 (Utilities committed) |
+| Current category | Developer (3 of 12) |
 | Current tool | — (category planning) |
 | Current stage | RESEARCH |
-| Last completed task | Text category COMPLETE: 37/38 (LaTeX deferred); 327/327 tests; production build + 46-page click test clean |
-| Current task | Plan Utilities: calculator workspace + first tool |
-| Next pending task | Utilities tool 1 |
-| Latest test results | Full suite 327/327; tsc clean; 46/46 pages ok in production |
+| Last completed task | Utilities category COMPLETE and committed |
+| Current task | List missing Developer tools from the inventory and plan shared engines |
+| Next pending task | First Developer tool |
+| Latest test results | full suite 479/479; tsc clean; 106/106 pages click-tested |
 | Blocked | No |
 | Current tool complete | — |
 

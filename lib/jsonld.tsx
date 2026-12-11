@@ -103,8 +103,7 @@ export function toolCategoryTrail(tool: Pick<DevTool, "category">): { name: stri
     case "text":
       return [{ name: "Text & Writing Tools", url: "/text-tools" }];
     case "utility":
-      // QR/password tools are listed in the homepage "Everyday" section.
-      return [{ name: "Everyday tools", url: "/#everyday" }];
+      return [{ name: "Everyday Tools", url: "/utilities" }];
     default:
       return [{ name: "Developer Tools", url: "/developer-tools" }];
   }

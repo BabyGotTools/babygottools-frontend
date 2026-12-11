@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { url: absoluteUrl("/tools/pdf"), changeFrequency: "weekly" as const, priority: 0.9 },
       { url: absoluteUrl("/image-tools"), changeFrequency: "weekly" as const, priority: 0.9 },
       { url: absoluteUrl("/text-tools"), changeFrequency: "weekly" as const, priority: 0.9 },
+      { url: absoluteUrl("/utilities"), changeFrequency: "weekly" as const, priority: 0.9 },
       ...["/about", "/contact", "/privacy", "/terms"].map((path) => ({
         url: absoluteUrl(path),
         changeFrequency: "monthly" as const,

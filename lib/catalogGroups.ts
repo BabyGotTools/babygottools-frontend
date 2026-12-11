@@ -57,10 +57,11 @@ export const GROUPS: CatalogGroup[] = [
   },
   {
     id: "everyday",
+    hubLabel: "All everyday tools",
     label: "Everyday",
     title: "Everyday",
-    blurb: "A QR code for the menu, a strong password for the new account.",
-    href: null,
+    blurb: "Convert units, split a bill, count days to a deadline, make a QR code for the menu.",
+    href: "/utilities",
   },
 ];
 

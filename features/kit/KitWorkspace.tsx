@@ -1,17 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import type { DevTool, KitCategory } from "@/data/devToolTypes";
 import type { ToolSpec } from "./types";
 import TextToolWorkspace from "./workspaces/TextToolWorkspace";
+import FormWorkspace from "./workspaces/FormWorkspace";
+
+type SpecModule = { SPECS: Record<string, ToolSpec> };
+type ComponentModule = { COMPONENTS: Record<string, () => Promise<{ default: ComponentType }>> };
 
 /** Each category's specs load as their own chunk, only when one of its tools opens. */
-const LOADERS: Partial<Record<KitCategory, () => Promise<{ SPECS: Record<string, ToolSpec> }>>> = {
+const LOADERS: Partial<Record<KitCategory, () => Promise<SpecModule>>> = {
   text: () => import("./text/specs"),
+  utilities: () => import("./utilities/specs"),
+};
+
+/** Custom-interface tools (stopwatch, keypad calculator…), one chunk per component. */
+const COMPONENT_LOADERS: Partial<Record<KitCategory, () => Promise<ComponentModule>>> = {
+  utilities: () => import("./utilities/components"),
 };
 
 export default function KitWorkspace({ tool }: { tool: DevTool }) {
   const [spec, setSpec] = useState<ToolSpec | null>(null);
+  const [Custom, setCustom] = useState<ComponentType | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
 
   useEffect(() => {
@@ -21,14 +32,26 @@ export default function KitWorkspace({ tool }: { tool: DevTool }) {
       setFailed("This tool is not available yet.");
       return;
     }
-    load()
-      .then((m) => {
-        if (!alive) return;
-        const s = m.SPECS[tool.slug];
-        if (s) setSpec(s);
-        else setFailed("This tool is not available yet.");
-      })
-      .catch(() => alive && setFailed("The tool failed to load. Check your connection and reload the page."));
+    (async () => {
+      const m = await load();
+      const s = m.SPECS[tool.slug];
+      if (!s) throw new Error("missing");
+      if (s.kind === "component") {
+        const cm = await COMPONENT_LOADERS[tool.kit!]?.();
+        const loadComp = cm?.COMPONENTS[s.component];
+        if (!loadComp) throw new Error("missing");
+        const C = (await loadComp()).default;
+        if (alive) setCustom(() => C);
+      }
+      if (alive) setSpec(s);
+    })().catch((e) =>
+      alive &&
+      setFailed(
+        e instanceof Error && e.message === "missing"
+          ? "This tool is not available yet."
+          : "The tool failed to load. Check your connection and reload the page."
+      )
+    );
     return () => {
       alive = false;
     };
@@ -41,8 +64,10 @@ export default function KitWorkspace({ tool }: { tool: DevTool }) {
       </p>
     );
   }
-  if (!spec) {
+  if (!spec || (spec.kind === "component" && !Custom)) {
     return <div className="h-80 rounded-[18px] bg-surface-container-low animate-pulse" aria-busy="true" />;
   }
-  return <TextToolWorkspace spec={spec} />;
+  if (spec.kind === "form") return <FormWorkspace spec={spec} />;
+  if (spec.kind === "component" && Custom) return <Custom />;
+  return <TextToolWorkspace spec={spec as Extract<ToolSpec, { kind: "text" }>} />;
 }

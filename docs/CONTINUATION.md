@@ -24,6 +24,16 @@ New tools do not copy the heavy hand-written pattern of the first 78 tools. Each
 `components/tools/ToolWorkspaceLoader.tsx` falls back to `KitWorkspace` for any tool whose
 registry entry has a `kit` field.
 
+Three spec kinds exist (`features/kit/types.ts`):
+- `kind: "text"` (default): text in, text out (`TextToolWorkspace`).
+- `kind: "form"`: labelled fields in, result rows / table / SVG out (`FormWorkspace`). Used by
+  calculators, converters, date tools, barcodes. `live: true` re-runs every second (clocks),
+  `random: true` adds a New button, `swap: [a, b]` adds a Swap button.
+- `kind: "component"`: a hand-written React component for tools with their own interaction
+  (timers, calculators, QR scanner), registered in `features/kit/<cat>/components.ts`.
+To add a category, add its loaders to `LOADERS` / `COMPONENT_LOADERS` in `KitWorkspace.tsx` and
+extend `KitCategory` in `data/devToolTypes.ts`.
+
 ## Verification per category
 
 - `npx vitest run` (all tests, including the original 194)
@@ -34,7 +44,8 @@ registry entry has a `kit` field.
   (`git checkout -- tsconfig.json next-env.d.ts`), which Next rewrites for the other folder.
 - route check: every `/tools/<slug>` of the category returns 200
 - browser click test: `node scripts/qa/click-test.mjs <browser.exe> http://localhost:3200 out.json <paths…>`
-  (clicks every button and reports JavaScript errors)
+  (clicks every button and reports JavaScript errors). For long runs, start it in the
+  background and write to a log file, so a session cut-off does not lose the results.
 
 On Windows Git Bash, prefix commands that pass `/paths` with `MSYS_NO_PATHCONV=1`.
 

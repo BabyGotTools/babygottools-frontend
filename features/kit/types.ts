@@ -46,7 +46,58 @@ export interface TextToolSpec {
   run: (input: string, opts: OptionValues, second: string) => string | TextResult | Promise<string | TextResult>;
 }
 
-export type ToolSpec = TextToolSpec;
+/** Form fields: the option types plus date/time pickers, a multi-line box and a colour picker. */
+export type FormField =
+  | (KitOption & { hint?: string; suffix?: string })
+  | { id: string; label: string; type: "date" | "datetime" | "time"; default: string; hint?: string }
+  | { id: string; label: string; type: "textarea"; default: string; placeholder?: string; rows?: number; hint?: string }
+  | { id: string; label: string; type: "color"; default: string; hint?: string };
+
+export interface FormResultRow {
+  label: string;
+  value: string;
+  /** The headline answer: shown large. */
+  primary?: boolean;
+  hint?: string;
+}
+
+export interface FormResult {
+  results?: FormResultRow[];
+  /** A table under the results (amortization schedules, all-unit conversions…). */
+  table?: { caption?: string; columns: string[]; rows: string[][] };
+  /** Inline SVG we generated ourselves (barcodes, QR codes). */
+  svg?: string;
+  /** Short message; error marks invalid input. */
+  note?: string;
+  error?: boolean;
+  /** File offered for download. */
+  download?: { filename: string; content: string; mime: string };
+}
+
+/** Fields in → results out (calculators, converters, generators). */
+export interface FormToolSpec {
+  kind: "form";
+  fields: FormField[];
+  /** Results are random: show a "New" button. */
+  random?: boolean;
+  /** Result recomputes every second (clocks, "now"). */
+  live?: boolean;
+  /** Two field ids whose values a "Swap" button exchanges (converters). */
+  swap?: [string, string];
+  compute: (values: OptionValues) => FormResult | Promise<FormResult>;
+}
+
+/** A tool with its own interface (stopwatch, keypad calculator). `component` names a module in features/kit/<cat>/components. */
+export interface ComponentToolSpec {
+  kind: "component";
+  component: string;
+}
+
+export type ToolSpec = TextToolSpec | FormToolSpec | ComponentToolSpec;
+
+export function defaultValues(fields: FormField[] = []): OptionValues {
+  return Object.fromEntries(fields.map((f) => [f.id, f.default]));
+}
 
 export function defaultOptions(options: KitOption[] = []): OptionValues {
   return Object.fromEntries(options.map((o) => [o.id, o.default]));

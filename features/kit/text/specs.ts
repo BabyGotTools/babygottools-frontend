@@ -1,5 +1,5 @@
 /** Workspace specs for the kit Text tools, keyed by slug. Loaded only on Text tool pages. */
-import type { OptionValues, TextResult, TextToolSpec, ToolSpec } from "../types";
+import type { OptionValues, TextResult, TextToolSpec } from "../types";
 import { STYLES, stylesIn, styleById, toPlainText } from "./unicodeStyles";
 import { toLines, removeEmptyLines, trimLines, type TrimSide, removeExtraSpaces, reverseText, type ReverseMode, shuffleLines, sortLines, type SortBy, addLineNumbers, removeLineNumbers, extractEmails, type ExtractOptions, extractUrls, extractHashtags, extractMentions, extractNumbers, tidyNumber, extractPhones, slugify, toPathCase, findDoubledWords, removeDoubledWords, wordFrequency, repeatedPhrases, findReplace, stripHtml, straightenQuotes, visualizeWhitespace, cleanInvisibles, cleanText, htmlToMarkdown, markdownToHtml, markdownToc, markdownHeadings, markdownLinks, formatLinks, formatMarkdown, diffTextLines } from "./engines";
 
@@ -36,7 +36,7 @@ const styleSpec = (group: string, sample: string, def: string): TextToolSpec => 
   };
 };
 
-export const SPECS: Record<string, ToolSpec> = {
+export const SPECS: Record<string, TextToolSpec> = {
   "remove-empty-lines": {
     kind: "text",
     sample: "First line\n\n\nSecond line\n   \nThird line\n\n",
