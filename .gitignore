@@ -5,6 +5,7 @@ node_modules/
 
 # next build output
 .next/
+.next-qa/
 out/
 build/
 

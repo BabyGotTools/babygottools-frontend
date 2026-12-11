@@ -13,6 +13,8 @@ import type {
   ToolFaq,
   ToolHeroChip,
 } from "./devToolTypes";
+import { expandKitTools } from "./kit/defineKitTool";
+import { kitTextDefs } from "./kit/text";
 
 const pulseChip = (label: string): ToolHeroChip => ({ label, style: "pulse" });
 const strongChip = (label = "100% Client-Side"): ToolHeroChip => ({ label, style: "strong" });
@@ -81,7 +83,7 @@ const rel = (slug: string, title: string, subtitle: string, icon: string, iconTo
   iconTone,
 });
 
-export const textTools: DevTool[] = [
+const baseTextTools: DevTool[] = [
   {
     slug: "case-converter",
     title: "Case Converter",
@@ -528,4 +530,10 @@ export const textTools: DevTool[] = [
       },
     ],
   },
+];
+
+/** Hand-built tools first, then the kit Text tools (data/kit/text.ts). */
+export const textTools: DevTool[] = [
+  ...baseTextTools,
+  ...expandKitTools(kitTextDefs, "text", "text", baseTextTools),
 ];

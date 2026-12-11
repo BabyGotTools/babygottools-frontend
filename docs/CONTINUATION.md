@@ -1,0 +1,56 @@
+# Continuation guide
+
+Read this first in every new session, then `tool-development-progress.md` and `heartbeat.md`.
+
+## Goal
+
+Implement every JellyKit tool that is missing here (see `tool-inventory.md`), one category at a
+time and one tool at a time, each fully tested before it is marked COMPLETE. Commit after every
+completed category.
+
+## How a new tool is built (the "kit" layer)
+
+New tools do not copy the heavy hand-written pattern of the first 78 tools. Each one is:
+
+1. **Engine**: a pure function in `features/kit/<category>/engines.ts` (no DOM), so it is unit-testable.
+2. **Spec**: a client-side entry in `features/kit/<category>/specs.ts` that says which shared
+   workspace renders it (text transform, calculator, …), its options and its sample input.
+3. **Registry entry**: a compact definition in `data/kit/<category>.ts`, expanded into a full
+   `DevTool` by `defineKitTool()` (`data/kit/defineKitTool.ts`), then appended to the category's
+   existing registry (e.g. `textTools`) so the route, hub page, search, footer and sitemap pick
+   it up automatically.
+4. **Tests**: `tests/kit/<category>.test.ts`, covering normal input, empty input and edge cases.
+
+`components/tools/ToolWorkspaceLoader.tsx` falls back to `KitWorkspace` for any tool whose
+registry entry has a `kit` field.
+
+## Verification per category
+
+- `npx vitest run` (all tests, including the original 194)
+- `npx tsc --noEmit`
+- production build into a separate folder so a running server is not disturbed:
+  `NEXT_DIST_DIR=.next-qa npx next build` then `NEXT_DIST_DIR=.next-qa npx next start -p 3200`
+  (`.next-qa/` is git-ignored). Afterwards restore `tsconfig.json` and `next-env.d.ts`
+  (`git checkout -- tsconfig.json next-env.d.ts`), which Next rewrites for the other folder.
+- route check: every `/tools/<slug>` of the category returns 200
+- browser click test: `node scripts/qa/click-test.mjs <browser.exe> http://localhost:3200 out.json <paths…>`
+  (clicks every button and reports JavaScript errors)
+
+On Windows Git Bash, prefix commands that pass `/paths` with `MSYS_NO_PATHCONV=1`.
+
+## Adding a tool quickly
+
+Each tool's engine function, spec, registry entry and tests can be appended in one step with a
+snippet file of four sections (`=====ENGINE`, `=====SPEC-IMPORT`, `=====SPEC`, `=====DEF`,
+`=====TEST-IMPORT`, `=====TEST`), applied with
+`python scripts/qa/add-kit-tool.py . <category> <snippet.txt>`. It edits these four files:
+`features/kit/<cat>/engines.ts`, `features/kit/<cat>/specs.ts`, `data/kit/<cat>.ts`,
+`tests/kit/<cat>.test.ts`. Shared spec helpers in `features/kit/text/specs.ts`:
+`extractOpts`/`extractResult` (extractors) and `styleSpec` (Unicode styles, `unicodeStyles.ts`).
+A spec can return `items` to render a per-item copy list.
+
+## Resume procedure
+
+1. Read the three docs. 2. `git status` and `git log -5` to see unfinished changes.
+3. Find the first tool in the active category whose stage is not COMPLETE and resume at that stage.
+4. Never redo a COMPLETE tool unless a regression test fails.

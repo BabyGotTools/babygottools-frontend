@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import dynamic from "next/dynamic";
 import { useMemo } from "react";
@@ -303,8 +303,14 @@ function WorkspaceSkeleton() {
   );
 }
 
+/** Tools built on the shared kit layer (data/kit, features/kit). */
+const KitWorkspace = dynamic(() => import("@/features/kit/KitWorkspace"), {
+  ssr: false,
+  loading: () => <WorkspaceSkeleton />,
+});
+
 export default function ToolWorkspaceLoader({ slug, tool }: { slug: string; tool: DevTool }) {
-  const Workspace = useMemo(() => WORKSPACES[slug], [slug]);
+  const Workspace = useMemo(() => WORKSPACES[slug] ?? (tool.kit ? KitWorkspace : undefined), [slug, tool.kit]);
   if (!Workspace) return null;
   return <Workspace tool={tool} />;
 }
