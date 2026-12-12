@@ -30,7 +30,7 @@ the final phase.
 | 4 | Data | 19 | CSV/JSON; `papaparse` already installed | text workspace, table view | PENDING |
 | 5 | Security | 13 | Web Crypto API, built into browsers | text workspace, file input | PENDING |
 | 6 | Design | 33 | CSS generators with live preview; no dependencies | preview workspace | COMPLETE (29 built, 4 folded in) |
-| 7 | Business | 23 | Calculators + printable documents (`pdf-lib` installed) | calculator workspace, document builder | PENDING |
+| 7 | Business | 23 | Calculators + printable documents (`pdf-lib` installed) | calculator workspace, document builder | COMPLETE (21 built, 2 folded in) |
 | 8 | Social | 17 | Canvas image templates and text formatters | canvas workspace | PENDING |
 | 9 | Files | 12 | File API + `fflate` (installed) | file input workspace | PENDING |
 | 10 | Images | 77 | Canvas processing; some need large models (background removal) | canvas workspace, file input | PENDING |
@@ -412,6 +412,47 @@ component UI kit in `features/kit/design/components/ui.tsx`. Tests: `tests/kit/d
 
 **All 29 built; none deferred.**
 
+### 7. Business — COMPLETE
+
+23 inventory items → **21 built**, 2 near-duplicates folded in: `markup-calculator` → `profit-margin`
+(titled "Profit Margin & Markup Calculator", also works out a price from a markup) and `bill-generator` →
+`invoice-generator` (a bill is an invoice; empty optional fields make a simple one). Nothing here existed on
+the site before. Registered as `kit: "business"` in the **Everyday** registry (`utilityTools`, category
+`"utility"`), because the Everyday hub has no category tabs and a new top-level hub would change the site's
+navigation (owner's call). Hub copy now mentions invoices, quotes and receipts.
+
+Documents: one builder (`features/kit/business/components/DocBuilder.tsx`) for all 9 types, configured by
+`DOC_KINDS` in `doc.ts`. `layout.ts` lays a document out as drawing operations measured with the real font
+(Arimo, already in `public/fonts`); the preview draws them as inline SVG and `pdf.ts` draws the same
+operations with pdf-lib, so the preview matches the PDF. Pagination repeats the table header and numbers
+pages. Opt-in "Remember my details" keeps the sender profile in localStorage. Tests: `tests/kit/business.test.ts` (48).
+
+| Tool | Slug | Status | Workspace | Notes |
+|---|---|---|---|---|
+| Break-even Calculator | `break-even-calculator` | COMPLETE | form | units and revenue, contribution margin, target profit, profit table |
+| Commission Calculator | `commission-calculator` | COMPLETE | form | flat, marginal tiers, whole-amount tiers; base pay |
+| Conversion Rate Calculator | `conversion-rate` | COMPLETE | form | Wilson 95% range, revenue per visitor, AOV, target |
+| CPC Calculator | `cpc-calculator` | COMPLETE | form | solve for CPC, cost or clicks |
+| CPM Calculator | `cpm-calculator` | COMPLETE | form | solve for CPM, cost or impressions |
+| CTR Calculator | `ctr-calculator` | COMPLETE | form | solve for CTR, clicks or impressions |
+| ROAS Calculator | `roas-calculator` | COMPLETE | form | break-even ROAS from margin, profit after ads |
+| ROI Calculator | `roi-calculator` | COMPLETE | form | other costs, annualised return, money multiple |
+| Profit Margin & Markup Calculator | `profit-margin` | COMPLETE | form | **also covers `markup-calculator`**: 5 directions (cost+price, cost+margin, cost+markup, price+margin, price+markup) |
+| Revenue Calculator | `revenue-calculator` | COMPLETE | form | monthly compounding projection, run rate |
+| Hourly ↔ Annual Salary Calculator | `salary-calculator` | COMPLETE | form | 8 pay periods, hours/days/paid weeks |
+| Freelance Rate Calculator | `freelance-rate-calculator` | COMPLETE | form | income ÷ (1 − tax) + costs, safety margin, billable hours |
+| Invoice Generator | `invoice-generator` | COMPLETE | component | **also covers `bill-generator`**; tax per line or for all, CGST/SGST split, discount, shipping, part-payment, logo, total in words |
+| Proforma Invoice | `proforma-invoice` | COMPLETE | component | HS code column, "not a demand for payment" notice |
+| Quote / Estimate Generator | `quote-generator` | COMPLETE | component | valid-until date, acceptance signature line |
+| Receipt Generator | `receipt-generator` | COMPLETE | component | PAID stamp, payment method, part-payment balance |
+| Credit Note | `credit-note` | COMPLETE | component | original invoice reference |
+| Purchase Order Generator | `purchase-order` | COMPLETE | component | deliver-to address, authorised-by line |
+| Packing Slip | `packing-slip` | COMPLETE | component | no prices; ordered vs shipped, "to follow" |
+| Expense Report | `expense-report` | COMPLETE | component | categories (with suggestions), totals by category, advance |
+| Timesheet to Invoice | `invoice-hours` | COMPLETE | component | hours as 1.5 / 1:30 / 90m, per-entry rounding, per-line rates |
+
+**All 21 built; none deferred.**
+
 ## Completed categories
 
 ### Text — COMPLETE (2026-12-11)
@@ -500,6 +541,24 @@ Verification:
   swatch order, Font Pairing select labels, colour-blindness clash list length, a hidden copy button in the
   glyph grid
 
+### Business — COMPLETE (2026-12-12)
+
+21 built (23 inventory pages, 2 folded in); none deferred.
+
+Verification:
+- Unit tests: full suite **810/810** (19 files, 48 Business); `npx tsc --noEmit` clean
+- Clean production build: 362 pages, shared JS 106 kB (+1 kB of registry data); the circular-chunk warning
+  is the same one `main` has
+- Routes: all 21 `/tools/<slug>` and both `/fonts/Arimo-*.ttf` return 200; sitemap 356 URLs; Everyday hub lists the tools
+- Browser click test (production): 22/22 pages (Everyday hub + 21 tools), 158 clicks, 0 JS errors
+- Real downloads in Edge (production): invoice, packing slip and expense report PDFs saved and rendered with
+  pdf.js; text extractable, ~73 KB each
+- Layout audit (production, 390/768/1440): 66/66 ok
+- Hard-coded colours: only the document paper (white), the logo backing and the JPEG flatten fill
+- Screenshots: invoice (desktop), expense report and freelance rate (phone, dark); fixed from them: duplicate
+  "Bill to"/"From" headings in the address blocks
+- Fixed during testing: amounts typed as words ("two") were read as 0 instead of being flagged
+
 ## Final regression requirement (Phase 6, requested by the owner)
 
 When every category is complete, run regression tests on **every tool on the site** (original 78 and all new ones): full `npx vitest run`, `npx tsc --noEmit`, a clean production build, a 200 check on every route, and `scripts/qa/click-test.mjs` on every tool page. Record the per-tool result here before the project is called done.
@@ -515,5 +574,12 @@ When every category is complete, run regression tests on **every tool on the sit
 - Two near-duplicate pairs existed before this work (initial commit): `sql-query-formatter` vs `sql-formatter`,
   and `css-beautifier` (Beautifier & Minifier) vs `css-minifier`. Left in place pending the owner's decision,
   since removing a page drops its URL.
+
+- **pdf-lib font subsetting corrupts Arimo** (found while building Business, 2026-12-12): with
+  `embedFont(bytes, { subset: true })` most letters render blank in PDF viewers (pdf.js, Poppler), although copying
+  the text still works. Business avoids it with `features/kit/business/prune.ts` (empties unused glyph outlines but
+  keeps glyph ids, then embeds with `subset: false`; ~35 KB per font). The existing PDF tools still use
+  `subset: true` through `embedPdfFont` (`features/pdf-tools/engines/pdfFonts.ts`: HTML to PDF headers and
+  `typesetText.ts`), so they are probably affected. **Not changed; waiting for the owner's go-ahead.**
 
 - Port 3000 on the developer machine was serving a partly overwritten `.next` build (404/500). Fix: stop the server, delete `.next`, `npm run build`, `npm start` (or use `npm run dev`). Not a code defect: every route returns 200 on a clean build.

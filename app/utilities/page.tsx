@@ -9,10 +9,10 @@ const hubCards = utilityTools.map(toDevToolHubCard);
 
 export const metadata: Metadata = {
   title: {
-    absolute: `Everyday Tools: ${utilityTools.length} Free Calculators, Converters and Timers | Baby Got Tools`,
+    absolute: `Everyday Tools: ${utilityTools.length} Free Calculators, Converters, Invoices and Timers | Baby Got Tools`,
   },
   description:
-    "Unit converters, percentage and loan calculators, date and time-zone tools, timers, QR codes and barcodes. Free, and they run in your browser.",
+    "Unit converters, percentage, loan and business calculators, invoices, quotes and receipts, date and time-zone tools, timers, QR codes and barcodes. Free, and they run in your browser.",
   alternates: { canonical: "/utilities" },
   openGraph: {
     title: "Everyday Tools | Baby Got Tools",
@@ -38,8 +38,8 @@ export default function UtilitiesHubPage() {
         tools={hubCards}
         breadcrumbLabel="Everyday Tools"
         title="Everyday Tools"
-        intro="Convert units, work out a percentage or a loan payment, count days between dates, check the time in another city, run a timer, or make a QR code or barcode. Type your numbers and the answer updates as you go."
-        searchPlaceholder={`Search ${utilityTools.length} everyday tools, try “loan”, “days”, “QR”…`}
+        intro="Convert units, work out a percentage, a loan payment or a profit margin, count days between dates, check the time in another city, run a timer, make a QR code or barcode, or create an invoice, quote or receipt as a PDF. Type your numbers and the answer updates as you go."
+        searchPlaceholder={`Search ${utilityTools.length} everyday tools, try “loan”, “invoice”, “QR”…`}
         searchAriaLabel="Search everyday tools"
         stats={[
           { label: "TOOLS", value: String(utilityTools.length), icon: "grid_view" },

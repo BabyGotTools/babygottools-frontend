@@ -42,6 +42,11 @@ colour chips that copy their value. Field types: `colorText` (any CSS colour as 
 picker converts the colour to hex through canvas `fillStyle`) and number fields with `slider: true`.
 Design components share small UI pieces (cards, inputs, buttons, slider, colour field, file drop, code block,
 SVG→PNG helper) in `features/kit/design/components/ui.tsx`; reuse them for later categories.
+Business documents (invoice, quote, receipt…) share `features/kit/business/components/DocBuilder.tsx`; a new
+document type is an entry in `DOC_KINDS` (`doc.ts`) plus a one-line wrapper export. To make any PDF with real
+fonts, reuse `layout.ts` (operations measured with `measure.ts`) and `pdf.ts`; **never embed fonts with pdf-lib's
+`subset: true`** (it blanks most Arimo letters); use `pruneFont` from `prune.ts` with `subset: false` instead.
+Business tools live in the Everyday registry (`data/utilityTools.ts`, kit `"business"`).
 `KitWorkspace` wraps every loaded tool in `data-tool-ready`, which the click test waits for.
 `scripts/qa/probe-playgrounds.mjs` checks the playground runtimes in a real browser.
 To add a category, add its loaders to `LOADERS` / `COMPONENT_LOADERS` in `KitWorkspace.tsx` and
@@ -65,7 +70,8 @@ extend `KitCategory` in `data/devToolTypes.ts`.
   Required for every category from Data onwards, together with a check for hard-coded colours in new
   components (only barcode/QR white, camera black and user-content colours are allowed).
 
-On Windows Git Bash, prefix commands that pass `/paths` with `MSYS_NO_PATHCONV=1`.
+On Windows Git Bash, prefix commands that pass `/paths` with `MSYS_NO_PATHCONV=1`. Without it, Git Bash turns `/tools/x` into
+`C:/Program Files/Git/tools/x` and browser scripts fail with "Cannot navigate to invalid URL" (pages look blank).
 
 **Server hygiene (learned the hard way):** stopping a background `next dev`/`next start` task
 does not always kill its Node child. Before any build, make sure nothing listens on port 3200
