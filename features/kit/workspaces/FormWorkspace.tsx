@@ -144,6 +144,7 @@ export default function FormWorkspace({ spec }: { spec: FormToolSpec }) {
   const primary = result.results?.filter((r) => r.primary) ?? [];
   const rest = result.results?.filter((r) => !r.primary) ?? [];
   const copyAll = (result.results ?? []).map((r) => `${r.label}: ${r.value}`).join("\n");
+  /* A code result has its own Copy button; "Copy all" is only for labelled rows. */
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-4 items-start">
@@ -181,7 +182,7 @@ export default function FormWorkspace({ spec }: { spec: FormToolSpec }) {
         <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-b border-line">
           <span className="font-medium text-on-surface">Result</span>
           <div className="flex items-center gap-1.5">
-            {copyAll && <CopyButton value={copyAll} className={BTN} iconSize={16} label="Copy all" />}
+            {copyAll && !result.code && <CopyButton value={copyAll} className={BTN} iconSize={16} label="Copy all" />}
             {result.download && (
               <DownloadButton
                 value={result.download.content}
@@ -235,6 +236,22 @@ export default function FormWorkspace({ spec }: { spec: FormToolSpec }) {
           </dl>
         )}
 
+        {result.code && (
+          <div className="px-5 pt-4 pb-5">
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <span className="text-label-md font-medium text-on-surface">{result.code.label ?? "Output"}</span>
+              <CopyButton value={result.code.text} className={BTN} iconSize={16} label="Copy" />
+            </div>
+            <pre
+              tabIndex={0}
+              aria-label={result.code.label ?? "Output"}
+              className="max-h-[520px] overflow-auto rounded-xl bg-surface-container-low p-4 font-mono text-[13px] leading-relaxed text-on-surface whitespace-pre focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              {result.code.text}
+            </pre>
+          </div>
+        )}
+
         {result.svg && (
           <div className="px-5 py-5 flex justify-center bg-white" dangerouslySetInnerHTML={{ __html: result.svg }} />
         )}
@@ -279,7 +296,7 @@ export default function FormWorkspace({ spec }: { spec: FormToolSpec }) {
           </div>
         )}
 
-        {!result.results?.length && !result.table && !result.svg && !result.note && !working && (
+        {!result.results?.length && !result.table && !result.svg && !result.code && !result.note && !working && (
           <p className="px-5 py-8 text-body-md text-tx-faint">Fill in the fields to see the result.</p>
         )}
       </section>

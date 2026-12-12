@@ -24,6 +24,10 @@ export interface KitToolDef {
   popularity?: number;
   /** What the privacy answer calls the user's input ("Your text", "Your file"). */
   subject?: string;
+  /** Overrides the registry-wide category (the developer hub filters by it). */
+  category?: ToolCategory;
+  /** Replaces the automatic "nothing is uploaded" answer, for tools that do send data (an HTTP client). */
+  privacy?: string;
 }
 
 /** Anything that can be shown as a related tool. */
@@ -63,7 +67,7 @@ export function expandKitTools(
       heroDesc: d.heroDesc,
       icon: d.icon,
       accent: "primary",
-      category,
+      category: d.category ?? category,
       popularity: d.popularity ?? 50,
       tags: d.tags,
       badges: [],
@@ -72,7 +76,7 @@ export function expandKitTools(
       capabilities: [],
       related,
       relatedHeading: "Related tools",
-      faqs: [...d.faqs, privacyFaq(d.subject ?? "Your text")],
+      faqs: [...d.faqs, d.privacy ? { q: "Is my input sent anywhere?", a: d.privacy } : privacyFaq(d.subject ?? "Your text")],
       faqHeading: `Questions about ${d.title}`,
       kit,
     };

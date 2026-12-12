@@ -6,14 +6,14 @@ configured.
 
 | Field | Value |
 |---|---|
-| Last activity | 2026-12-11 (Utilities committed) |
-| Current category | Developer (3 of 12) |
+| Last activity | 2026-12-12 (Developer committed) |
+| Current category | Data (4 of 12) |
 | Current tool | — (category planning) |
 | Current stage | RESEARCH |
-| Last completed task | Utilities category COMPLETE and committed |
-| Current task | List missing Developer tools from the inventory and plan shared engines |
-| Next pending task | First Developer tool |
-| Latest test results | full suite 479/479; tsc clean; 106/106 pages click-tested |
+| Last completed task | Developer category COMPLETE and committed |
+| Current task | List missing Data tools and plan shared engines |
+| Next pending task | First Data tool |
+| Latest test results | full suite 621/621; tsc clean; 131/131 pages click-tested; probe 8/8 |
 | Blocked | No |
 | Current tool complete | — |
 

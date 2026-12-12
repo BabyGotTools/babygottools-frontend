@@ -62,7 +62,7 @@ const INSPECT_AND_CLICK = `(async () => {
   const isTool = location.pathname.startsWith("/tools/");
   let workspaceReady = !isTool;
   for (let i = 0; isTool && i < 100; i++) {
-    if (document.querySelector('main textarea, main input, main canvas, main [role=alert], main [role=timer]') && !document.querySelector('main [aria-busy=true]')) { workspaceReady = true; break; }
+    if (document.querySelector('main [data-tool-ready], main textarea, main input, main canvas, main [role=alert], main [role=timer]') && !document.querySelector('main [aria-busy=true]')) { workspaceReady = true; break; }
     await new Promise((r) => setTimeout(r, 250));
   }
   if (!workspaceReady) errs.push("workspace did not render within 25 s");

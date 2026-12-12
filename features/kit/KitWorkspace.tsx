@@ -13,11 +13,13 @@ type ComponentModule = { COMPONENTS: Record<string, () => Promise<{ default: Com
 const LOADERS: Partial<Record<KitCategory, () => Promise<SpecModule>>> = {
   text: () => import("./text/specs"),
   utilities: () => import("./utilities/specs"),
+  developer: () => import("./developer/specs"),
 };
 
 /** Custom-interface tools (stopwatch, keypad calculator…), one chunk per component. */
 const COMPONENT_LOADERS: Partial<Record<KitCategory, () => Promise<ComponentModule>>> = {
   utilities: () => import("./utilities/components"),
+  developer: () => import("./developer/components"),
 };
 
 export default function KitWorkspace({ tool }: { tool: DevTool }) {
@@ -67,7 +69,16 @@ export default function KitWorkspace({ tool }: { tool: DevTool }) {
   if (!spec || (spec.kind === "component" && !Custom)) {
     return <div className="h-80 rounded-[18px] bg-surface-container-low animate-pulse" aria-busy="true" />;
   }
-  if (spec.kind === "form") return <FormWorkspace spec={spec} />;
-  if (spec.kind === "component" && Custom) return <Custom />;
-  return <TextToolWorkspace spec={spec as Extract<ToolSpec, { kind: "text" }>} />;
+  /* data-tool-ready lets automated checks know the workspace has loaded, whatever it contains. */
+  return (
+    <div data-tool-ready="">
+      {spec.kind === "form" ? (
+        <FormWorkspace spec={spec} />
+      ) : spec.kind === "component" && Custom ? (
+        <Custom />
+      ) : (
+        <TextToolWorkspace spec={spec as Extract<ToolSpec, { kind: "text" }>} />
+      )}
+    </div>
+  );
 }

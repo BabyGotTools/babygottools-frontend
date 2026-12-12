@@ -31,6 +31,11 @@ Three spec kinds exist (`features/kit/types.ts`):
   `random: true` adds a New button, `swap: [a, b]` adds a Swap button.
 - `kind: "component"`: a hand-written React component for tools with their own interaction
   (timers, calculators, QR scanner), registered in `features/kit/<cat>/components.ts`.
+Form results can include `code: { label, text }`, shown as a monospace block with its own Copy button
+(generators: SQL, cURL, fetch…). Kit definitions accept `category` (developer hub filter) and `privacy`
+(replaces the automatic "nothing is uploaded" answer, for tools that do send data, like the HTTP client).
+`KitWorkspace` wraps every loaded tool in `data-tool-ready`, which the click test waits for.
+`scripts/qa/probe-playgrounds.mjs` checks the playground runtimes in a real browser.
 To add a category, add its loaders to `LOADERS` / `COMPONENT_LOADERS` in `KitWorkspace.tsx` and
 extend `KitCategory` in `data/devToolTypes.ts`.
 

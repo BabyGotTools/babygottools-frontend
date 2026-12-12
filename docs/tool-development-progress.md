@@ -179,6 +179,129 @@ New shared pieces: `FormWorkspace` (fields → live results, primary value, copy
 | Scientific Calculator | `scientific-calculator` | COMPLETE | own expression parser (precedence, deg/rad, factorial) + page | no eval() |
 | Scientific Calculator Pro | `scientific-calculator-pro` | COMPLETE | memory, nCr/nPr, history + page + screenshot | |
 
+### 3. Developer — COMPLETE
+
+72 items from the inventory (69 missing, 3 partial). Built on the kit layer as `kit: "developer"`,
+appended to `devTools` in `data/devTools.ts`; each definition sets its hub filter category.
+
+Overlaps to resolve when reached (upgrade instead of duplicating where the existing tool covers it):
+`timestamp-converter` vs Utilities `unix-timestamp`; `html-playground` vs `html-viewer`;
+`mock-json` / `mock-data-generator` vs `api-mock-generator`.
+
+Families, in build order:
+
+| # | Family | Tools |
+|---|---|---|
+| A | Byte and character encoders | hex-encoder, hex-decoder, base32-encoder, binary-converter, octal-converter, ascii-converter, code-point-converter, unicode-converter, html-entities, html-decode, json-escape, json-unescape, regex-escape, rot13, morse-code |
+| B | JSON, SQL and markup transforms | json-flatten, json-unflatten, json-sort-keys, json-to-typescript, json-path, json-to-sql, csv-to-sql, sql-insert-generator, sql-in-clause, sql-minifier, html-minifier, xml-formatter, xml-validator |
+| C | Regex | regex-match-extractor, regex-splitter, regex-library |
+| D | URLs and web references | url-parser, url-cleaner, utm-cleaner, utm-builder, query-string-builder, github-url-parser, user-agent, mime-lookup, http-status, http-headers-reference |
+| E | Networking | subnet-calculator, cidr-splitter, ip-range-to-cidr, ip-converter, ipv6-calculator, chmod-calculator |
+| F | Request code | curl-generator, curl-converter, fetch-generator, axios-generator, httpie-generator, http-client |
+| G | Git | conventional-commit, git-branch-name, git-commands, gitignore-generator |
+| H | Versions and time | semver-parser, semver-calculator, timestamp-converter |
+| I | Hashes and tokens | hash-generator, jwt-generator |
+| J | Mock data | mock-csv, mock-json, mock-data-generator |
+| K | Browser | browser-info, keyboard-tester, ascii-table |
+| L | Playgrounds | css-playground, javascript-playground, html-playground, code-to-image |
+
+| Tool | Slug | Status | Tests | Notes |
+|---|---|---|---|---|
+| Hex Encoder | `hex-encoder` | COMPLETE | UTF-8 bytes, separators, prefixes + page | |
+| Hex Decoder | `hex-decoder` | COMPLETE | 0x, \\x, %, colons, unseparated, invalid UTF-8 + page | |
+| Base32 Encode / Decode | `base32-encoder` | COMPLETE | RFC 4648 vectors incl. Base32hex + page | |
+| Text ⇄ Binary | `binary-converter` | COMPLETE | both directions, unseparated runs + page | test fixed: 7-digit group is a valid byte |
+| Text ⇄ Octal | `octal-converter` | COMPLETE | both directions, C escapes, >377 rejected + page | |
+| Text ⇄ ASCII Codes | `ascii-converter` | COMPLETE | both directions, non-ASCII note + page | |
+| Text ⇄ Unicode Code Points | `code-point-converter` | COMPLETE | 6 notations each way, surrogate pairs + page | |
+| Unicode Escape Converter | `unicode-converter` | COMPLETE | JS/ES6/Python/CSS/HTML escapes, mixed-text unescape + page | CSS escapes only read when chosen (Windows paths) |
+| HTML Encoder | `html-entities` | COMPLETE | five specials, named/numeric non-ASCII + page | full HTML 4 table (252 names), case-sensitive |
+| HTML Decoder | `html-decode` | COMPLETE | named, numeric, Windows-1252 128–159, unknown names reported, round-trip + page | |
+| JSON Escape | `json-escape` | COMPLETE | JSON.parse round-trip, ASCII-only mode + page | |
+| JSON Unescape | `json-unescape` | COMPLETE | with/without quotes, bad escapes explained + page | |
+| Regex Escape | `regex-escape` | COMPLETE | self-match via RegExp, grep BRE, any-line alternation + page | |
+| ROT13 | `rot13` | COMPLETE | ROT13/5/18/47, Caesar ± shift, round-trips + page | |
+| Morse Code Translator | `morse-code` | COMPLETE | ITU table, look-alike dots/dashes, auto direction + page | no audio playback (text workspace) |
+
+**Family A complete (15/15).**
+| JSON Flatten | `json-flatten` | COMPLETE | dots/brackets, empty containers kept, `__proto__` safe + page | |
+| JSON Unflatten | `json-unflatten` | COMPLETE | round-trips flatten, clash errors, key = value lines + page | |
+| JSON Sort Keys | `json-sort-keys` | COMPLETE | deep sort, natural order, optional array sort, indent + page | |
+| JSON to TypeScript | `json-to-typescript` | COMPLETE | nested interfaces, optional fields, unions, shared shapes, root arrays + page | fixed: root came out as Root2 |
+| JSONPath Tester | `json-path` | COMPLETE | RFC 9535 selectors + filters on the bookstore example, paths, errors + page | own parser, no eval |
+| JSON to SQL INSERT | `json-to-sql` | COMPLETE | dialect quoting/literals, types, batching, upserts, transactions + page | shared INSERT engine |
+| CSV to SQL INSERT | `csv-to-sql` | COMPLETE | quoted fields, TSV, duplicate headers, typed cells + page | papaparse |
+| SQL INSERT Generator | `sql-insert-generator` | COMPLETE | form, typed row splitter, upsert per dialect + page + screenshot | new shared `code` result block in FormWorkspace |
+| SQL IN Clause Generator | `sql-in-clause` | COMPLETE | auto quoting, dedupe, chunked OR groups + page | |
+| SQL Minifier | `sql-minifier` | COMPLETE | strings/$$/quoted names untouched, hints kept + page | fixed: double spaces inside strings were collapsed |
+| HTML Minifier | `html-minifier` | COMPLETE | pre/textarea/script/style kept, conditional comments, boolean attrs + page | |
+| XML Formatter | `xml-formatter` | COMPLETE | pretty/minify, CDATA, 11 well-formedness errors with line/column + page | own tokenizer |
+| XML Validator | `xml-validator` | COMPLETE | summary, caret report + page | sample is valid (page shouldn't open on an error) |
+
+**Family B complete (13/13).**
+| Regex Match Extractor | `regex-match-extractor` | COMPLETE | literals, group/all/named output, limits, errors + page | |
+| Regex Splitter | `regex-splitter` | COMPLETE | String.split parity incl. groups and empty matches + page | |
+| Regex Patterns | `regex-library` | COMPLETE | 28 patterns × match/non-match examples + page + screenshot | component `RegexLibrary` with live tester |
+
+**Family C complete (3/3).**
+| URL Parser | `url-parser` | COMPLETE | scheme-less input, decoded parts, default ports + page | |
+| URL Cleaner | `url-cleaner` | COMPLETE | raw query filtering, site-specific tags, redirect unwrap, Amazon /dp/ + page | |
+| UTM Cleaner | `utm-cleaner` | COMPLETE | links inside prose, trailing punctuation kept + page | |
+| UTM Link Builder | `utm-builder` | COMPLETE | replace existing utm_, fragment last, normalising + page | form with code result |
+| Query String Builder | `query-string-builder` | COMPLETE | build/parse round-trip, flags, + vs %20 + page | |
+| GitHub URL Parser | `github-url-parser` | COMPLETE | web/raw/SSH/archive/PR/release links, raw/CDN/ZIP/API links + page | |
+| User-Agent Inspector | `user-agent` | COMPLETE | desktop/phone/tablet browsers, Android models, bots, HTTP clients + page | frozen-UA note |
+| MIME Type Lookup | `mime-lookup` | COMPLETE | ext/filename/MIME/wildcard lookups, valid type syntax + page | ~120 types |
+| HTTP Status Codes | `http-status` | COMPLETE | 62 codes unique, sorted, grouped + page + screenshot | shared `ReferenceList` component |
+| HTTP Headers Reference | `http-headers-reference` | COMPLETE | 48 headers unique, examples well-formed + page + phone screenshot | |
+
+**Family D complete (10/10).**
+| Subnet / CIDR Calculator | `subnet-calculator` | COMPLETE | strict parsing, masks, /0 /31 /32, scopes, binary split + page | |
+| Subnet Splitter | `cidr-splitter` | COMPLETE | equal splits, power-of-two rounding, limits, CSV + page | |
+| IP Range to CIDR | `ip-range-to-cidr` | COMPLETE | minimal aligned blocks, full range, CIDR → range + page | fixed: missing import |
+| IP Address Converter | `ip-converter` | COMPLETE | 7 input forms, 11 output forms + page | fixed: dotted binary read as decimal |
+| IPv6 Calculator | `ipv6-calculator` | COMPLETE | RFC 5952 compression, zones, embedded IPv4, scopes, /64 counts, ip6.arpa + page | BigInt |
+| chmod Calculator | `chmod-calculator` | COMPLETE | octal ⇄ symbolic incl. special bits, chmod args, descriptions + page + phone screenshot | fixed: umask now shown for files (666) and folders (777) |
+
+**Family E complete (6/6).**
+| cURL Generator | `curl-generator` | COMPLETE | shell quoting, -X rules, -I, forms, multipart, basic auth + page | shared request form and model |
+| fetch() Code Generator | `fetch-generator` | COMPLETE | exact output, FormData, .then style, generated code parses + page | |
+| Axios Code Generator | `axios-generator` | COMPLETE | config object, auth option, generated code parses + page | |
+| HTTPie Command Generator | `httpie-generator` | COMPLETE | = vs :=, --raw for nested JSON, --form, -a + page | |
+| cURL Converter | `curl-converter` | COMPLETE | shell tokenizer ($'…', continuations, combined flags), 20+ curl options, 6 targets + page | Python/Go/PHP writers |
+| HTTP Client | `http-client` | COMPLETE | page + Send clicked in browser test | component; real request from the browser; privacy answer overridden (new `privacy` field on kit defs) |
+
+**Family F complete (6/6).**
+| Conventional Commit Builder | `conventional-commit` | COMPLETE | header/scope/!, wrap at 72, footers, warnings, git command quoting + page | fixed: "Closes #12" footer detection |
+| Git Branch Name Generator | `git-branch-name` | COMPLETE | ticket, accents, apostrophes, word-boundary cut, git-invalid chars + page | |
+| Git Command Reference | `git-commands` | COMPLETE | 42 unique commands in 8 groups + page | ReferenceList shows titles when key = example |
+| Gitignore Generator | `gitignore-generator` | COMPLETE | 26 templates, cross-template dedupe, custom lines + page | component |
+
+**Family G complete (4/4).**
+| SemVer Parser | `semver-parser` | COMPLETE | spec grammar, leading-v/zero errors, spec precedence order + page | |
+| SemVer Calculator | `semver-calculator` | COMPLETE | npm bump rules (7 kinds), 27 npm range cases incl. pre-release rule + page | |
+| Timestamp Converter | `timestamp-converter` | COMPLETE | s/ms/µs/ns, ISO with/without offset, DST zones, RFC 2822, 9 output formats + page | fixed: duplicate row key in UTC; distinct from Utilities `unix-timestamp` (live clock) |
+| Hash Generator | `hash-generator` | COMPLETE | MD5 (RFC 1321) + SHA/HMAC vectors (RFC 2104/4231), checksum compare + page + screenshot | own MD5; text or file |
+| JWT Generator / Signer | `jwt-generator` | COMPLETE | jwt.io HS256 vector, sign+verify for all 10 asymmetric algs, key errors + page + screenshot | WebCrypto, key pairs generated in browser |
+
+**Families H and I complete (5/5).**
+| Mock CSV Generator | `mock-csv` | COMPLETE | seeded determinism, safe emails/phones/IPs, all 35 field types, CSV quoting + page | shared fake-data engine |
+| Mock JSON Generator | `mock-json` | COMPLETE | typed placeholders, interpolation, repeat arrays, unknown-type help + page | |
+| Mock Data Generator | `mock-data-generator` | COMPLETE | 6 datasets × 5 formats (JSON/NDJSON/CSV/SQL/TS), seed repeatability + page | upgrades the partial `api-mock-generator` coverage without duplicating it (that one makes API response scenarios) |
+
+**Family J complete (3/3).**
+| ASCII Table | `ascii-table` | COMPLETE | 128 rows, codes, names, escapes, HTML entities + page | component with search |
+| Keyboard Inspector | `keyboard-tester` | COMPLETE | combo naming (Win/Mac), shortcut meanings + page | QA: workspace readiness now uses a `data-tool-ready` marker (no input on this page) |
+| Browser Info | `browser-info` | COMPLETE | page + screenshot | component, report copy |
+
+**Family K complete (3/3).**
+| HTML / CSS / JS Playground | `html-playground` | COMPLETE | doc builder (CSP, escaping), console shim + page + browser probe (console forwarding, sandbox attr) | upgrades partial `html-viewer` coverage; JS runs on Run only; fixed: console cleared by a no-op refresh |
+| CSS Playground | `css-playground` | COMPLETE | page + browser probe (examples load into preview) | 5 examples, width presets |
+| JavaScript Playground | `javascript-playground` | COMPLETE | worker source, line mapping + page + browser probe (runs, blocks fetch, maps lines, stops endless loop at 5 s) | Web Worker; fixed: wrapper frames hidden from stacks |
+| Code to Image | `code-to-image` | COMPLETE | theme CSS scoping + page + browser probe (highlighting) | highlight.js (20 explicit languages), html2canvas PNG/clipboard; fixed: unscoped theme selectors |
+
+**Family L complete (4/4). All 72 Developer items built.** Browser probe: `scripts/qa/probe-playgrounds.mjs`.
+
 ## Completed categories
 
 ### Text — COMPLETE (2026-12-11)
@@ -207,6 +330,28 @@ Category verification:
 - Responsive: 390 px checked on calculator pro, barcode, loan and time-zone pages. Wide result tables scroll sideways; added a "swipe" hint on phones and keyboard focus for the scroll area
 - Navigation: new `/utilities` hub ("Everyday" in header, footer and homepage section); tool breadcrumbs now point to it instead of `/#everyday`
 - Also fixed: the 404 page still said "all 33 utilities" and pushed people to Developer Tools; it now sends them home
+
+### Developer — COMPLETE (2026-12-12)
+
+All 72 items built (69 missing + 3 partial upgraded); none deferred. Overlaps resolved: `timestamp-converter`
+is a two-way format converter (Utilities `unix-timestamp` stays the live clock); `html-playground` adds
+separate HTML/CSS/JS panes, Run and a console to what `html-viewer` does; `mock-json` and
+`mock-data-generator` generate records from templates/datasets, where `api-mock-generator` makes API
+response scenarios.
+
+Category verification:
+- Unit tests: full suite **621/621** (142 Developer) — no regressions
+- `npx tsc --noEmit`: clean
+- Clean production build: 281 pages, shared JS 105 kB unchanged, tool pages 113 kB first load.
+  Developer engine chunk 60 kB gzip + specs 14 kB gzip, loaded only on Developer tool pages
+  (possible later optimisation: split the engine per family)
+- Routes: all 129 pages linked from `/developer-tools` return 200 (72 new ones all listed on the hub); hubs, sitemap (275 URLs) 200
+- Browser click test (production): 131/131 pages ok (home, hub, 129 tools), 0 JS errors
+- Browser probe (`scripts/qa/probe-playgrounds.mjs`, production): 8/8 — JS runs, fetch blocked, error lines mapped,
+  endless loop stopped at 5 s with the page responsive, HTML console forwarded, sandbox has no same-origin,
+  CSS examples load, code highlighted
+- Responsive: 390 px checked on subnet calculator, HTTP client, JS playground, chmod, headers reference
+- Fixed during verification: HTTP client showed a "GET has no body" note on first load
 
 ## Final regression requirement (Phase 6, requested by the owner)
 

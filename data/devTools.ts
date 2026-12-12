@@ -6,6 +6,8 @@
  *   stitch_baby_got_tools_homepage/baby_got_tools_json_formatter_validator(_light_mode)
  */
 
+import { expandKitTools } from "./kit/defineKitTool";
+import { kitDeveloperDefs } from "./kit/developer";
 import type {
   AccentTone,
   DevTool,
@@ -91,7 +93,7 @@ const rel = (slug: string, title: string, subtitle: string, icon: string, iconTo
 
 /* ============================ the registry ============================ */
 
-export const devTools: DevTool[] = tools([
+const baseDevTools: DevTool[] = tools([
   /* ---------------------------- formatters & linters ---------------------------- */
 
   {
@@ -2230,6 +2232,12 @@ export const categoryMeta: { key: DevToolCategory | "all"; label: string }[] = [
   { key: "generators", label: "Generators & IDs" },
   { key: "security", label: "Security & Tokens" },
   { key: "parsers", label: "Parsers & Inspectors" },
+];
+
+/** Base tools plus the kit Developer tools (data/kit/developer.ts). */
+export const devTools: DevTool[] = [
+  ...baseDevTools,
+  ...expandKitTools(kitDeveloperDefs, "developer", "encoders", baseDevTools),
 ];
 
 export const devToolCount = devTools.length;

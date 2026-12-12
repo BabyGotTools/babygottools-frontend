@@ -67,6 +67,8 @@ export interface FormResult {
   table?: { caption?: string; columns: string[]; rows: string[][] };
   /** Inline SVG we generated ourselves (barcodes, QR codes). */
   svg?: string;
+  /** Generated code or text (SQL, a cURL command…), shown in a monospace block with its own Copy button. */
+  code?: { label?: string; text: string };
   /** Short message; error marks invalid input. */
   note?: string;
   error?: boolean;
