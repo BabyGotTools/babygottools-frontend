@@ -478,7 +478,7 @@ export const kitDesignDefs: KitToolDef[] = [
     category: "design",
     subject: "Your SVG",
     tags: ["svg to png", "convert svg to png", "svg to jpg", "svg to webp", "rasterize svg", "svg converter"],
-    related: ["svg-inspector", "svg-optimizer", "background-generator", "image-converter"],
+    related: ["svg-inspector", "svg-optimizer", "background-generator", "image-compressor"],
     faqs: [
       { q: "Why does my text look different in the PNG?", a: "SVG text is drawn with fonts installed on your device. If the SVG uses a font you don't have, a fallback is used. Convert the text to outlines in your design app first for an exact result." },
       { q: "Why is part of my image missing?", a: "For safety, browsers don't load external files (linked images or fonts) when drawing an SVG as an image. Embed images in the SVG instead of linking them." },

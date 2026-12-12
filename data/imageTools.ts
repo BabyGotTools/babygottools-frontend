@@ -15,6 +15,7 @@ import type {
 } from "./devToolTypes";
 import { expandKitTools } from "./kit/defineKitTool";
 import { kitSocialImageDefs, kitSocialTextDefs } from "./kit/social";
+import { kitFilesImageDefs } from "./kit/files";
 
 const pulseChip = (label: string): ToolHeroChip => ({ label, style: "pulse" });
 const strongChip = (label = "100% Client-Side"): ToolHeroChip => ({ label, style: "strong" });
@@ -425,4 +426,5 @@ const baseImageTools: DevTool[] = [
 export const imageTools: DevTool[] = [
   ...baseImageTools,
   ...expandKitTools(kitSocialImageDefs, "social", "image", [...baseImageTools, ...kitSocialTextDefs]),
+  ...expandKitTools(kitFilesImageDefs, "files", "image", [...baseImageTools, ...kitSocialImageDefs]),
 ];

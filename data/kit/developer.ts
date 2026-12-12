@@ -210,7 +210,7 @@ export const kitDeveloperDefs: KitToolDef[] = [
     icon: "rotate_right",
     category: "encoders",
     tags: ["rot13", "rot47", "caesar cipher", "cipher", "spoiler", "obfuscate"],
-    related: ["morse-code", "base32-encoder", "binary-converter", "reverse-text"],
+    related: ["morse-code", "base32-encoder", "binary-converter", "reverse-lines"],
     faqs: [
       { q: "Is ROT13 encryption?", a: "No. Anyone can reverse it instantly. It only hides text from a casual glance, like a spoiler or a quiz answer." },
       { q: "What does ROT47 change?", a: "Every printable ASCII character from ! to ~, including digits and punctuation, rotated 47 places. Like ROT13, applying it twice gives back the original." },
@@ -380,7 +380,7 @@ export const kitDeveloperDefs: KitToolDef[] = [
     icon: "compress",
     category: "formatters",
     tags: ["sql minifier", "minify sql", "one line", "compress sql", "remove comments"],
-    related: ["sql-formatter", "sql-query-formatter", "sql-in-clause", "json-minifier"],
+    related: ["sql-formatter", "sql-query-formatter", "sql-in-clause", "json-formatter"],
     faqs: [
       { q: "Are comments inside strings safe?", a: "Yes. '-- like this' inside quotes is text, not a comment, and is left alone." },
       { q: "Does it keep optimizer hints?", a: "Yes. Oracle /*+ hints */ and MySQL /*! version comments */ change how a query runs, so they are always kept." },
@@ -396,7 +396,7 @@ export const kitDeveloperDefs: KitToolDef[] = [
     icon: "compress",
     category: "formatters",
     tags: ["html minifier", "minify html", "compress html", "remove whitespace", "page size"],
-    related: ["html-formatter", "css-minifier", "json-minifier", "html-entities"],
+    related: ["html-formatter", "css-minifier", "json-formatter", "html-entities"],
     faqs: [
       { q: "Will it change how my page looks?", a: "It shouldn't. Spaces between words and inline tags are collapsed to one space, never removed, and whitespace is only removed next to block elements like <div> and <p>, where browsers ignore it anyway." },
       { q: "Which attributes are tidied?", a: "type=\"text/javascript\" and type=\"text/css\" (the default anyway), and boolean attributes like checked=\"checked\", which become just checked." },
@@ -926,7 +926,7 @@ export const kitDeveloperDefs: KitToolDef[] = [
     icon: "schedule",
     category: "encoders",
     tags: ["timestamp converter", "epoch", "iso 8601", "rfc 2822", "unix time", "sql datetime", "date to timestamp"],
-    related: ["unix-timestamp", "timezone-converter", "semver-parser", "cron-expression-helper"],
+    related: ["unix-timestamp", "timezone-converter", "semver-parser", "cron-parser"],
     faqs: [
       { q: "How does it tell seconds from milliseconds?", a: "By length: up to 11 digits are seconds (good until the year 5138), 12 to 14 are milliseconds, 15 to 17 microseconds and longer ones nanoseconds." },
       { q: "Which time zone is used for “2026-03-15 15:00”?", a: "The one chosen above, because the text doesn't say. Add Z for UTC or an offset like +05:30 to make a timestamp mean the same thing everywhere." },
@@ -1090,7 +1090,7 @@ export const kitDeveloperDefs: KitToolDef[] = [
     category: "formatters",
     subject: "Your code",
     tags: ["css playground", "css editor", "live css", "flexbox", "grid", "responsive", "media queries"],
-    related: ["html-playground", "css-formatter", "css-minifier", "color-palette-generator"],
+    related: ["html-playground", "css-beautifier", "css-minifier", "palette-generator"],
     faqs: [
       { q: "Do media queries work at the preview widths?", a: "Yes. The preview is its own page, so at the phone width a @media (max-width: 600px) rule applies exactly as it would on a phone." },
       { q: "Can I use web fonts?", a: "Yes, from https:// sources: add an @import or a <link> to Google Fonts or another font host." },

@@ -52,6 +52,12 @@ from `data/kit/social.ts`). The canvas image editor (`features/kit/social/compon
 list of preset ids from `presets.ts`; a new platform page is a preset plus a one-line wrapper. Reuse
 `draw.ts` (`readImage`, `drawCover`, `canvasBlob`, bundled fonts via FontFace) for any canvas tool, and
 `fflate`'s `zipSync` for multi-file downloads (see `ImageResizer.tsx`).
+Files (kit `"files"`): eight tools in `data/utilityTools.ts`, `batch-images` in `data/imageTools.ts` (both from
+`data/kit/files.ts`). For any tool that takes files or folders, reuse `FilesDrop` from
+`features/kit/files/components/pick.tsx` (folder buttons and drag-drop of folders included); ZIP listing,
+signature detection and byte helpers are in `features/kit/files/`.
+Related tools may point to any hub: `expandKitTools` keeps `relatedSlugs`, resolved on the tool page by
+`resolveRelated` (`data/related.ts`); `tests/kit/related.test.ts` fails on a dead slug.
 `KitWorkspace` wraps every loaded tool in `data-tool-ready`, which the click test waits for.
 `scripts/qa/probe-playgrounds.mjs` checks the playground runtimes in a real browser.
 To add a category, add its loaders to `LOADERS` / `COMPONENT_LOADERS` in `KitWorkspace.tsx` and

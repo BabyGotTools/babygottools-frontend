@@ -10,6 +10,7 @@ import { utilityTools } from "@/data/utilityTools";
 import { PDF_TOOLS, pdfToolBySlug } from "@/data/pdfTools";
 import PdfToolShell from "@/features/pdf-tools/components/PdfToolShell";
 import { SEO_BY_SLUG } from "@/data/seoTitles";
+import { resolveRelated } from "@/data/related";
 import { OG_IMAGE } from "@/lib/site";
 import PdfWorkspaceLoader from "@/features/pdf-tools/components/PdfWorkspaceLoader";
 
@@ -68,8 +69,9 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     imageTools.find((t) => t.slug === slug) ??
     utilityTools.find((t) => t.slug === slug);
   if (!tool) notFound();
+  const withLinks = { ...tool, related: resolveRelated(tool, [...devTools, ...textTools, ...imageTools, ...utilityTools, ...PDF_TOOLS]) };
   return (
-    <ToolPageShell tool={tool}>
+    <ToolPageShell tool={withLinks}>
       {/* Workspaces load lazily per slug — see ToolWorkspaceLoader. */}
       <ToolWorkspaceLoader slug={slug} tool={tool} />
     </ToolPageShell>

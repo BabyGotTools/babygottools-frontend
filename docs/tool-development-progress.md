@@ -32,7 +32,7 @@ the final phase.
 | 6 | Design | 33 | CSS generators with live preview; no dependencies | preview workspace | COMPLETE (29 built, 4 folded in) |
 | 7 | Business | 23 | Calculators + printable documents (`pdf-lib` installed) | calculator workspace, document builder | COMPLETE (21 built, 2 folded in) |
 | 8 | Social | 17 | Canvas image templates and text formatters | canvas workspace | COMPLETE (16 built, 1 folded in) |
-| 9 | Files | 12 | File API + `fflate` (installed) | file input workspace | PENDING |
+| 9 | Files | 12 | File API + `fflate` (installed) | file input workspace | COMPLETE (9 built, 3 folded in) |
 | 10 | Images | 77 | Canvas processing; some need large models (background removal) | canvas workspace, file input | PENDING |
 | 11 | PDF | 39 | `pdf-lib` / `pdfjs-dist` installed; editors and redaction are complex | existing PDF shell | PENDING |
 | 12 | Media | 40 | Web Audio and MediaRecorder; video re-encoding needs ffmpeg.wasm (~30 MB) | file input, audio graph | PENDING |
@@ -491,6 +491,29 @@ appears below WCAG 3:1. Guide colours use theme tokens (`--c-error`, `--c-tertia
 | Social Image Resizer | `social-image-resizer` | COMPLETE | component | crop / fit with blur or colour, several sizes, ZIP |
 | Profile Picture Maker | `profile-picture-maker` | COMPLETE | component | round or square, zoom, ring, background |
 
+### 9. Files — COMPLETE
+
+12 inventory items → **9 planned**, 3 near-duplicates folded in: `zip-browser` → `zip-tool` (the extractor lists
+the archive first), `file-type-detector` → `file-inspector` (type detection is the inspector's first result),
+`folder-inspector` → `file-size-analyzer` (one folder analysis: sizes, counts by type, largest files).
+Overlap check: `hash-generator` hashes one file (File Compare and Duplicate Finder compare files), `hex-encoder`
+works on text (the Hex Viewer shows a file's bytes), `mime-lookup` maps extensions (the Inspector reads the
+content), `image-resizer`/`image-compressor` handle one image (the batch processor handles many and zips them).
+Registered as `kit: "files"`: eight on the **Everyday** hub (category `"utility"`, as Business), the batch
+image processor on the **Image** hub. Everything runs on the File API; `fflate` for ZIPs; SHA-256 via Web Crypto.
+
+| Tool | Slug | Status | Workspace | Notes |
+|---|---|---|---|---|
+| ZIP Extractor | `zip-tool` | COMPLETE | component | **also covers `zip-browser`**; list with sizes/dates, extract one, selected (ZIP) or all to a folder |
+| ZIP Creator | `zip-create` | COMPLETE | component | files and folders, keeps paths, compression level |
+| Batch Rename | `batch-rename` | COMPLETE | component | template tokens, find/replace, numbering, case; preview, clash check, ZIP |
+| Duplicate File Finder | `duplicate-files` | COMPLETE | component | size then SHA-256; groups, wasted space, CSV |
+| File Compare | `file-compare` | COMPLETE | component | identical or not, first difference with hex context |
+| File Inspector | `file-inspector` | COMPLETE | component | **also covers `file-type-detector`**; signatures, extension mismatch, entropy, hashes |
+| File Size Analyzer | `file-size-analyzer` | COMPLETE | component | **also covers `folder-inspector`**; folder tree by size, types, largest files |
+| Hex Viewer | `hex-viewer` | COMPLETE | component | virtual scrolling, go to offset, search, data inspector |
+| Batch Image Processor | `batch-images` | COMPLETE | component | resize, convert, compress many images to a ZIP (Image hub) |
+
 ## Completed categories
 
 ### Text — COMPLETE (2026-12-11)
@@ -615,6 +638,31 @@ Verification:
   character counter, thread splitter. Fixed from them: default blue and Sunset orange were below 3:1 with white
   text (the contrast warning showed on load), safe-area labels covered the headline, resizer cards stretched
   to the tallest card
+
+### Files — COMPLETE (2026-12-12)
+
+9 built (12 inventory pages, 3 folded in); none deferred. 8 on the Everyday hub, Batch Image Processor on the
+Image hub. Shared engines in `features/kit/files/` (`zip.ts` central-directory reader with ZIP64 and unsafe-path
+checks, `detect.ts` ~85 signatures, `rename.ts`, `folder.ts`, `bytes.ts`, `images.ts`); shared picker
+`components/pick.tsx` (`FilesDrop`: files, folders, drag-drop of folders).
+
+Also fixed: **related links across hubs.** A kit tool's related slugs were resolved only inside its own
+registry, so links to tools on other hubs were silently dropped (40 earlier tools showed fewer related tools
+than defined). `expandKitTools` now keeps `relatedSlugs` and `app/tools/[slug]/page.tsx` resolves them against
+every registry (`data/related.ts`). Seven dead related slugs in Developer and Design were repointed
+(e.g. `json-minifier` → `json-formatter`, `css-formatter` → `css-beautifier`). Test: `tests/kit/related.test.ts`.
+
+Verification:
+- Unit tests: full suite **887/887** (23 files, 35 Files, plus the related-links test); `npx tsc --noEmit` clean
+- Clean production build: 387 pages; only the circular-chunk warning `main` also has
+- Routes: all 9 `/tools/<slug>`, `/utilities` and `/image-tools` return 200; sitemap 381 URLs
+- Browser click test (production): 9/9 pages, 0 errors
+- Layout audit (production, 390/768/1440): 27/27 ok
+- Real downloads in Edge: ZIP Creator archive passes its CRC check; Batch Image Processor turned a 2400 × 1200
+  PNG into a 1600 × 800 JPEG inside `images.zip` (fit inside 1600 × 1600)
+- Screenshots: ZIP Extractor (desktop, phone dark), File Inspector (dark, extension-mismatch alert), Hex Viewer,
+  Batch Rename (phone), Batch Image Processor. Fixed from them: ZIP folder count was 0 for archives without
+  folder entries (now derived from paths), "1 path try" grammar
 
 ## Final regression requirement (Phase 6, requested by the owner)
 

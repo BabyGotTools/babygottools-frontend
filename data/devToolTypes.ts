@@ -76,6 +76,11 @@ export interface DevTool {
   /** "Engine Architecture" grid */
   capabilities: ToolCapability[];
   related: RelatedTool[];
+  /**
+   * Kit tools: every related slug as written. The tool page resolves these against all registries
+   * (resolveRelated), because a registry can't see tools defined in the others.
+   */
+  relatedSlugs?: string[];
   faqs: ToolFaq[];
   /** Section title above the boxed FAQ grid. */
   faqHeading?: string;

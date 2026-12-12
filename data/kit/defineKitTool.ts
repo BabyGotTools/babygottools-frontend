@@ -75,6 +75,7 @@ export function expandKitTools(
       heroMetrics: [],
       capabilities: [],
       related,
+      relatedSlugs: d.related,
       relatedHeading: "Related tools",
       faqs: [...d.faqs, d.privacy ? { q: "Is my input sent anywhere?", a: d.privacy } : privacyFaq(d.subject ?? "Your text")],
       faqHeading: `Questions about ${d.title}`,

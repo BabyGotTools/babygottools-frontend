@@ -12,11 +12,11 @@ export const metadata: Metadata = {
     absolute: `Everyday Tools: ${utilityTools.length} Free Calculators, Converters, Invoices and Timers | Baby Got Tools`,
   },
   description:
-    "Unit converters, percentage, loan and business calculators, invoices, quotes and receipts, date and time-zone tools, timers, QR codes and barcodes. Free, and they run in your browser.",
+    "Unit converters, percentage, loan and business calculators, invoices, quotes and receipts, date and time-zone tools, timers, QR codes, barcodes and ZIP and file tools. Free, and they run in your browser.",
   alternates: { canonical: "/utilities" },
   openGraph: {
     title: "Everyday Tools | Baby Got Tools",
-    description: `${utilityTools.length} calculators, converters, timers and code generators that run in your browser.`,
+    description: `${utilityTools.length} calculators, converters, timers, code generators and file tools that run in your browser.`,
     type: "website",
     url: "/utilities",
     images: [OG_IMAGE],
@@ -38,7 +38,7 @@ export default function UtilitiesHubPage() {
         tools={hubCards}
         breadcrumbLabel="Everyday Tools"
         title="Everyday Tools"
-        intro="Convert units, work out a percentage, a loan payment or a profit margin, count days between dates, check the time in another city, run a timer, make a QR code or barcode, or create an invoice, quote or receipt as a PDF. Type your numbers and the answer updates as you go."
+        intro="Convert units, work out a percentage, a loan payment or a profit margin, count days between dates, check the time in another city, run a timer, make a QR code or barcode, create an invoice, quote or receipt as a PDF, or open, make and inspect ZIPs and other files. Type your numbers and the answer updates as you go."
         searchPlaceholder={`Search ${utilityTools.length} everyday tools, try “loan”, “invoice”, “QR”…`}
         searchAriaLabel="Search everyday tools"
         stats={[

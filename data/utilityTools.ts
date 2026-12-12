@@ -14,6 +14,10 @@ import type {
 import { expandKitTools } from "./kit/defineKitTool";
 import { kitUtilityDefs } from "./kit/utilities";
 import { kitBusinessDefs } from "./kit/business";
+import { kitFilesDefs } from "./kit/files";
+import { devTools } from "./devTools";
+import { textTools } from "./textTools";
+import { imageTools } from "./imageTools";
 
 const pulseChip = (label: string): ToolHeroChip => ({ label, style: "pulse" });
 const strongChip = (label = "100% Client-Side"): ToolHeroChip => ({ label, style: "strong" });
@@ -193,9 +197,10 @@ const baseUtilityTools: DevTool[] = [
 
 const kitUtilityTools = expandKitTools(kitUtilityDefs, "utilities", "utility", baseUtilityTools);
 
-/** Hand-built tools first, then the kit Utilities tools (data/kit/utilities.ts), then Business (data/kit/business.ts). */
+/** Hand-built tools first, then the kit Utilities tools (data/kit/utilities.ts), then Business and Files (data/kit/business.ts, files.ts). */
 export const utilityTools: DevTool[] = [
   ...baseUtilityTools,
   ...kitUtilityTools,
   ...expandKitTools(kitBusinessDefs, "business", "utility", [...baseUtilityTools, ...kitUtilityTools]),
+  ...expandKitTools(kitFilesDefs, "files", "utility", [...baseUtilityTools, ...kitUtilityTools, ...devTools, ...textTools, ...imageTools]),
 ];
