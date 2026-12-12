@@ -1,6 +1,6 @@
 /** Shared types for the developer-tools registry. */
 
-export type DevToolCategory = "formatters" | "encoders" | "generators" | "security" | "parsers";
+export type DevToolCategory = "formatters" | "encoders" | "generators" | "security" | "parsers" | "data";
 
 /** Broader category space for the other registries (text/image/utility tools). */
 export type ToolCategory = DevToolCategory | "text" | "image" | "utility";
@@ -80,7 +80,26 @@ export interface DevTool {
   /** Section title above the boxed FAQ grid. */
   faqHeading?: string;
   sample?: string;
+  /**
+   * Set on tools built with the shared kit layer (features/kit/<kit>/specs.ts).
+   * ToolWorkspaceLoader renders these with KitWorkspace instead of a bespoke workspace.
+   */
+  kit?: KitCategory;
 }
+
+/** Categories whose tools use the shared kit workspaces. */
+export type KitCategory =
+  | "text"
+  | "utilities"
+  | "developer"
+  | "data"
+  | "security"
+  | "design"
+  | "business"
+  | "social"
+  | "files"
+  | "images"
+  | "media";
 
 /**
  * Slim projection of DevTool used by the category hub. Keeps the RSC client

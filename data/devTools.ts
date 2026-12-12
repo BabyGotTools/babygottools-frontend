@@ -6,6 +6,10 @@
  *   stitch_baby_got_tools_homepage/baby_got_tools_json_formatter_validator(_light_mode)
  */
 
+import { expandKitTools } from "./kit/defineKitTool";
+import { kitDeveloperDefs } from "./kit/developer";
+import { kitDataDefs } from "./kit/data";
+import { kitSecurityDefs } from "./kit/security";
 import type {
   AccentTone,
   DevTool,
@@ -91,7 +95,7 @@ const rel = (slug: string, title: string, subtitle: string, icon: string, iconTo
 
 /* ============================ the registry ============================ */
 
-export const devTools: DevTool[] = tools([
+const baseDevTools: DevTool[] = tools([
   /* ---------------------------- formatters & linters ---------------------------- */
 
   {
@@ -2221,6 +2225,7 @@ export const categoryLabels: Record<DevToolCategory, string> = {
   generators: "Generators & IDs",
   security: "Security & Tokens",
   parsers: "Parsers & Inspectors",
+  data: "Data & CSV",
 };
 
 export const categoryMeta: { key: DevToolCategory | "all"; label: string }[] = [
@@ -2230,6 +2235,15 @@ export const categoryMeta: { key: DevToolCategory | "all"; label: string }[] = [
   { key: "generators", label: "Generators & IDs" },
   { key: "security", label: "Security & Tokens" },
   { key: "parsers", label: "Parsers & Inspectors" },
+  { key: "data", label: "Data & CSV" },
+];
+
+/** Base tools plus the kit Developer tools (data/kit/developer.ts). */
+export const devTools: DevTool[] = [
+  ...baseDevTools,
+  ...expandKitTools(kitDeveloperDefs, "developer", "encoders", baseDevTools),
+  ...expandKitTools(kitDataDefs, "data", "data", baseDevTools),
+  ...expandKitTools(kitSecurityDefs, "security", "security", baseDevTools),
 ];
 
 export const devToolCount = devTools.length;

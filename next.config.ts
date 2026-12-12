@@ -6,6 +6,9 @@ const PDFJS_SERVERLESS_CDN =
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Build output folder. Defaults to .next; set NEXT_DIST_DIR (e.g. .next-qa)
+  // to run a QA build or dev server without touching a running server's files.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   // Both project folders live in the same workspace directory.
   outputFileTracingRoot: __dirname,
   // Dev convenience: proxy the platform API so the frontend stays same-origin.

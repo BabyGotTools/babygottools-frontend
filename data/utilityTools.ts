@@ -11,6 +11,8 @@ import type {
   ToolFaq,
   ToolHeroChip,
 } from "./devToolTypes";
+import { expandKitTools } from "./kit/defineKitTool";
+import { kitUtilityDefs } from "./kit/utilities";
 
 const pulseChip = (label: string): ToolHeroChip => ({ label, style: "pulse" });
 const strongChip = (label = "100% Client-Side"): ToolHeroChip => ({ label, style: "strong" });
@@ -29,7 +31,7 @@ const rel = (slug: string, title: string, subtitle: string, icon: string, iconTo
   iconTone,
 });
 
-export const utilityTools: DevTool[] = [
+const baseUtilityTools: DevTool[] = [
   {
     slug: "qr-code-generator",
     title: "QR Code Generator",
@@ -186,4 +188,10 @@ export const utilityTools: DevTool[] = [
       },
     ],
   },
+];
+
+/** Hand-built tools first, then the kit Utilities tools (data/kit/utilities.ts). */
+export const utilityTools: DevTool[] = [
+  ...baseUtilityTools,
+  ...expandKitTools(kitUtilityDefs, "utilities", "utility", baseUtilityTools),
 ];

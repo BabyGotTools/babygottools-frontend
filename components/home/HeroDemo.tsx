@@ -186,7 +186,7 @@ export default function HeroDemo() {
         <span className="text-on-surface-variant">
           Sent to a server: <span className="font-mono text-on-surface">0 bytes</span>
         </span>
-        <Link href="/tools/merge-pdf" className="link-draw font-medium text-on-surface inline-flex items-center gap-1">
+        <Link href="/tools/merge-pdf" className="link-draw font-medium text-on-surface inline-flex items-center gap-1 min-h-[32px]">
           Try it
           <Icon name="arrow_forward" size={16} />
         </Link>
