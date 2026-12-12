@@ -45,7 +45,7 @@ SVG→PNG helper) in `features/kit/design/components/ui.tsx`; reuse them for lat
 Business documents (invoice, quote, receipt…) share `features/kit/business/components/DocBuilder.tsx`; a new
 document type is an entry in `DOC_KINDS` (`doc.ts`) plus a one-line wrapper export. To make any PDF with real
 fonts, reuse `layout.ts` (operations measured with `measure.ts`) and `pdf.ts`; **never embed fonts with pdf-lib's
-`subset: true`** (it blanks most Arimo letters); use `pruneFont` from `prune.ts` with `subset: false` instead.
+`subset: true`** (it blanks most Arimo letters); embed with `embedPrunedFont` / `embedPdfFont` from `features/pdf-tools/engines/pdfFonts.ts` instead.
 Business tools live in the Everyday registry (`data/utilityTools.ts`, kit `"business"`).
 `KitWorkspace` wraps every loaded tool in `data-tool-ready`, which the click test waits for.
 `scripts/qa/probe-playgrounds.mjs` checks the playground runtimes in a real browser.

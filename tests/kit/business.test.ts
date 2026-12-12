@@ -40,7 +40,7 @@ import {
 } from "@/features/kit/business/engines";
 import { fontMeasure } from "@/features/kit/business/measure";
 import { renderPdf } from "@/features/kit/business/pdf";
-import { pruneFont } from "@/features/kit/business/prune";
+import { pruneFont } from "@/features/pdf-tools/engines/pruneFont";
 import { SPECS } from "@/features/kit/business/specs";
 import { COMPONENTS } from "@/features/kit/business/components";
 import { kitBusinessDefs } from "@/data/kit/business";

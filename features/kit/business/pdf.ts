@@ -3,13 +3,12 @@
  * (the page fetches /fonts/Arimo-*.ttf; tests read them from disk), and the same bytes give
  * the measurements, so the PDF matches the preview.
  */
-import fontkit from "@pdf-lib/fontkit";
 import { PDFDocument, rgb, type PDFFont, type PDFImage } from "pdf-lib";
 import type { BizDoc } from "./doc";
 import { DOC_KINDS } from "./doc";
 import { layoutDoc, type Layout } from "./layout";
 import { fontMeasure, type FontBytes } from "./measure";
-import { pruneFont } from "./prune";
+import { embedPrunedFont } from "../../pdf-tools/engines/pdfFonts";
 
 export type { FontBytes };
 
@@ -29,17 +28,14 @@ export async function renderPdf(doc: BizDoc, fonts: FontBytes, layout?: Layout):
   const me = fontMeasure(fonts);
   const lay = layout ?? layoutDoc(doc, me);
   const pdf = await PDFDocument.create();
-  pdf.registerFontkit(fontkit);
   const kind = DOC_KINDS[doc.type];
   pdf.setTitle(`${kind.title} ${doc.number}`.trim());
   pdf.setAuthor(doc.from.name.trim() || "");
   pdf.setCreator("Baby Got Tools");
   pdf.setProducer("Baby Got Tools (pdf-lib)");
-  // Embed each font with only the outlines this document uses (see prune.ts for why not `subset`).
-  const used = { regular: new Set<number>(), bold: new Set<number>() };
-  for (const p of lay.pages) for (const o of p.ops) if (o.k === "text") for (const g of me.glyphIds(o.s, o.bold)) used[o.bold ? "bold" : "regular"].add(g);
-  const reg: PDFFont = await pdf.embedFont(pruneFont(fonts.regular, used.regular), { subset: false });
-  const bold: PDFFont = await pdf.embedFont(pruneFont(fonts.bold, used.bold), { subset: false });
+  // Only the glyphs drawn are embedded (see embedPrunedFont for why not pdf-lib's `subset`).
+  const reg: PDFFont = await embedPrunedFont(pdf, fonts.regular);
+  const bold: PDFFont = await embedPrunedFont(pdf, fonts.bold);
   let logo: PDFImage | null = null;
   if (doc.logo) {
     const bytes = dataUrlBytes(doc.logo.dataUrl);

@@ -60,8 +60,4 @@ Then run `git log --oneline -8` and `git status`.
 Two near-duplicate pairs existed before this work: `sql-query-formatter` vs `sql-formatter`, and
 `css-beautifier` vs `css-minifier`. Removing either drops a live URL, so they were left in place.
 
-The existing PDF tools embed fonts with pdf-lib's `subset: true`, which blanks most letters of Arimo (see Known
-issues in the progress doc). Business uses a safe workaround (`prune.ts`); switching the PDF tools to it is
-waiting for the owner's go-ahead.
-
 Start by reading the docs, then research Social and write its plan into the progress doc before building.

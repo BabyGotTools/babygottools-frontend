@@ -577,9 +577,11 @@ When every category is complete, run regression tests on **every tool on the sit
 
 - **pdf-lib font subsetting corrupts Arimo** (found while building Business, 2026-12-12): with
   `embedFont(bytes, { subset: true })` most letters render blank in PDF viewers (pdf.js, Poppler), although copying
-  the text still works. Business avoids it with `features/kit/business/prune.ts` (empties unused glyph outlines but
-  keeps glyph ids, then embeds with `subset: false`; ~35 KB per font). The existing PDF tools still use
-  `subset: true` through `embedPdfFont` (`features/pdf-tools/engines/pdfFonts.ts`: HTML to PDF headers and
-  `typesetText.ts`), so they are probably affected. **Not changed; waiting for the owner's go-ahead.**
+  the text still works. **Fixed (owner approved, 2026-12-12):** every PDF that embeds a bundled font now goes
+  through `embedPrunedFont` / `embedPdfFont` in `features/pdf-tools/engines/pdfFonts.ts`, which embeds with
+  `subset: false` and, on save, swaps in a copy with unused outlines emptied (`pruneFont.ts`, glyph ids unchanged).
+  This covers Text to PDF (all three typefaces), Markdown to PDF, HTML to PDF headers/footers and the Business
+  documents. Checked by rendering the output with pdf.js; `tests/pdfFonts.test.ts` guards it. Output stays small
+  (a one-page Text to PDF is ~19 KB).
 
 - Port 3000 on the developer machine was serving a partly overwritten `.next` build (404/500). Fix: stop the server, delete `.next`, `npm run build`, `npm start` (or use `npm run dev`). Not a code defect: every route returns 200 on a clean build.
