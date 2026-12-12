@@ -22,56 +22,8 @@ import type {
   ToolHeroChip,
 } from "./pdfToolTypes";
 
-/* ---------------- helpers for recurring reference patterns ---------------- */
-
-const pulseChip = (label: string): ToolHeroChip => ({ label, style: "pulse" });
-const strongChip = (label = "100% In-Memory"): ToolHeroChip => ({ label, style: "strong" });
-const softChip = (label = "No Signups"): ToolHeroChip => ({ label, style: "soft" });
-
-const heroMetrics = (speed: string, savings: string, savingsNote: string): HeroMetric[] => [
-  { label: "Speed", value: speed, note: "per run", live: true },
-  { label: "Sandbox", value: "Air-Gap", note: "0 KB Network", lock: true },
-  { label: "Output", value: savings, note: savingsNote },
-];
-
-const engineSpecs = (engine: string, compliance: string): EngineSpecCell[] => [
-  { label: "THREAD POOL", value: "Web Workers" },
-  { label: "HEAP ALLOCATION", value: "512 MB Dynamic" },
-  { label: "SIMD SUPPORT", value: "Hardware Accelerated", tone: "tertiary" },
-  { label: "PDF COMPLIANCE", value: compliance },
-  { label: "RUNTIME", value: engine },
-  { label: "NETWORK", value: "0 KB Outbound", tone: "tertiary" },
-];
-
-const privacyCapability = (): {
-  title: string;
-  icon: string;
-  iconTone: AccentTone;
-  desc: string;
-  metaLabel: string;
-  metaValue: string;
-  metaTone: AccentTone;
-} => ({
-  title: "Zero Server Uploads",
-  icon: "cloud_off",
-  iconTone: "tertiary",
-  desc: "Your documents never leave the browser tab. Every byte is processed inside an in-memory sandbox — disconnect the network and every tool executes identically.",
-  metaLabel: "Network Footprint",
-  metaValue: "0 KB",
-  metaTone: "tertiary",
-});
-
-const related = (
-  slug: string,
-  title: string,
-  subtitle: string,
-  icon: string,
-  iconTone: AccentTone
-): RelatedTool => ({ slug, title, subtitle, icon, iconTone });
-
-/** Shortcut: related tools that live in the same category (hub + neighbors). */
-const pdfRelated = (slugs: [string, string, string, string][]): RelatedTool[] =>
-  slugs.map(([slug, title, subtitle, icon]) => related(slug, title, subtitle, icon, "primary"));
+import { pulseChip, strongChip, softChip, heroMetrics, engineSpecs, privacyCapability, related, pdfRelated } from "./pdfToolHelpers";
+import { MORE_PDF_TOOLS } from "./pdfToolsMore";
 
 export const PDF_TOOL_CATEGORIES: { value: PdfToolCategory | "all"; label: string }[] = [
   { value: "all", label: "All" },
@@ -80,9 +32,11 @@ export const PDF_TOOL_CATEGORIES: { value: PdfToolCategory | "all"; label: strin
   { value: "organize", label: "Page Operations & Organize" },
   { value: "optimize", label: "Optimization & Fix" },
   { value: "security", label: "Advanced & Security" },
+  { value: "edit", label: "Edit, Sign & Stamp" },
+  { value: "inspect", label: "View & Inspect" },
 ];
 
-export const PDF_TOOLS: PdfTool[] = [
+const BASE_PDF_TOOLS: PdfTool[] = [
   /* =================== Convert to PDF (7) =================== */
   {
     slug: "image-to-pdf",
@@ -133,7 +87,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["merge-pdf", "Merge PDF", "Combine documents in order", "call_merge"],
       ["compress-pdf", "Compress PDF", "Shrink the result", "compress"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["organize-pdf", "Organize PDF", "Rearrange the result", "grid_view"],
     ]),
     faqs: [
@@ -207,7 +161,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["excel-to-pdf", "Excel to PDF", "Spreadsheets with fit-to-page", "table_chart"],
       ["powerpoint-to-pdf", "PowerPoint to PDF", "Slide decks at 16:9", "slideshow"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["compress-pdf", "Compress PDF", "Shrink the result", "compress"],
     ]),
     faqs: [
@@ -281,7 +235,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["word-to-pdf", "Word to PDF", "Documents with tables", "description"],
       ["powerpoint-to-pdf", "PowerPoint to PDF", "Slide decks", "slideshow"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["merge-pdf", "Merge PDF", "Combine exports in order", "call_merge"],
     ]),
     faqs: [
@@ -355,7 +309,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["word-to-pdf", "Word to PDF", "Documents", "description"],
       ["excel-to-pdf", "Excel to PDF", "Spreadsheets", "table_chart"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["n-up-pdf", "N-up PDF", "Multiple slides per sheet", "auto_stories"],
     ]),
     faqs: [
@@ -437,7 +391,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["markdown-to-pdf", "Markdown to PDF", "Structured text to PDF", "markdown"],
       ["text-to-pdf", "Text to PDF", "Plain text typesetting", "match_case"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["html-viewer", "HTML Viewer", "Inspect & prettify HTML", "code"],
     ]),
     faqs: [
@@ -511,7 +465,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["markdown-to-pdf", "Markdown to PDF", "Rich text from Markdown", "markdown"],
       ["html-to-pdf", "HTML to PDF", "Markup with CSS", "code"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["word-to-pdf", "Word to PDF", "Office documents", "description"],
     ]),
     faqs: [
@@ -585,7 +539,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["text-to-pdf", "Text to PDF", "Plain text typesetting", "match_case"],
       ["html-to-pdf", "HTML to PDF", "Markup with CSS", "code"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["split-pdf", "Split PDF", "Break the result apart", "call_split"],
     ]),
     faqs: [
@@ -660,7 +614,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["word-to-pdf", "Word to PDF", "The reverse direction", "description"],
       ["pdf-to-text", "PDF to Text", "Raw text extraction", "notes"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["ocr-pdf", "OCR PDF", "Text from scans first", "document_scanner"],
     ]),
     faqs: [
@@ -734,7 +688,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["excel-to-pdf", "Excel to PDF", "The reverse direction", "table_chart"],
       ["pdf-to-word", "PDF to Word", "Document conversion", "article"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["ocr-pdf", "OCR PDF", "Searchable scans first", "document_scanner"],
     ]),
     faqs: [
@@ -762,17 +716,17 @@ export const PDF_TOOLS: PdfTool[] = [
   {
     slug: "pdf-to-jpg",
     title: "PDF to JPG",
-    desc: "Render PDF pages as high-quality JPG or PNG images, packaged into a ZIP when there are several.",
+    desc: "Render PDF pages as high-quality JPG, PNG or WebP images, packaged into a ZIP when there are several.",
     heroDesc:
-      "Rasterize every page of a PDF into crisp JPG or PNG images at the resolution you choose. One page downloads directly; multiple pages are bundled into an ordered ZIP archive — rendered entirely in your browser.",
-    heroMeta: "Canvas Rasterizer • JPG / PNG • ZIP Output",
+      "Rasterize every page of a PDF into crisp JPG, PNG or WebP images at the resolution you choose. One page downloads directly; multiple pages are bundled into an ordered ZIP archive — rendered entirely in your browser.",
+    heroMeta: "Canvas Rasterizer • JPG / PNG / WebP • ZIP Output",
     icon: "photo_library",
     accent: "primary",
     category: "export",
     popularity: 93,
-    tags: ["pdf", "jpg", "png", "image", "render", "convert"],
+    tags: ["pdf", "jpg", "png", "webp", "image", "render", "convert"],
     heroChips: [pulseChip("Canvas Pipeline"), strongChip("1×–3× Scale"), softChip("ZIP Bundling")],
-    heroMetrics: heroMetrics("0.08s", "JPG / PNG", "per page"),
+    heroMetrics: heroMetrics("0.08s", "JPG / PNG / WebP", "per page"),
     telemetryLabel: "Rasterization Telemetry",
     engineVersion: "pdf.js 4.7",
     capabilities: [
@@ -786,10 +740,10 @@ export const PDF_TOOLS: PdfTool[] = [
         metaTone: "primary",
       },
       {
-        title: "JPG Quality Slider",
+        title: "Quality Slider",
         icon: "tune",
         iconTone: "secondary",
-        desc: "JPEG pages encode at 50–100% quality with a white underlay so transparent areas never turn black; PNG stays lossless for graphics.",
+        desc: "JPG and WebP pages encode at 50–100% quality with a white underlay so transparent areas never turn black; PNG stays lossless for graphics.",
         metaLabel: "Quality",
         metaValue: "50–100%",
         metaTone: "secondary",
@@ -808,13 +762,13 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["image-to-pdf", "Image to PDF", "The reverse direction", "image"],
       ["pdf-to-powerpoint", "PDF to PowerPoint", "Slides from pages", "co_present"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["pdf-to-text", "PDF to Text", "Text instead of pixels", "notes"],
     ]),
     faqs: [
       {
-        q: "JPG or PNG — which should I pick?",
-        a: "JPG for photos and scans (much smaller); PNG for crisp line art, screenshots, or anything with flat colors and text you want pixel-exact.",
+        q: "JPG, PNG or WebP — which should I pick?",
+        a: "JPG for photos and scans that must open anywhere; PNG for crisp line art and text you want pixel-exact; WebP for the web, where it is usually smaller than JPG at the same quality.",
       },
       {
         q: "How large can a page render be?",
@@ -830,7 +784,7 @@ export const PDF_TOOLS: PdfTool[] = [
       },
     ],
     dropzoneMeta: "Single PDF • Max 150MB • Rendered In-Memory",
-    engineSpecs: engineSpecs("pdf.js canvas", "JPEG/JFIF · PNG + ZIP"),
+    engineSpecs: engineSpecs("pdf.js canvas", "JPEG/JFIF · PNG · WebP + ZIP"),
   },
 
   {
@@ -882,7 +836,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["powerpoint-to-pdf", "PowerPoint to PDF", "The reverse direction", "slideshow"],
       ["pdf-to-jpg", "PDF to JPG", "Same renderer, image output", "photo_library"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["n-up-pdf", "N-up PDF", "Handout-style sheets", "auto_stories"],
     ]),
     faqs: [
@@ -956,7 +910,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["markdown-to-pdf", "Markdown to PDF", "The reverse direction", "markdown"],
       ["pdf-to-text", "PDF to Text", "Plain text instead", "notes"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["ocr-pdf", "OCR PDF", "Scans first", "document_scanner"],
     ]),
     faqs: [
@@ -1030,7 +984,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["text-to-pdf", "Text to PDF", "The reverse direction", "match_case"],
       ["pdf-to-word", "PDF to Word", "Structured DOCX instead", "article"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["ocr-pdf", "OCR PDF", "Scans first", "document_scanner"],
     ]),
     faqs: [
@@ -1104,7 +1058,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["html-to-pdf", "HTML to PDF", "The reverse direction", "code"],
       ["pdf-to-markdown", "PDF to Markdown", "Markdown instead", "topic"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["html-viewer", "HTML Viewer", "Inspect the output", "code"],
     ]),
     faqs: [
@@ -1179,7 +1133,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["split-pdf", "Split PDF", "Break documents apart", "call_split"],
       ["organize-pdf", "Organize PDF", "Reorder pages visually", "grid_view"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["compress-pdf", "Compress PDF", "Shrink the merged file", "compress"],
     ]),
     faqs: [
@@ -1253,7 +1207,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["add-blank-page", "Add Blank Page", "Quick blank spacers", "note_add"],
       ["merge-pdf", "Merge PDF", "Append whole documents", "call_merge"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["extract-pages", "Extract Pages", "Pull the source range", "tab_unselected"],
     ]),
     faqs: [
@@ -1327,7 +1281,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["merge-pdf", "Merge PDF", "The reverse operation", "call_merge"],
       ["extract-pages", "Extract Pages", "Pull selected pages", "tab_unselected"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["delete-pages", "Delete Pages", "Remove instead of divide", "delete"],
     ]),
     faqs: [
@@ -1401,7 +1355,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["split-pdf", "Split PDF", "Divide by ranges", "call_split"],
       ["delete-pages", "Delete Pages", "Remove selected instead", "delete"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["organize-pdf", "Organize PDF", "Full reorder", "grid_view"],
     ]),
     faqs: [
@@ -1475,7 +1429,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["rotate-pages", "Rotate Pages", "Rotation-only tool", "rotate_90_degrees_cw"],
       ["delete-pages", "Delete Pages", "Removal-focused", "delete"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["merge-pdf", "Merge PDF", "Combine documents", "call_merge"],
     ]),
     faqs: [
@@ -1549,7 +1503,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["extract-pages", "Extract Pages", "Keep the selection instead", "tab_unselected"],
       ["split-pdf", "Split PDF", "Divide the document", "call_split"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["organize-pdf", "Organize PDF", "Reorder remaining pages", "grid_view"],
     ]),
     faqs: [
@@ -1623,7 +1577,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["organize-pdf", "Organize PDF", "Rotate + reorder", "grid_view"],
       ["n-up-pdf", "N-up PDF", "Compose sheets", "auto_stories"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["split-pdf", "Split PDF", "Divide documents", "call_split"],
     ]),
     faqs: [
@@ -1697,7 +1651,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["powerpoint-to-pdf", "PowerPoint to PDF", "Deck → N-up handout", "slideshow"],
       ["rotate-pages", "Rotate Pages", "Fix orientation first", "rotate_90_degrees_cw"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["compress-pdf", "Compress PDF", "Shrink the result", "compress"],
     ]),
     faqs: [
@@ -1771,7 +1725,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["insert-pages", "Insert Pages", "Splice real pages", "post_add"],
       ["rotate-pages", "Rotate Pages", "Orientation fixes", "rotate_90_degrees_cw"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["split-pdf", "Split PDF", "Divide documents", "call_split"],
     ]),
     faqs: [
@@ -1846,7 +1800,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["linearize-pdf", "Linearize PDF", "Fast web view", "bolt"],
       ["sanitize-pdf", "Sanitize PDF", "Strip hidden data", "security"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["merge-pdf", "Merge PDF", "Combine first, then compress", "call_merge"],
     ]),
     faqs: [
@@ -1919,7 +1873,7 @@ export const PDF_TOOLS: PdfTool[] = [
     ],
     related: pdfRelated([
       ["compress-pdf", "Compress PDF", "Actually reduce size", "compress"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["repair-pdf", "Repair PDF", "Fix broken xrefs", "build_circle"],
       ["sanitize-pdf", "Sanitize PDF", "Strip hidden data", "security"],
     ]),
@@ -2002,7 +1956,7 @@ export const PDF_TOOLS: PdfTool[] = [
     ],
     related: pdfRelated([
       ["linearize-pdf", "Linearize PDF", "Stream-ready output", "flash_on"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["compress-pdf", "Compress PDF", "Shrink after OCR", "compress"],
       ["repair-pdf", "Repair PDF", "Fix damaged scans", "build_circle"],
     ]),
@@ -2076,7 +2030,7 @@ export const PDF_TOOLS: PdfTool[] = [
     ],
     related: pdfRelated([
       ["sanitize-pdf", "Sanitize PDF", "Clean before sharing", "security"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["linearize-pdf", "Linearize PDF", "Optimize after repair", "bolt"],
       ["compress-pdf", "Compress PDF", "Shrink after repair", "compress"],
     ]),
@@ -2151,7 +2105,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["sanitize-pdf", "Sanitize PDF", "Strip hidden data", "security"],
       ["repair-pdf", "Repair PDF", "Fix structure first", "build_circle"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["rotate-pages", "Rotate Pages", "Orientation fixes", "rotate_right"],
     ]),
     faqs: [
@@ -2225,7 +2179,7 @@ export const PDF_TOOLS: PdfTool[] = [
     related: pdfRelated([
       ["flatten-pdf", "Flatten PDF", "Bake appearances", "layers_clear"],
       ["repair-pdf", "Repair PDF", "Fix structure", "build_circle"],
-      ["pdf", "PDF Hub", "All 29 document tools", "picture_as_pdf"],
+      ["pdf", "PDF Hub", "Every document tool", "picture_as_pdf"],
       ["compress-pdf", "Compress PDF", "Shrink after cleaning", "compress"],
     ]),
     faqs: [
@@ -2250,6 +2204,8 @@ export const PDF_TOOLS: PdfTool[] = [
     engineSpecs: engineSpecs("pdf-lib + qpdf-wasm", "ISO 32000-2 (PDF 2.0)"),
   },
 ];
+
+export const PDF_TOOLS: PdfTool[] = [...BASE_PDF_TOOLS, ...MORE_PDF_TOOLS];
 
 export function pdfToolBySlug(slug: string): PdfTool | undefined {
   return PDF_TOOLS.find((t) => t.slug === slug);

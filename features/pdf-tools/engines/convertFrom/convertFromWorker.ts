@@ -7,6 +7,7 @@ import type {
   ConvertFromWorkerResponse,
   HtmlFromPdfOptions,
   ImageFromPdfOptions,
+  ImageOutputFormat,
   MarkdownFromPdfOptions,
   PowerPointFromPdfOptions,
   TextFromPdfOptions,
@@ -44,7 +45,7 @@ function wordOptions(options: Record<string, unknown>): WordFromPdfOptions {
 
 function imageOptions(options: Record<string, unknown>): ImageFromPdfOptions {
   return {
-    format: options.format === "png" ? "png" : "jpeg",
+    format: options.format === "png" || options.format === "webp" ? options.format : "jpeg",
     scale: clampScale(Number(options.scale ?? 2)),
     quality: clampQuality(Number(options.quality ?? 0.9)),
     pageRange: typeof options.pageRange === "string" ? options.pageRange : "all",
@@ -102,7 +103,7 @@ function imageOutputName(
   base: string,
   singlePage: boolean,
   pageNumber: number,
-  format: "jpeg" | "png"
+  format: ImageOutputFormat
 ): string {
   const ext = imageExtension(format);
   return singlePage

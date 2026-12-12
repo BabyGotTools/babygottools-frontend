@@ -29,6 +29,12 @@ describe("related tools", () => {
     expect(repeated).toEqual([]);
   });
 
+  it("PDF tools link only to tools that exist", () => {
+    const hubs = new Set(["pdf", "image-tools", "developer-tools", "text-tools", "utility-tools"]);
+    const broken = PDF_TOOLS.flatMap((t) => t.related.filter((r) => !known.has(r.slug) && !hubs.has(r.slug)).map((r) => `${t.slug} → ${r.slug}`));
+    expect(broken).toEqual([]);
+  });
+
   it("leaves hand-built tools' related lists as they are", () => {
     const hand = tools.find((t) => !t.relatedSlugs && t.related.length)!;
     expect(resolveRelated(hand, sources)).toBe(hand.related);

@@ -111,12 +111,12 @@ export function describePageRange(
   return `${selectedPages.length} pages selected`;
 }
 
-export function imageExtension(format: ImageOutputFormat): "jpg" | "png" {
-  return format === "jpeg" ? "jpg" : "png";
+export function imageExtension(format: ImageOutputFormat): "jpg" | "png" | "webp" {
+  return format === "jpeg" ? "jpg" : format;
 }
 
-export function imageMimeType(format: ImageOutputFormat): "image/jpeg" | "image/png" {
-  return format === "jpeg" ? "image/jpeg" : "image/png";
+export function imageMimeType(format: ImageOutputFormat): "image/jpeg" | "image/png" | "image/webp" {
+  return `image/${format}`;
 }
 
 export function outputNameFor(

@@ -19,6 +19,8 @@ import { baseNameOf } from "../engines/convertShared";
 
 type ScaleId = "1" | "1.5" | "2" | "3";
 
+const FORMAT_NAME: Record<ImageOutputFormat, string> = { jpeg: "JPG", png: "PNG", webp: "WebP" };
+
 export default function PdfToJpgWorkspace({ tool }: { tool: PdfTool }) {
   const files = usePdfFiles({ kind: "pdf", maxFiles: 1 });
   const job = usePdfJob();
@@ -82,6 +84,7 @@ export default function PdfToJpgWorkspace({ tool }: { tool: PdfTool }) {
                   options={[
                     { value: "jpeg", label: "JPG — smaller files" },
                     { value: "png", label: "PNG — lossless, larger" },
+                    { value: "webp", label: "WebP — small and sharp" },
                   ]}
                   disabled={job.running}
                 />
@@ -98,10 +101,10 @@ export default function PdfToJpgWorkspace({ tool }: { tool: PdfTool }) {
                   disabled={job.running}
                 />
               </div>
-              {format === "jpeg" && (
+              {format !== "png" && (
                 <label className="flex flex-col gap-1">
                   <span className="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">
-                    JPG quality
+                    {FORMAT_NAME[format]} quality
                     <span className="font-label-mono-xs normal-case">{quality}%</span>
                   </span>
                   <input
@@ -137,7 +140,7 @@ export default function PdfToJpgWorkspace({ tool }: { tool: PdfTool }) {
                 </p>
               )}
               <RunBar
-                actionLabel={`Convert to ${format === "jpeg" ? "JPG" : "PNG"} (Local)`}
+                actionLabel={`Convert to ${FORMAT_NAME[format]} (Local)`}
                 actionIcon="image"
                 onRun={run}
                 disabled={!first || first.pageCount === 0}
@@ -159,7 +162,7 @@ export default function PdfToJpgWorkspace({ tool }: { tool: PdfTool }) {
           <Accordion title="How rasterization works" icon="photo_library">
             <p className="font-body-sm text-body-sm text-on-surface-variant">
               Every page is drawn through pdf.js onto an offscreen canvas at your chosen scale, then encoded as
-              JPEG (with a white underlay so transparent areas never turn black) or lossless PNG. Filenames
+              JPEG or WebP (with a white underlay so transparent areas never turn black) or lossless PNG. Filenames
               include the page number ({`{name}-page-3.{ext}`}), and multi-page jobs arrive as one ZIP.
             </p>
           </Accordion>
@@ -173,7 +176,7 @@ export default function PdfToJpgWorkspace({ tool }: { tool: PdfTool }) {
             afterBytes={output ? output.byteLength : undefined}
             fileName={outName || (first ? `${baseNameOf(first.name)}.${first.pageCount === 1 ? ext : "zip"}` : "images.zip")}
             bytes={output}
-            mimeType={output?.byteLength !== undefined && first?.pageCount === 1 && !outName.endsWith(".zip") ? `image/${format === "jpeg" ? "jpeg" : "png"}` : "application/zip"}
+            mimeType={output?.byteLength !== undefined && first?.pageCount === 1 && !outName.endsWith(".zip") ? `image/${format}` : "application/zip"}
             downloadLabel="Download Images"
             quickView={false}
           >

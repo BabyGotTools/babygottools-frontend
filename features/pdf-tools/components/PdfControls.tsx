@@ -195,7 +195,7 @@ export function Accordion({ title, icon = "tune", children, defaultOpen = false 
       <button
         type="button"
         onClick={() => setOpen((current) => !current)}
-        className="flex items-center justify-between cursor-pointer w-full bg-transparent"
+        className="flex items-center justify-between cursor-pointer w-full min-h-[28px] bg-transparent"
         aria-expanded={open}
       >
         <span className="flex items-center gap-2">

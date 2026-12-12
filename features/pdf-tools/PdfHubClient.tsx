@@ -772,7 +772,7 @@ export default function PdfHubClient({ tools }: { tools: PdfToolHubCard[] }) {
           <div className="flex flex-col gap-2 divide-y divide-surface-container-high/60">
             {HUB_FAQS.map((faq, index) => (
               <details key={faq.q} className="group py-space-sm" open={index === 0}>
-                <summary className="flex items-center justify-between cursor-pointer list-none text-on-surface font-headline-sm text-headline-sm font-semibold hover:text-primary transition-colors">
+                <summary className="flex items-center justify-between min-h-[28px] cursor-pointer list-none text-on-surface font-headline-sm text-headline-sm font-semibold hover:text-primary transition-colors">
                   <span>{faq.q}</span>
                   <Icon
                     name="keyboard_arrow_down"

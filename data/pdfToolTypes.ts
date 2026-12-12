@@ -6,7 +6,9 @@ export type PdfToolCategory =
   | "export"
   | "organize"
   | "optimize"
-  | "security";
+  | "security"
+  | "edit"
+  | "inspect";
 
 /** Icon/badge/hover color anchors — same tone system as developer tools. */
 export type AccentTone = "primary" | "secondary" | "tertiary" | "error" | "neutral" | "engine" | "on-surface";
@@ -91,6 +93,8 @@ export interface PdfTool {
   capabilities: ToolCapability[];
   related: RelatedTool[];
   faqs: ToolFaq[];
+  /** Step 2 of "How to use", when the category's generic wording doesn't fit. */
+  howTo?: { title: string; desc: string; step3?: { title: string; desc: string } };
   /** Section title above the boxed FAQ grid. */
   faqHeading?: string;
   /** Runtime engine specs card (right column, bottom) */
@@ -145,4 +149,6 @@ export const PDF_HUB_CATEGORIES: { value: PdfToolCategory | "all"; label: string
   { value: "organize", label: "Page Operations & Organize" },
   { value: "optimize", label: "Optimization & Fix" },
   { value: "security", label: "Advanced & Security" },
+  { value: "edit", label: "Edit, Sign & Stamp" },
+  { value: "inspect", label: "View & Inspect" },
 ];

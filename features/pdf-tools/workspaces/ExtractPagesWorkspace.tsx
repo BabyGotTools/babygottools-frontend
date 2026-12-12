@@ -108,6 +108,27 @@ export default function ExtractPagesWorkspace({ tool }: { tool: PdfTool }) {
                     Type Ranges
                   </button>
                 </div>
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Quick select">
+                  {(
+                    [
+                      ["Odd", (i: number) => i % 2 === 0],
+                      ["Even", (i: number) => i % 2 === 1],
+                    ] as const
+                  ).map(([label, test]) => (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => {
+                        setSelected(new Set(Array.from({ length: total }, (_, i) => i).filter(test)));
+                        setUseThumbSelection(true);
+                        setOutput(null);
+                      }}
+                      disabled={job.running || total === 0 || (label === "Even" && total < 2)}
+                      className="px-2.5 py-1 text-label-sm font-label-sm bg-surface-container text-on-surface rounded-lg hover:bg-surface-container-high transition-colors disabled:opacity-50"
+                    >
+                      {label} pages
+                    </button>
+                  ))}
                 <button
                   type="button"
                   onClick={() => {
@@ -119,6 +140,7 @@ export default function ExtractPagesWorkspace({ tool }: { tool: PdfTool }) {
                 >
                   Clear Selection
                 </button>
+                </div>
               </div>
               {useThumbSelection ? (
                 <PageThumbGrid

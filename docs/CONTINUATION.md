@@ -63,6 +63,18 @@ reuse `components/shared.tsx`: `useSingleImage` (full image + preview copy ≤ 1
 sample image), `PxView`/`CanvasView` (checkerboard behind transparency), `ExportBar` (PNG/JPG/WebP/AVIF via the
 existing WASM encoders), and `ImageList.tsx` for several images in order. Pixel work uses the `Px` type from
 `effects.ts`; keep it pure so it can be unit-tested. GIFs: `gifenc` (types in `features/kit/images/gifenc.d.ts`).
+PDF (not a kit category): new PDF tools join the original PDF hub. Registry entries are compact `more()` calls in
+`data/pdfToolsMore.ts` (appended to `data/pdfTools.ts`); `how: [title, desc]` and `how3` override steps 2 and 3
+of the How-to block. Workspaces are in `features/pdf-tools/workspaces/more/`, mapped slug → export in
+`loaders.tsx`. `OnePdfTool.tsx` is the generic shell (one PDF in, options, a debounced preview of the real
+output, which the Download button reuses). Engines are pure and tested: `engines/pages.ts` (margins, resize,
+crop, booklet, duplicate, reverse, interleave), `security.ts` (qpdf passwords and permissions), `inspect.ts`
+(fonts, colour, version, sizes, metadata, images, structure tree, word count), `view.ts`, `edit.ts` (editor items,
+annotations, redaction), `stamp.ts` (`toPageSpace` maps visible-page coordinates on rotated pages). qpdf comes
+from `getToolkit()` (`engines/pdfStudio.ts`); tests use `createPdfToolkit` from `pdfstudio`. **Redaction rule:**
+pdf-lib keeps unreferenced objects when it saves, so a redacted page must be replaced, every reference to the old
+page rewritten, fields on it and the structure tree dropped, and the file rewritten through qpdf (`tk.compress`),
+which writes only reachable objects; `tests/pdfEdit.test.ts` checks the removed text is gone (plain and hex).
 Related tools may point to any hub: `expandKitTools` keeps `relatedSlugs`, resolved on the tool page by
 `resolveRelated` (`data/related.ts`); `tests/kit/related.test.ts` fails on a dead slug.
 `KitWorkspace` wraps every loaded tool in `data-tool-ready`, which the click test waits for.

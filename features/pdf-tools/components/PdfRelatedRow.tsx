@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Icon from "@/components/common/Icon";
+import { PDF_TOOLS } from "@/data/pdfTools";
 import type { RelatedTool } from "@/data/pdfToolTypes";
 
 /**
@@ -19,7 +20,7 @@ export default function PdfRelatedRow({ items }: { items: RelatedTool[] }) {
           </p>
         </div>
         <Link
-          className="hidden sm:inline-flex items-center gap-1 font-body-sm text-body-sm text-primary font-medium hover:underline"
+          className="hidden sm:inline-flex items-center gap-1 min-h-[28px] font-body-sm text-body-sm text-primary font-medium hover:underline"
           href="/tools/pdf"
         >
           View all PDF tools
@@ -53,7 +54,7 @@ export default function PdfRelatedRow({ items }: { items: RelatedTool[] }) {
               <p className="font-body-sm text-body-sm text-on-surface-variant">{item.subtitle}</p>
             </div>
             <div className="mt-4 pt-2 border-t border-outline-variant/30 flex items-center justify-between text-label-sm font-label-sm text-outline">
-              <span>{item.slug === "pdf" ? "All 29 tools" : "In-Browser WASM"}</span>
+              <span>{item.slug === "pdf" ? `All ${PDF_TOOLS.length} tools` : "In-Browser WASM"}</span>
               <Icon
                 name="north_east"
                 size={16}

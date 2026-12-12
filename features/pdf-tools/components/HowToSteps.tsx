@@ -27,6 +27,16 @@ const CATEGORY_STEP2: Record<PdfTool["category"], { title: string; desc: (tool: 
     desc: () =>
       "Review the honest inspection report first, choose what to strip or bake, and run the operation. Findings and removals are listed item by item.",
   },
+  edit: {
+    title: "Place, Preview, Then Save",
+    desc: (tool) =>
+      `Set up the ${tool.title} options and check the live page preview. Your changes are written into a new copy of the PDF; the original file is never changed.`,
+  },
+  inspect: {
+    title: "Read the Report",
+    desc: () =>
+      "The document is read on this device and the findings appear right away, page by page. Nothing is changed unless you choose to save an edited copy.",
+  },
   export: {
     title: "Pick Export Options & Convert",
     desc: (tool) =>
@@ -35,7 +45,7 @@ const CATEGORY_STEP2: Record<PdfTool["category"], { title: string; desc: (tool: 
 };
 
 export default function HowToSteps({ tool }: { tool: PdfTool }) {
-  const step2 = CATEGORY_STEP2[tool.category];
+  const step2 = tool.howTo ? { title: tool.howTo.title, desc: () => tool.howTo!.desc } : CATEGORY_STEP2[tool.category];
   const heading = `How to use ${tool.alias ?? tool.title}`;
 
   return (
@@ -66,8 +76,11 @@ export default function HowToSteps({ tool }: { tool: PdfTool }) {
             numeral: "03",
             n: "3",
             tone: "bg-tertiary-container/20 text-tertiary",
-            title: "Download the result",
-            desc: "Save the finished document to your device. Close the tab and nothing is left behind.",
+            ...(tool.howTo?.step3
+              ? tool.howTo.step3
+              : tool.category === "inspect"
+              ? { title: "Use the findings", desc: "Copy the report, or open the suggested tool to fix what was found. Close the tab and nothing is left behind." }
+              : { title: "Download the result", desc: "Save the finished document to your device. Close the tab and nothing is left behind." }),
           },
         ].map((step) => (
           <div

@@ -4,6 +4,8 @@ import dynamic from "next/dynamic";
 import { useMemo } from "react";
 import type { ComponentType } from "react";
 import type { PdfTool } from "@/data/pdfToolTypes";
+import { MORE_LOADERS } from "../workspaces/more/loaders";
+import WorkspaceSkeleton from "./WorkspaceSkeleton";
 
 /**
  * Maps a PDF tool slug to its lazily-bundled workspace. Every workspace pulls
@@ -129,24 +131,8 @@ const LOADERS: Record<string, ComponentType<{ tool: PdfTool }>> = {
   }),
 };
 
-/** Placeholder matching the workspace grid footprint while the chunk loads. */
-function WorkspaceSkeleton() {
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-md animate-pulse" aria-busy="true">
-      <div className="lg:col-span-7 flex flex-col gap-space-sm">
-        <div className="h-40 rounded-xl bg-surface-container-low" />
-        <div className="h-64 rounded-xl bg-surface-container-low" />
-      </div>
-      <div className="lg:col-span-5 flex flex-col gap-space-sm">
-        <div className="h-72 rounded-xl bg-surface-container-low" />
-      </div>
-      <span className="sr-only">Loading workspace…</span>
-    </div>
-  );
-}
-
 export default function PdfWorkspaceLoader({ slug, tool }: { slug: string; tool: PdfTool }) {
-  const Workspace = useMemo(() => LOADERS[slug], [slug]);
+  const Workspace = useMemo(() => LOADERS[slug] ?? MORE_LOADERS[slug], [slug]);
   if (!Workspace) return null;
   return <Workspace tool={tool} />;
 }

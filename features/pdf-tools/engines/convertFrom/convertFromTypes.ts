@@ -85,7 +85,7 @@ export interface WordFromPdfOptions {
   pageRange: string;
 }
 
-export type ImageOutputFormat = "jpeg" | "png";
+export type ImageOutputFormat = "jpeg" | "png" | "webp";
 
 export interface ImageFromPdfOptions {
   format: ImageOutputFormat;

@@ -58,7 +58,7 @@ function context2d(canvas: CanvasLike): CanvasRenderingContext2D {
 
 export interface RenderPageOptions {
   scale?: number;
-  format?: "image/jpeg" | "image/png";
+  format?: "image/jpeg" | "image/png" | "image/webp";
   quality?: number;
   includeDataUrl?: boolean;
 }
@@ -85,10 +85,12 @@ async function canvasToBlob(
 
 export async function canvasToImageBytes(
   canvas: CanvasLike,
-  format: "image/jpeg" | "image/png",
+  format: "image/jpeg" | "image/png" | "image/webp",
   quality: number
 ): Promise<Uint8Array> {
   const blob = await canvasToBlob(canvas, format, clampQuality(quality));
+  // Browsers that can't write a format fall back to PNG without saying so.
+  if (blob.type && blob.type !== format) throw new Error(`This browser can't save ${format.slice(6).toUpperCase()} images. Choose JPG or PNG instead.`);
   return new Uint8Array(await blob.arrayBuffer());
 }
 
@@ -114,9 +116,9 @@ export async function renderPdfPageToImage(
   const canvas = createCanvas(width, height);
   const context = context2d(canvas);
 
-  // JPEG has no alpha channel; without an explicit white fill, transparent
+  // JPEG has no alpha channel and WebP pages should look like paper; without a white fill, transparent
   // areas encode as black.
-  if (format === "image/jpeg") {
+  if (format !== "image/png") {
     context.save();
     context.fillStyle = "#ffffff";
     context.fillRect(0, 0, width, height);

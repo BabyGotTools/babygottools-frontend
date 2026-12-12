@@ -34,7 +34,7 @@ the final phase.
 | 8 | Social | 17 | Canvas image templates and text formatters | canvas workspace | COMPLETE (16 built, 1 folded in) |
 | 9 | Files | 12 | File API + `fflate` (installed) | file input workspace | COMPLETE (9 built, 3 folded in) |
 | 10 | Images | 77 | Canvas processing; some need large models (background removal) | canvas workspace, file input | COMPLETE (64 built, 15 folded in) |
-| 11 | PDF | 39 | `pdf-lib` / `pdfjs-dist` installed; editors and redaction are complex | existing PDF shell | PENDING |
+| 11 | PDF | 39 | `pdf-lib` / `pdfjs-dist` installed; editors and redaction are complex | existing PDF shell | COMPLETE (34 built, 5 folded in) |
 | 12 | Media | 40 | Web Audio and MediaRecorder; video re-encoding needs ffmpeg.wasm (~30 MB) | file input, audio graph | PENDING |
 
 ## Category status
@@ -542,6 +542,32 @@ keying, GIF via `gifenc`); AVIF/WebP encoding reuses `features/image-tools/engin
 | F. Backgrounds (3) | `remove-background`, `green-screen-remover`, `signature-extractor` |
 | G. Other (9) | `gif-maker`, `image-compare`, `image-dimensions`, `image-to-ascii`, `image-viewer`, `placeholder-image`, `text-favicon`, `app-icon-generator`, `photo-editor` |
 
+### 11. PDF — COMPLETE
+
+62 inventory items: 23 covered by the original 29 PDF tools, 39 missing → **34 built**, 5 folded into existing
+tools: `pdf-delete-blank` (remove pages by range) → `delete-pages` (already takes ranges); `pdf-page-counter` →
+`pdf-page-size` (both list pages with paper sizes); `pdf-studio` → `pdf-editor` (same all-in-one idea);
+`pdf-extract-odd-even` → `extract-pages` (gains Odd and Even buttons); `pdf-to-webp` → `pdf-to-jpg` (gains WebP).
+Following the owner's preset-page decision, tools that share an engine but answer a different search get their own
+page with that preset chosen (page numbers / Bates / header & footer / date share one stamping engine; the four
+inspectors share one reader; the viewer and presentation mode share one viewer; editor, annotate and sign share
+one editor).
+
+They join the **PDF hub** (`data/pdfTools.ts` registry, `PdfToolShell` pages, `features/pdf-tools/` workspaces) so
+they match the existing 29. Two new hub categories: `edit` ("Edit, Sign & Stamp") and `inspect` ("View & Inspect").
+Engines: `pdf-lib` (stamping, page geometry, inspection), `pdfjs-dist` (rendering, text, images), the vendored qpdf
+WASM in `pdfstudio` (passwords, permissions, interleave, attachments). No new dependencies.
+
+| Batch | Tools |
+|---|---|
+| A. Stamp (5) | `add-page-numbers`, `bates-numbering`, `pdf-header-footer`, `add-date-to-pdf`, `watermark-pdf` |
+| B. Pages (7) | `add-pdf-margins`, `resize-pdf`, `crop-pdf`, `pdf-booklet`, `duplicate-pdf-pages`, `reverse-pdf`, `merge-front-back-scans` |
+| C. Security (4) | `protect-pdf`, `unlock-pdf`, `change-pdf-password`, `restrict-pdf` |
+| D. Inspect (10) | `pdf-structure-inspector`, `pdf-font-inspector`, `pdf-color-space-inspector`, `pdf-version-checker`, `pdf-page-size`, `pdf-size-analyzer`, `pdf-metadata-editor`, `pdf-attachments`, `pdf-word-counter`, `extract-pdf-images` |
+| E. View (4) | `pdf-viewer`, `pdf-presentation`, `pdf-screenshot`, `compare-pdf` |
+| F. Edit (4) | `pdf-editor`, `annotate-pdf`, `sign-pdf`, `redact-pdf` |
+| Folds | Odd/Even buttons in `extract-pages`; WebP output in `pdf-to-jpg` |
+
 ## Completed categories
 
 ### Text — COMPLETE (2026-12-11)
@@ -722,6 +748,37 @@ Verification:
 - Screenshots: every tool with a sample loaded at desktop, phone and dark. Fixed from them (earlier batches):
   crop dimming overlay escaping its box, frame shadow holes, Otsu picking the edge of a flat optimum; (batch G)
   the print-resolution menu cutting off its label, the viewer growing past 760 px on tall screens
+
+### PDF — COMPLETE (2026-12-12)
+
+34 built (62 inventory pages: 23 covered by the original 29 PDF tools, 5 folded in); none deferred. All on the PDF
+hub (`data/pdfToolsMore.ts`, appended to `PDF_TOOLS`), which now lists 63 tools; the hub card on every PDF page
+counts them instead of saying "All 29 tools". Workspaces in `features/pdf-tools/workspaces/more/` (slug → export in
+`loaders.tsx`); engines `pages.ts`, `security.ts`, `inspect.ts`, `view.ts`, `edit.ts`, `stamp.ts` in
+`features/pdf-tools/engines/`. `PdfTool.howTo` overrides steps 2 and 3 of the How-to block (read-only tools say
+"Use the findings"). Folds: Odd/Even buttons in Extract Pages; WebP output (quality slider, white page background)
+in PDF to JPG.
+
+Redaction removes content for real: pages with boxes are rendered to images with the boxes burned in, every
+reference to the old page is rewritten, fields on it and the structure tree are dropped, and qpdf rewrites the file
+so unreferenced objects (the old text) are not written. Found in the real-download check and fixed: search skipped
+text that is not horizontal on screen, so matches on a page with `/Rotate 90` were never boxed and the text stayed
+in the file. Search now boxes text running in any of the four directions (`textRunFrom`), places each match by
+measured letter widths (canvas `measureText`) with margin past both ends, and tells the user about matches on
+slanted text that it cannot box.
+
+Verification:
+- Unit tests: full suite **980/980** (30 files; 48 in the six new PDF test files); `npx tsc --noEmit` clean
+- Clean production build: 485 prerendered routes; only the circular-chunk warning `main` also has
+- Routes: all 34 new pages, `/tools/pdf`, Extract Pages and PDF to JPG return 200; sitemap has 470 `/tools/` URLs
+- Browser click test (production): 37/37 pages, 0 errors
+- Layout audit (production, 390/768/1440): **111/111 ok** after raising three shared, pre-existing PDF tap
+  targets under 24 px (the "View all PDF tools" link, accordion headers, hub FAQ rows) to 28 px
+- Real downloads in Edge: booklet (6 pages → 4 landscape sides), reverse (order and the rotated page kept),
+  protect (needs the password, rejects a wrong one, opens with the right one), PDF Screenshot (1653 × 2339 px =
+  A4 at 200 DPI), redact (searched "Revenue" on all 6 pages including the rotated one; no stream in the output
+  holds the text, plain or hex)
+- Screenshots: every new tool with a sample loaded at desktop; view and edit tools also at phone and dark
 
 ## Final regression requirement (Phase 6, requested by the owner)
 
