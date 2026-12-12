@@ -5,6 +5,8 @@ import Icon from "@/components/common/Icon";
 import CopyButton from "@/components/tools/CopyButton";
 import DownloadButton from "@/components/tools/DownloadButton";
 import type { FormField, FormResult, FormToolSpec, OptionValues } from "../types";
+import { previewDoc } from "./previewDoc";
+import { useClipboard } from "@/hooks/useClipboard";
 
 const CARD = "rounded-[18px] bg-surface-container-lowest shadow-sm";
 const INPUT =
@@ -27,6 +29,20 @@ function initialValues(fields: FormField[]): OptionValues {
   );
 }
 
+/** The browser's own colour parser: any CSS colour → #rrggbb for the native picker (null if it can't say). */
+function toPickerHex(value: string): string | null {
+  if (typeof document === "undefined") return null;
+  const ctx = document.createElement("canvas").getContext("2d");
+  if (!ctx) return null;
+  ctx.fillStyle = "#010203";
+  ctx.fillStyle = value.trim();
+  const out = String(ctx.fillStyle);
+  if (out === "#010203" && value.trim().toLowerCase() !== "#010203") return null;
+  if (/^#[0-9a-f]{6}$/i.test(out)) return out;
+  const m = out.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+  return m ? "#" + m.slice(1, 4).map((n) => Number(n).toString(16).padStart(2, "0")).join("") : null;
+}
+
 const failure = (e: unknown): FormResult => ({ note: e instanceof Error ? e.message : String(e), error: true });
 
 function Field({ f, value, onChange }: { f: FormField; value: string | number | boolean; onChange: (v: string | number | boolean) => void }) {
@@ -43,7 +59,59 @@ function Field({ f, value, onChange }: { f: FormField; value: string | number | 
   }
 
   let control;
-  if (f.type === "select") {
+  if (f.type === "colorText") {
+    const hex = toPickerHex(String(value)) ?? "#000000";
+    control = (
+      <div className="flex gap-2">
+        <input
+          type="color"
+          aria-label={`${f.label}: picker`}
+          className="h-11 w-12 shrink-0 cursor-pointer rounded-xl bg-surface-container-low p-1 shadow-[inset_0_0_0_1px_var(--line)]"
+          value={hex}
+          onChange={(e) => onChange(e.target.value)}
+        />
+        <input
+          id={id}
+          type="text"
+          className={`${INPUT} font-mono`}
+          value={String(value)}
+          autoComplete="off"
+          spellCheck={false}
+          onChange={(e) => onChange(e.target.value)}
+        />
+      </div>
+    );
+  } else if (f.type === "number" && "slider" in f && f.slider) {
+    const num = typeof value === "number" ? value : Number(value) || 0;
+    control = (
+      <div className="flex items-center gap-3">
+        <input
+          type="range"
+          aria-label={`${f.label}: slider`}
+          className="min-w-0 flex-1 h-11 accent-[var(--c-on-surface)] cursor-pointer"
+          min={f.min ?? 0}
+          max={f.max ?? 100}
+          step={f.step ?? 1}
+          value={num}
+          onChange={(e) => onChange(Number(e.target.value))}
+        />
+        <div className="relative w-24 shrink-0">
+          <input
+            id={id}
+            type="number"
+            inputMode="decimal"
+            className={`${INPUT} ${f.suffix ? "pr-9" : ""}`}
+            value={String(value)}
+            min={f.min}
+            max={f.max}
+            step={f.step ?? "any"}
+            onChange={(e) => onChange(e.target.value === "" ? "" : Number(e.target.value))}
+          />
+          {f.suffix && <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-body-sm text-tx-faint">{f.suffix}</span>}
+        </div>
+      </div>
+    );
+  } else if (f.type === "select") {
     control = (
       <select id={id} className={INPUT} value={String(value)} onChange={(e) => onChange(e.target.value)}>
         {f.options.map((o) => (
@@ -100,6 +168,32 @@ function Field({ f, value, onChange }: { f: FormField; value: string | number | 
       {control}
       {hint}
     </div>
+  );
+}
+
+/** One colour chip; clicking copies its value. The chip colour is user content, so it is set inline. */
+function Swatch({ color, label, value }: { color: string; label?: string; value?: string }) {
+  const { copied, copy } = useClipboard();
+  const text = value ?? color;
+  return (
+    <li className="min-w-0">
+      <button
+        type="button"
+        onClick={() => void copy(text)}
+        title={`Copy ${text}`}
+        aria-label={`Copy ${label ? `${label} ` : ""}${text}`}
+        className="relative block w-full h-16 rounded-xl shadow-[inset_0_0_0_1px_var(--line)] cursor-copy focus-visible:outline-2 focus-visible:outline-offset-2"
+        style={{ background: color }}
+      >
+        {copied && (
+          <span className="absolute inset-x-2 bottom-2 inline-flex items-center justify-center gap-1 rounded-full bg-surface-container-lowest/90 text-on-surface text-label-sm py-0.5">
+            <Icon name="check" size={14} /> Copied
+          </span>
+        )}
+      </button>
+      {label && <p className="mt-1.5 text-label-sm text-on-surface-variant truncate">{label}</p>}
+      <p className="font-mono text-[12px] text-on-surface truncate" title={text}>{text}</p>
+    </li>
   );
 }
 
@@ -236,6 +330,27 @@ export default function FormWorkspace({ spec }: { spec: FormToolSpec }) {
           </dl>
         )}
 
+        {result.preview && (
+          <div className="px-5 pt-5">
+            <iframe
+              title="Live preview"
+              sandbox=""
+              loading="lazy"
+              srcDoc={previewDoc(result.preview)}
+              className="block w-full rounded-xl shadow-[inset_0_0_0_1px_var(--line)] bg-surface-container-low"
+              style={{ height: result.preview.height ?? 280 }}
+            />
+          </div>
+        )}
+
+        {result.swatches && result.swatches.length > 0 && (
+          <ul className="px-5 pt-5 grid grid-cols-[repeat(auto-fill,minmax(112px,1fr))] gap-3" aria-label="Colours">
+            {result.swatches.map((sw, i) => (
+              <Swatch key={`${sw.color}-${i}`} {...sw} />
+            ))}
+          </ul>
+        )}
+
         {result.code && (
           <div className="px-5 pt-4 pb-5">
             <div className="flex items-center justify-between gap-2 mb-2">
@@ -296,7 +411,7 @@ export default function FormWorkspace({ spec }: { spec: FormToolSpec }) {
           </div>
         )}
 
-        {!result.results?.length && !result.table && !result.svg && !result.code && !result.note && !working && (
+        {!result.results?.length && !result.table && !result.svg && !result.code && !result.preview && !result.swatches?.length && !result.note && !working && (
           <p className="px-5 py-8 text-body-md text-tx-faint">Fill in the fields to see the result.</p>
         )}
       </section>

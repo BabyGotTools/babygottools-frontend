@@ -29,7 +29,7 @@ the final phase.
 | 3 | Developer | 69 | Mostly string transforms (encoders, converters, generators) | text workspace + calculator workspace | PENDING |
 | 4 | Data | 19 | CSV/JSON; `papaparse` already installed | text workspace, table view | PENDING |
 | 5 | Security | 13 | Web Crypto API, built into browsers | text workspace, file input | PENDING |
-| 6 | Design | 33 | CSS generators with live preview; no dependencies | preview workspace | PENDING |
+| 6 | Design | 33 | CSS generators with live preview; no dependencies | preview workspace | COMPLETE (29 built, 4 folded in) |
 | 7 | Business | 23 | Calculators + printable documents (`pdf-lib` installed) | calculator workspace, document builder | PENDING |
 | 8 | Social | 17 | Canvas image templates and text formatters | canvas workspace | PENDING |
 | 9 | Files | 12 | File API + `fflate` (installed) | file input workspace | PENDING |
@@ -365,29 +365,52 @@ slug or title; a similar-title scan found only intentional pairs plus two pre-ex
 | SSH Key Generator | `ssh-key-generator` | COMPLETE | openssh-key-v1 structure + page + **verified with real ssh-keygen** (Ed25519, ECDSA, RSA: public key and fingerprint match) | |
 | EXIF Viewer | `exif-viewer` | COMPLETE | DMS, exposure and value formatting + page | exifr; GPS card; map link opens only on click |
 
-### 6. Design — NOT STARTED (planned)
+### 6. Design — COMPLETE
 
-33 inventory items → **28 to build**; 5 JellyKit pages are near-duplicates and must NOT become separate
-tools on our site (owner's rule: no tool twice):
-- `responsive-font-calculator` → fold into `clamp-generator` (add a font-size preset)
-- `pattern-generator` + `css-pattern-generator` → build once as `css-pattern-generator`
-- `noise-texture-generator` → fold into `css-noise-generator` (offer CSS and PNG output)
-- `svg-tools` (viewer) + `svg-inspector` → build once as `svg-inspector`
-Existing tools that are related but different (keep both): `color-palette-extractor` (from a photo) vs
-`palette-generator` (harmonies); `random-color` vs `color-tools` (picker/converter).
+33 inventory items → **29 built** (the plan said 28, but its own list folds only 4 pages: 33 − 4 = 29).
+Folded in, not built twice: `responsive-font-calculator` → `clamp-generator`, `pattern-generator` →
+`css-pattern-generator`, `noise-texture-generator` → `css-noise-generator`, `svg-tools` → `svg-inspector`.
+Registered as `kit: "design"`, category `"design"` in `devTools` (hub filter "Design & CSS"; breadcrumb
+"Developer Tools", like Data and Security). The developer hub's filter tabs were also missing "Data & CSV";
+both tabs were added.
 
-Suggested approach: add a `preview?: { html: string; css: string; height?: number }` field to `FormResult`,
-rendered by `FormWorkspace` in a sandboxed iframe (`sandbox=""`, no scripts) next to the `code` block, so most
-CSS generators (shadow, border radius, gradient, glassmorphism, neumorphism, neo-brutalism, buttons, blobs,
-patterns, text shadow) can be form specs. Build a shared colour engine first (parse any CSS colour; hex/rgb/
-hsl/hsv/oklch/cmyk; WCAG contrast; colour-blindness matrices). Components only where needed (colour picker,
-colour-blindness simulator for images, font preview with local files, SVG to PNG, SVG inspector, noise PNG).
+Shared pieces added: `FormResult.preview` (sandboxed iframe, see CONTINUATION), `FormResult.swatches`,
+the `colorText` field and `slider` number fields; engines in `features/kit/design/{color,units,css,bg,fonts,svg}.ts`;
+component UI kit in `features/kit/design/components/ui.tsx`. Tests: `tests/kit/design.test.ts` (83).
 
-Batches: (1) units & type: px-to-rem, spacing-calculator, viewport-calculator, clamp-generator, type-scale,
-golden-ratio, grid-calculator; (2) colour: color-tools, contrast-checker, palette-generator,
-color-blindness-simulator; (3) CSS effects with preview; (4) backgrounds: gradient, mesh gradient, patterns,
-noise, blob, background-generator; (5) fonts: font-pairing, font-inspector; (6) SVG: svg-optimizer,
-svg-inspector, svg-to-png.
+| Tool | Slug | Status | Workspace | Notes |
+|---|---|---|---|---|
+| px to rem Converter | `px-to-rem` | COMPLETE | form | px↔rem/em/pt, custom root size |
+| Spacing Scale Generator | `spacing-calculator` | COMPLETE | form | CSS, SCSS, Tailwind `@theme`, JSON tokens |
+| Viewport Unit Calculator | `viewport-calculator` | COMPLETE | form | vw/vh/svh/dvh at common screen sizes |
+| CSS clamp() Generator | `clamp-generator` | COMPLETE | form | **also covers `responsive-font-calculator`** (font-size preset); rem + vw preferred value so zoom still works |
+| Type Scale Generator | `type-scale` | COMPLETE | form | named ratios, h1 at the top, live preview |
+| Golden Ratio Calculator | `golden-ratio` | COMPLETE | form |  |
+| 8px Grid Calculator | `grid-calculator` | COMPLETE | form | columns, gutters, snap to grid |
+| Color Picker & Converter | `color-tools` | COMPLETE | form | hex/rgb/hsl/hwb/lab/lch/oklab/oklch, nearest name, tints and shades |
+| Contrast Checker | `contrast-checker` | COMPLETE | form | WCAG 2 (ratio truncated, not rounded), suggested fix, Swap button |
+| Color Palette Generator | `palette-generator` | COMPLETE | form | harmonies + 50–950 scale in OKLCH (different from `color-palette-extractor`, which reads a photo) |
+| Color Blindness Simulator | `color-blindness-simulator` | COMPLETE | component | Machado 2009 matrices; image tab + palette tab with clash warnings |
+| Box Shadow Generator | `css-shadow` | COMPLETE | form | layered smooth shadows |
+| Border Radius Generator | `border-radius` | COMPLETE | form | per-corner and elliptical |
+| Glassmorphism Generator | `glassmorphism-generator` | COMPLETE | form |  |
+| Neumorphism Generator | `neumorphism-generator` | COMPLETE | form |  |
+| Neo-Brutalism Generator | `neo-brutalism-generator` | COMPLETE | form |  |
+| CSS Button Generator | `css-button-generator` | COMPLETE | form | hover, active, focus-visible, disabled, reduced motion |
+| Text Shadow Generator | `text-shadow-generator` | COMPLETE | form | 7 styles (soft, lift, extrude, long, neon, outline, retro) |
+| CSS Blob Generator | `css-blob-generator` | COMPLETE | form | seeded random shapes |
+| CSS Gradient Generator | `gradient-generator` | COMPLETE | form | linear/radial/conic, interpolates `in oklab` / `in oklch` |
+| Mesh Gradient Generator | `mesh-gradient-generator` | COMPLETE | form | seeded random layout |
+| CSS Pattern Generator | `css-pattern-generator` | COMPLETE | form | **also covers `pattern-generator`**; 12 patterns, SVG data URIs where gradients can't draw them |
+| Noise Texture Generator | `css-noise-generator` | COMPLETE | component | **also covers `noise-texture-generator`**; CSS (SVG `feTurbulence`) and PNG |
+| Background Generator | `background-generator` | COMPLETE | component | 7 wallpaper styles, optional grain, PNG/SVG at device sizes |
+| Font Pairing | `font-pairing` | COMPLETE | form | 20 pairings; Google Fonts are loaded **only after the user turns on "Load fonts"** (privacy override in the FAQ) |
+| Font Preview | `font-inspector` | COMPLETE | component | local TTF/OTF/WOFF: names, metrics, axes, features, glyph grid; WOFF2 preview-only (no Brotli decoder) |
+| SVG Optimizer | `svg-optimizer` | COMPLETE | text | own parser/serializer; removes editor data, scripts and handlers; bytes saved |
+| SVG Viewer & Inspector | `svg-inspector` | COMPLETE | component | **also covers `svg-tools`**; preview as `<img>` (scripts never run), safety report |
+| SVG to PNG | `svg-to-png` | COMPLETE | component | PNG/WebP/JPEG up to 8,192 px |
+
+**All 29 built; none deferred.**
 
 ## Completed categories
 
@@ -453,10 +476,29 @@ Verification:
   604 checks ok. Flags reviewed, none real: QR scanner's visually hidden file input (audit now skips
   1×1 inputs), JWT token's wrapped inline spans (bounding boxes of wrapped inline text), and 3 pages the
   dev server was slow to compile (they pass in production). Data family C and Security pages were checked by
-  screenshot (desktop, phone, dark) but **not yet by the layout audit** — run it on them (see CONTINUATION).
+  screenshot (desktop, phone, dark) but not by the layout audit at the time; it was run in the Design session (all ok after one JSON Viewer fix).
 - Fixed from screenshots: number display (4 decimals), box plot outlier labels, chart drawn at container
   width (was 5 px labels on phones), JSON tree alignment, chart default grouping, two tap targets in the
   shared shell (hub breadcrumb, home "Try it").
+
+### Design — COMPLETE (2026-12-12)
+
+29 built (33 inventory pages, 4 near-duplicates folded into other tools); none deferred.
+
+Verification:
+- Unit tests: full suite **762/762** (18 files, 83 Design); `npx tsc --noEmit` clean
+- Clean production build: 341 pages, shared JS 105 kB unchanged. The build's "Circular dependency between
+  chunks with runtime" warning also appears on `main` (checked with a build of `main`), so it is not new
+- Routes: all 29 `/tools/<slug>` return 200; sitemap 335 URLs
+- Browser click test (production): 30/30 pages (developer hub + 29 tools), 196 buttons, 0 JS errors
+- Layout audit (production, 390/768/1440): 141 checks over the 29 Design pages, the developer hub, Data family C
+  and every Security page (the audit left over from the last category). Only failure: JSON Viewer's tree
+  toggles were 20×24 px; widened to 24×24 and re-audited ok
+- Hard-coded colours: none in UI chrome. Only user-content defaults (palettes, base colours), picker fallbacks
+  and the preview iframe's default background
+- Screenshots (desktop, phone, dark) of every custom interface and preview; fixed from them: clamp unit label,
+  swatch order, Font Pairing select labels, colour-blindness clash list length, a hidden copy button in the
+  glyph grid
 
 ## Final regression requirement (Phase 6, requested by the owner)
 

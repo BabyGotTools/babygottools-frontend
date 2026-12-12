@@ -13,6 +13,8 @@ const CATEGORIES: { value: DevToolCategory | "all"; label: string }[] = [
   { value: "generators", label: "Generators" },
   { value: "security", label: "Security & Trust" },
   { value: "parsers", label: "Parsers & Inspectors" },
+  { value: "data", label: "Data & CSV" },
+  { value: "design", label: "Design & CSS" },
 ];
 
 export interface HubClientProps {

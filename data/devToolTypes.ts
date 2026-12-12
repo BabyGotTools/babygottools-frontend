@@ -1,6 +1,6 @@
 /** Shared types for the developer-tools registry. */
 
-export type DevToolCategory = "formatters" | "encoders" | "generators" | "security" | "parsers" | "data";
+export type DevToolCategory = "formatters" | "encoders" | "generators" | "security" | "parsers" | "data" | "design";
 
 /** Broader category space for the other registries (text/image/utility tools). */
 export type ToolCategory = DevToolCategory | "text" | "image" | "utility";

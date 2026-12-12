@@ -34,6 +34,14 @@ Three spec kinds exist (`features/kit/types.ts`):
 Form results can include `code: { label, text }`, shown as a monospace block with its own Copy button
 (generators: SQL, cURL, fetch…). Kit definitions accept `category` (developer hub filter) and `privacy`
 (replaces the automatic "nothing is uploaded" answer, for tools that do send data, like the HTTP client).
+Form results can also include `preview: { html, css, height?, bg?, fonts? }`, rendered in an iframe with
+`sandbox=""` (no scripts, no same-origin). `features/kit/workspaces/previewDoc.ts` builds its document with its
+own CSP (`default-src 'none'`, inline styles, `data:` images and fonts, and only https font stylesheets that a
+spec passes in `fonts`); generated CSS has `</style` escaped. `swatches: { color, label?, value? }[]` shows
+colour chips that copy their value. Field types: `colorText` (any CSS colour as text plus a native picker; the
+picker converts the colour to hex through canvas `fillStyle`) and number fields with `slider: true`.
+Design components share small UI pieces (cards, inputs, buttons, slider, colour field, file drop, code block,
+SVG→PNG helper) in `features/kit/design/components/ui.tsx`; reuse them for later categories.
 `KitWorkspace` wraps every loaded tool in `data-tool-ready`, which the click test waits for.
 `scripts/qa/probe-playgrounds.mjs` checks the playground runtimes in a real browser.
 To add a category, add its loaders to `LOADERS` / `COMPONENT_LOADERS` in `KitWorkspace.tsx` and

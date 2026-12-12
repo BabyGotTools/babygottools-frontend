@@ -12,7 +12,7 @@ following the site's existing design (the redesigned home page theme: same shell
 ## Read these first, in this order (they are the source of truth, not your memory)
 
 1. `docs/CONTINUATION.md`: how tools are built (the "kit" layer), the batch workflow, QA scripts and rules.
-2. `docs/tool-development-progress.md`: category plan, per-tool status, the **Design plan** (next), known issues.
+2. `docs/tool-development-progress.md`: category plan, per-tool status, the Design record (the latest category), known issues.
 3. `docs/heartbeat.md`: last known state.
 4. `docs/tool-inventory.md`: all 549 JellyKit tools and whether we cover them.
 Then run `git log --oneline -8` and `git status`.
@@ -20,10 +20,13 @@ Then run `git log --oneline -8` and `git status`.
 ## Where things stand
 
 - Done and committed: Text (37), Utilities (78), Developer (72), Data (20), Security (11 + 3 covered by
-  existing tools). 679 unit tests pass; production build passes (312 pages).
-- **Next: category 6, Design.** 28 tools to build. 5 JellyKit pages are near-duplicates and must be merged,
-  not built twice. The list, the merges and a suggested batch order are in the progress doc.
-- Then, in order: Business, Social, Files, Images, PDF, Media. After all categories: a full regression test of
+  existing tools), Design (29; 4 near-duplicate pages folded in). 762 unit tests pass; production build passes
+  (341 pages).
+- **Next: category 7, Business** (23 inventory items in `tool-inventory.md`). Several are already built or
+  listed under other categories (e.g. "also in business" items such as Barcode Generator and Amount in Words):
+  check every item against the existing tools first, write a Business plan into the progress doc (builds,
+  folds, batches), then build.
+- Then, in order: Social, Files, Images, PDF, Media. After all categories: a full regression test of
   every tool (see "Final regression requirement" in the progress doc), and revisit the deferred LaTeX Editor.
 
 ## How to work (rules the owner set)
@@ -58,5 +61,4 @@ Then run `git log --oneline -8` and `git status`.
 Two near-duplicate pairs existed before this work: `sql-query-formatter` vs `sql-formatter`, and
 `css-beautifier` vs `css-minifier`. Removing either drops a live URL, so they were left in place.
 
-Start by reading the docs, then begin Design batch 1 (add the `FormResult.preview` field first, as described
-in the Design plan).
+Start by reading the docs, then research Business and write its plan into the progress doc before building.

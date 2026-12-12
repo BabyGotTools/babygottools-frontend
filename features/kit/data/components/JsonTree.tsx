@@ -50,7 +50,7 @@ function Node({ name, v, path, depth }: { name: string | number | null; v: unkno
 
   if (!container)
     return (
-      <li className="pl-5">
+      <li className="pl-6">
         <button type="button" onClick={() => ctx.onPick(p)} title={`Copy path ${p}`} className={`text-left font-mono text-[13px] leading-6 hover:underline underline-offset-2 ${hit}`}>
           {label}
           <Value v={v} />
@@ -63,7 +63,7 @@ function Node({ name, v, path, depth }: { name: string | number | null; v: unkno
   return (
     <li>
       <div className={`flex items-center font-mono text-[13px] leading-6 ${hit}`}>
-        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={`${open ? "Collapse" : "Expand"} ${name ?? "root"}`} className="inline-flex h-6 w-5 shrink-0 items-center justify-center text-on-surface-variant">
+        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={`${open ? "Collapse" : "Expand"} ${name ?? "root"}`} className="inline-flex h-6 w-6 shrink-0 items-center justify-center text-on-surface-variant">
           <Icon name={open ? "expand_more" : "chevron_right"} size={16} />
         </button>
         <button type="button" onClick={() => ctx.onPick(p)} title={`Copy path ${p}`} className="text-left hover:underline underline-offset-2">
@@ -72,12 +72,12 @@ function Node({ name, v, path, depth }: { name: string | number | null; v: unkno
         </button>
       </div>
       {open && (
-        <ul className="ml-2.5 border-l border-line pl-1">
+        <ul className="ml-3 border-l border-line pl-1">
           {entries.slice(0, limit).map(([k, x]) => (
             <Node key={String(k)} name={k} v={x} path={[...path, k]} depth={depth + 1} />
           ))}
           {entries.length > limit && (
-            <li className="pl-5 py-1">
+            <li className="pl-6 py-1">
               <button type="button" onClick={() => setLimit((l) => l + STEP)} className="text-body-sm text-on-surface underline underline-offset-2">
                 Show {Math.min(STEP, entries.length - limit)} more of {entries.length - limit}
               </button>

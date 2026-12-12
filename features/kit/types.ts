@@ -48,10 +48,12 @@ export interface TextToolSpec {
 
 /** Form fields: the option types plus date/time pickers, a multi-line box and a colour picker. */
 export type FormField =
-  | (KitOption & { hint?: string; suffix?: string })
+  | (KitOption & { hint?: string; suffix?: string; slider?: boolean })
   | { id: string; label: string; type: "date" | "datetime" | "time"; default: string; hint?: string }
   | { id: string; label: string; type: "textarea"; default: string; placeholder?: string; rows?: number; hint?: string }
-  | { id: string; label: string; type: "color"; default: string; hint?: string };
+  | { id: string; label: string; type: "color"; default: string; hint?: string }
+  /** Any CSS colour as text (hex, rgb(), hsl(), oklch(), names), with a picker beside it. */
+  | { id: string; label: string; type: "colorText"; default: string; hint?: string };
 
 export interface FormResultRow {
   label: string;
@@ -74,6 +76,14 @@ export interface FormResult {
   error?: boolean;
   /** File offered for download. */
   download?: { filename: string; content: string; mime: string };
+  /**
+   * Live preview of generated CSS, rendered in a sandboxed iframe (no scripts, no same-origin).
+   * `bg` is the preview page background (any CSS background); `fonts` lists stylesheet URLs the
+   * preview may load (font pairing), allowed by the preview's own Content-Security-Policy.
+   */
+  preview?: { html: string; css: string; height?: number; bg?: string; fonts?: string[] };
+  /** Colour swatches (palettes, conversions); each copies its value when clicked. */
+  swatches?: { color: string; label?: string; value?: string }[];
 }
 
 /** Fields in → results out (calculators, converters, generators). */
