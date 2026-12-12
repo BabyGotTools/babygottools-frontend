@@ -18,6 +18,7 @@ const LOADERS: Partial<Record<KitCategory, () => Promise<SpecModule>>> = {
   security: () => import("./security/specs"),
   design: () => import("./design/specs"),
   business: () => import("./business/specs"),
+  social: () => import("./social/specs"),
 };
 
 /** Custom-interface tools (stopwatch, keypad calculator…), one chunk per component. */
@@ -28,6 +29,7 @@ const COMPONENT_LOADERS: Partial<Record<KitCategory, () => Promise<ComponentModu
   security: () => import("./security/components"),
   design: () => import("./design/components"),
   business: () => import("./business/components"),
+  social: () => import("./social/components"),
 };
 
 export default function KitWorkspace({ tool }: { tool: DevTool }) {

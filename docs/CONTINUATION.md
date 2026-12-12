@@ -47,6 +47,11 @@ document type is an entry in `DOC_KINDS` (`doc.ts`) plus a one-line wrapper expo
 fonts, reuse `layout.ts` (operations measured with `measure.ts`) and `pdf.ts`; **never embed fonts with pdf-lib's
 `subset: true`** (it blanks most Arimo letters); embed with `embedPrunedFont` / `embedPdfFont` from `features/pdf-tools/engines/pdfFonts.ts` instead.
 Business tools live in the Everyday registry (`data/utilityTools.ts`, kit `"business"`).
+Social (kit `"social"`) is split: text tools in `data/textTools.ts`, image tools in `data/imageTools.ts` (both
+from `data/kit/social.ts`). The canvas image editor (`features/kit/social/components/ImageMaker.tsx`) takes a
+list of preset ids from `presets.ts`; a new platform page is a preset plus a one-line wrapper. Reuse
+`draw.ts` (`readImage`, `drawCover`, `canvasBlob`, bundled fonts via FontFace) for any canvas tool, and
+`fflate`'s `zipSync` for multi-file downloads (see `ImageResizer.tsx`).
 `KitWorkspace` wraps every loaded tool in `data-tool-ready`, which the click test waits for.
 `scripts/qa/probe-playgrounds.mjs` checks the playground runtimes in a real browser.
 To add a category, add its loaders to `LOADERS` / `COMPONENT_LOADERS` in `KitWorkspace.tsx` and

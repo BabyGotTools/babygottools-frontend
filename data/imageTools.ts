@@ -13,6 +13,8 @@ import type {
   ToolFaq,
   ToolHeroChip,
 } from "./devToolTypes";
+import { expandKitTools } from "./kit/defineKitTool";
+import { kitSocialImageDefs, kitSocialTextDefs } from "./kit/social";
 
 const pulseChip = (label: string): ToolHeroChip => ({ label, style: "pulse" });
 const strongChip = (label = "100% Client-Side"): ToolHeroChip => ({ label, style: "strong" });
@@ -73,7 +75,7 @@ const rel = (slug: string, title: string, subtitle: string, icon: string, iconTo
   iconTone,
 });
 
-export const imageTools: DevTool[] = [
+const baseImageTools: DevTool[] = [
   {
     slug: "image-compressor",
     title: "Image Compressor",
@@ -417,4 +419,10 @@ export const imageTools: DevTool[] = [
       },
     ],
   },
+];
+
+/** Hand-built image tools first, then the kit Social image tools (data/kit/social.ts). */
+export const imageTools: DevTool[] = [
+  ...baseImageTools,
+  ...expandKitTools(kitSocialImageDefs, "social", "image", [...baseImageTools, ...kitSocialTextDefs]),
 ];

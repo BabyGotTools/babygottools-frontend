@@ -6,14 +6,14 @@ configured.
 
 | Field | Value |
 |---|---|
-| Last activity | 2026-12-12 (Business committed) |
-| Current category | Social (8 of 12) — not started |
-| Current tool | — (plan Social from `tool-inventory.md`, then write its plan into the progress doc) |
+| Last activity | 2026-12-12 (Social committed) |
+| Current category | Files (9 of 12) — not started |
+| Current tool | — (plan Files from `tool-inventory.md`, then write its plan into the progress doc) |
 | Current stage | RESEARCH |
-| Last completed task | Business category COMPLETE (21 tools) and committed on branch `feat/business-tools` |
+| Last completed task | Social category COMPLETE (16 tools) on branch `feat/social-tools`; PDF blank-letter fix on `feat/business-tools` |
 | Current task | Hand-over to the next session |
-| Next pending task | Social research: overlaps (many text styles already exist in Text), then batch plan |
-| Latest test results | 810/810 tests; tsc clean; production build 362 pages; 22/22 Business pages click-tested; layout audit 66/66 ok |
+| Next pending task | Files research: overlaps (batch image processing may overlap Images), then batch plan |
+| Latest test results | 849/849 tests; tsc clean; production build 378 pages; 16/16 Social pages click-tested; layout audit 48/48 ok |
 | Blocked | No |
 | Current tool complete | — |
 

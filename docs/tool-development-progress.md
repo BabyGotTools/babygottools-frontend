@@ -31,7 +31,7 @@ the final phase.
 | 5 | Security | 13 | Web Crypto API, built into browsers | text workspace, file input | PENDING |
 | 6 | Design | 33 | CSS generators with live preview; no dependencies | preview workspace | COMPLETE (29 built, 4 folded in) |
 | 7 | Business | 23 | Calculators + printable documents (`pdf-lib` installed) | calculator workspace, document builder | COMPLETE (21 built, 2 folded in) |
-| 8 | Social | 17 | Canvas image templates and text formatters | canvas workspace | PENDING |
+| 8 | Social | 17 | Canvas image templates and text formatters | canvas workspace | COMPLETE (16 built, 1 folded in) |
 | 9 | Files | 12 | File API + `fflate` (installed) | file input workspace | PENDING |
 | 10 | Images | 77 | Canvas processing; some need large models (background removal) | canvas workspace, file input | PENDING |
 | 11 | PDF | 39 | `pdf-lib` / `pdfjs-dist` installed; editors and redaction are complex | existing PDF shell | PENDING |
@@ -453,6 +453,44 @@ pages. Opt-in "Remember my details" keeps the sender profile in localStorage. Te
 
 **All 21 built; none deferred.**
 
+### 8. Social — COMPLETE
+
+17 inventory items → **16 built**, 1 near-duplicate folded in: `line-break-formatter` → `caption-formatter`
+(keeping blank lines is the main thing the caption formatter does). Overlap check: `word-counter` has no platform
+limits, `extract-hashtags` pulls hashtags out of text (the formatter makes them), `image-resizer` only scales by
+size/percent (the social resizer crops to platform sizes with safe areas), and the Text hub's bold/fancy text
+generators cover Unicode styling, so none of these duplicate. Registered as `kit: "social"`: the four text tools
+in the **Text** registry (category `"text"`), the twelve image tools in the **Image** registry (category
+`"image"`), which gains kit support through `expandKitTools`.
+
+Images: one canvas editor (`features/kit/social/components/ImageMaker.tsx`) for all ten template pages, each
+opening on its platform size with that platform's safe-area guides (drawn on the preview only, never exported).
+Background colour, gradient or photo (cover, position, darken), headline, subline and small label, bundled
+fonts (Arimo, Carlito, Tinos, Cousine), PNG or JPEG at the exact size. Sizes and safe areas live in
+`features/kit/social/presets.ts`; canvas drawing in `draw.ts`; counting, captions, hashtags and threads in
+`text.ts`. Text is fitted automatically (shrinks until it fits the safe text box) and a contrast warning
+appears below WCAG 3:1. Guide colours use theme tokens (`--c-error`, `--c-tertiary`). Tests:
+`tests/kit/social.test.ts` (34).
+
+| Tool | Slug | Status | Workspace | Notes |
+|---|---|---|---|---|
+| Caption Formatter | `caption-formatter` | COMPLETE | text | **also covers `line-break-formatter`**; keeps blank lines, tidies and moves hashtags |
+| Hashtag Formatter | `hashtag-formatter` | COMPLETE | text | words → unique #CamelCase tags |
+| Social Character Counter | `social-character-counter` | COMPLETE | component | X weighted count, graphemes, SMS segments, SEO title/description |
+| Thread Splitter | `thread-splitter` | COMPLETE | text | X / Threads / Bluesky / Mastodon limits, numbered posts |
+| Social Image Maker | `social-image-maker` | COMPLETE | component | every preset |
+| Instagram Post | `instagram-post-image` | COMPLETE | component | 1080×1080, profile-grid crop guide |
+| Instagram Story | `instagram-story-image` | COMPLETE | component | 1080×1920, top/bottom UI zones |
+| LinkedIn Banner | `linkedin-banner-image` | COMPLETE | component | 1584×396, profile photo zone |
+| LinkedIn Post | `linkedin-post-image` | COMPLETE | component | 1200×627 |
+| Open Graph Image | `og-image-maker` | COMPLETE | component | 1200×630, square-crop guide |
+| X Header | `x-header-image` | COMPLETE | component | 1500×500, avatar overlap guide |
+| X Post Image | `x-post-image` | COMPLETE | component | 1600×900 |
+| YouTube Banner | `youtube-banner-image` | COMPLETE | component | 2560×1440, TV/desktop/mobile safe areas |
+| YouTube Thumbnail | `youtube-thumbnail-image` | COMPLETE | component | 1280×720, timestamp zone |
+| Social Image Resizer | `social-image-resizer` | COMPLETE | component | crop / fit with blur or colour, several sizes, ZIP |
+| Profile Picture Maker | `profile-picture-maker` | COMPLETE | component | round or square, zoom, ring, background |
+
 ## Completed categories
 
 ### Text — COMPLETE (2026-12-11)
@@ -558,6 +596,25 @@ Verification:
 - Screenshots: invoice (desktop), expense report and freelance rate (phone, dark); fixed from them: duplicate
   "Bill to"/"From" headings in the address blocks
 - Fixed during testing: amounts typed as words ("two") were read as 0 instead of being flagged
+
+### Social — COMPLETE (2026-12-12)
+
+16 built (17 inventory pages, 1 folded in); none deferred. 4 on the Text hub, 12 on the Image hub (which now
+gets kit tools through `expandKitTools`); both hub intros mention them.
+
+Verification:
+- Unit tests: full suite **849/849** (21 files, 34 Social); `npx tsc --noEmit` clean
+- Clean production build: 378 pages; only the circular-chunk warning `main` also has
+- Routes: all 16 `/tools/<slug>`, `/text-tools` and `/image-tools` return 200; sitemap 372 URLs
+- Browser click test (production): 16/16 pages, 111 clicks, 0 errors
+- Layout audit (production, 390/768/1440): 48/48 ok after one fix (single-size heading wrapped into its size label on phones)
+- Real downloads in Edge: YouTube thumbnail PNG exactly 1280 × 720 with no guides in it; profile picture
+  800 × 800 PNG with transparency; resizer ZIP with all 5 chosen sizes as JPEG
+- Hard-coded colours: only the user's design values (quick looks, defaults); UI uses theme tokens
+- Screenshots: image maker, YouTube banner (dark), resizer and profile picture with a photo, story (phone),
+  character counter, thread splitter. Fixed from them: default blue and Sunset orange were below 3:1 with white
+  text (the contrast warning showed on load), safe-area labels covered the headline, resizer cards stretched
+  to the tallest card
 
 ## Final regression requirement (Phase 6, requested by the owner)
 

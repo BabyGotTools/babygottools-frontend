@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/text-tools" },
   openGraph: {
     title: "Text & Writing Tools — Baby Got Tools",
-    description: `${textTools.length} live text utilities — counters, case converters, diffs, dedupe, lorem ipsum, Markdown preview and invisible-character scanning — all running inside your browser.`,
+    description: `${textTools.length} live text utilities — counters, case converters, diffs, dedupe, lorem ipsum, Markdown preview, invisible-character scanning and social post formatting — all running inside your browser.`,
     type: "website",
     url: "/text-tools",
     images: [OG_IMAGE],
@@ -45,7 +45,7 @@ export default function TextToolsHubPage() {
         tools={hubCards}
         breadcrumbLabel="Text & Writing Tools"
         title="Text & Writing Tools"
-        intro="Editorial helpers that react as you type: live word and character counters, a twelve-mode case converter, a real Myers text diff, list de-duplication, lorem ipsum generation, a sanitized Markdown live preview and an invisible-Unicode detector. Nothing you paste is ever sent to a server."
+        intro="Editorial helpers that react as you type: live word and character counters, a twelve-mode case converter, a real Myers text diff, list de-duplication, lorem ipsum generation, a sanitized Markdown live preview, an invisible-Unicode detector, and social media helpers for captions, hashtags, threads and platform character limits. Nothing you paste is ever sent to a server."
         searchPlaceholder={`Search ${textTools.length} text tools — try “case”, “diff”, “counter”…`}
         searchAriaLabel="Search text tools"
         stats={[

@@ -14,11 +14,11 @@ export const metadata: Metadata = {
     absolute: `Image & Media Tools — ${imageTools.length} Free In-Browser Utilities | Baby Got Tools`,
   },
   description:
-    "Compress, resize, convert and clean images right in your browser: WebP/AVIF compression, favicon packages, base64 data URIs, palette extraction and EXIF stripping. Zero uploads.",
+    "Compress, resize, convert and clean images right in your browser, and make social media images at every platform size: WebP/AVIF compression, favicons, Instagram posts, YouTube thumbnails, profile pictures and EXIF stripping. Zero uploads.",
   alternates: { canonical: "/image-tools" },
   openGraph: {
     title: "Image & Media Tools — Baby Got Tools",
-    description: `${imageTools.length} client-side image utilities — compression, resizing, favicon generation, palette extraction and metadata stripping — running entirely inside your browser.`,
+    description: `${imageTools.length} client-side image utilities — compression, resizing, social media images, favicon generation, palette extraction and metadata stripping — running entirely inside your browser.`,
     type: "website",
     url: "/image-tools",
     images: [OG_IMAGE],
@@ -45,8 +45,8 @@ export default function ImageToolsHubPage() {
         tools={hubCards}
         breadcrumbLabel="Image & Media Tools"
         title="Image & Media Tools"
-        intro="Everything you need to make images web-ready without uploading them anywhere: compress to WebP or AVIF with real WASM codecs, resize with aspect-ratio lock, generate complete favicon packages, inline images as base64, extract color palettes, and strip GPS metadata from photos — all executed locally by your browser."
-        searchPlaceholder={`Search ${imageTools.length} image tools — try “webp”, “favicon”, “exif”…`}
+        intro="Everything you need to make images web-ready without uploading them anywhere: compress to WebP or AVIF with real WASM codecs, resize with aspect-ratio lock, generate complete favicon packages, inline images as base64, extract color palettes, strip GPS metadata from photos, and make social media posts, banners, thumbnails and profile pictures at each platform's exact size — all executed locally by your browser."
+        searchPlaceholder={`Search ${imageTools.length} image tools — try “webp”, “instagram”, “thumbnail”…`}
         searchAriaLabel="Search image tools"
         stats={[
           { label: "ACTIVE UTILITIES", value: String(imageTools.length), icon: "grid_view" },

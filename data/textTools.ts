@@ -15,6 +15,7 @@ import type {
 } from "./devToolTypes";
 import { expandKitTools } from "./kit/defineKitTool";
 import { kitTextDefs } from "./kit/text";
+import { kitSocialTextDefs } from "./kit/social";
 
 const pulseChip = (label: string): ToolHeroChip => ({ label, style: "pulse" });
 const strongChip = (label = "100% Client-Side"): ToolHeroChip => ({ label, style: "strong" });
@@ -536,4 +537,5 @@ const baseTextTools: DevTool[] = [
 export const textTools: DevTool[] = [
   ...baseTextTools,
   ...expandKitTools(kitTextDefs, "text", "text", baseTextTools),
+  ...expandKitTools(kitSocialTextDefs, "social", "text", [...baseTextTools, ...kitTextDefs]),
 ];
