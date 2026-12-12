@@ -52,6 +52,11 @@ extend `KitCategory` in `data/devToolTypes.ts`.
   (clicks every button and reports JavaScript errors). For long runs, start it in the
   background and write to a log file, so a session cut-off does not lose the results.
 
+- layout audit: `node scripts/qa/layout-audit.mjs <browser.exe> http://localhost:3200 out.json <paths…>`
+  (390/768/1440 px: sideways scroll, content off screen, overlapping text, tap targets under 24 px).
+  Required for every category from Data onwards, together with a check for hard-coded colours in new
+  components (only barcode/QR white, camera black and user-content colours are allowed).
+
 On Windows Git Bash, prefix commands that pass `/paths` with `MSYS_NO_PATHCONV=1`.
 
 **Server hygiene (learned the hard way):** stopping a background `next dev`/`next start` task
@@ -70,6 +75,27 @@ snippet file of four sections (`=====ENGINE`, `=====SPEC-IMPORT`, `=====SPEC`, `
 `tests/kit/<cat>.test.ts`. Shared spec helpers in `features/kit/text/specs.ts`:
 `extractOpts`/`extractResult` (extractors) and `styleSpec` (Unicode styles, `unicodeStyles.ts`).
 A spec can return `items` to render a per-item copy list.
+
+## Batch workflow (how the last four categories were built)
+
+1. Write several tools into one bundle file: sections `#####FILE <name>` then `=====ENGINE`, `=====SPEC-IMPORT`,
+   `=====SPEC`, `=====DEF`, `=====TEST-IMPORT`, `=====TEST` (copy any bundle-shaped block from git history,
+   e.g. `git show 8a43b61 -- features/kit/developer/specs.ts` for spec style).
+2. `python -I scripts/qa/split-bundle.py <bundle.txt>` writes one `<name>.txt` per tool next to it.
+3. Start the QA server: `NEXT_DIST_DIR=.next-qa npx next dev -p 3200` (background).
+4. `source scripts/qa/run-tools.sh; run_tools <category> <dir> <file:slug> ...` adds each tool, runs its tests
+   and clicks its page; it stops at the first failure. Fix, then re-run the same command (already-added tools
+   are re-tested, not added twice).
+5. Custom interfaces go in `features/kit/<cat>/components/*.tsx`, registered in `features/kit/<cat>/components.ts`
+   before running tests (a registry test checks every component spec has a component).
+6. New category: copy `data/kit/security.ts`, `features/kit/security/{engines,specs,components}.ts` and
+   `tests/kit/security.test.ts` as a template, add loaders in `features/kit/KitWorkspace.tsx`, and append
+   `expandKitTools(...)` in the right registry (`data/devTools.ts` for developer-hub tools).
+
+Category done = full `npx vitest run`, `npx tsc --noEmit`, clean `.next-qa` production build, click test of every
+new page on `next start`, layout audit at 3 widths, screenshot check of custom interfaces at desktop + phone +
+dark, `git checkout -- tsconfig.json next-env.d.ts`, docs updated, then commit (never commit the owner's
+`package.json` dev-port change: stage only the files you changed).
 
 ## Resume procedure
 

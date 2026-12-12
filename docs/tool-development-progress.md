@@ -302,6 +302,93 @@ Families, in build order:
 
 **Family L complete (4/4). All 72 Developer items built.** Browser probe: `scripts/qa/probe-playgrounds.mjs`.
 
+### 4. Data — COMPLETE
+
+20 items (19 missing + JSON Viewer partial). Built as `kit: "data"` with its own engine/spec chunk,
+appended to `devTools` with the new hub filter "Data & CSV" (no new header item). Statistics tools
+go beyond the Utilities Average Calculator (quartiles, outliers, skewness, working shown, percentile methods).
+
+| # | Family | Tools |
+|---|---|---|
+| A | CSV transforms | csv-delimiter-converter, csv-to-tsv, tsv-to-csv, csv-formatter, csv-validator, csv-duplicates, csv-merge-columns, csv-split-column, csv-cleaner, csv-missing |
+| B | Statistics and schema | statistics-calculator, standard-deviation, percentile-calculator, json-schema |
+| C | Interactive | csv-analyzer, csv-sort-filter, csv-chart, json-viewer, json-studio, csv-studio |
+
+| Tool | Slug | Status | Tests | Notes |
+|---|---|---|---|---|
+| CSV Delimiter Converter | `csv-delimiter-converter` | COMPLETE | CSV core (quotes, embedded breaks, BOM, detection, quoting modes) + page | fixed: own delimiter detection (papaparse guessed wrong on short input) |
+| CSV to TSV | `csv-to-tsv` | COMPLETE | flatten vs quote + page | |
+| TSV to CSV | `tsv-to-csv` | COMPLETE | literal quotes, optional quoted TSV + page | |
+| CSV Formatter | `csv-formatter` | COMPLETE | trim/empty/pad changes, CRLF, aligned view + page | |
+| CSV Validator | `csv-validator` | COMPLETE | empty/duplicate headers, ragged rows, unclosed quotes, BOM, mixed EOL + page | |
+| Duplicate Row Finder | `csv-duplicates` | COMPLETE | whole row / chosen columns, case and spaces, groups + page | |
+| Column Merger | `csv-merge-columns` | COMPLETE | in place or appended, blanks skipped + page | |
+| Column Splitter | `csv-split-column` | COMPLETE | max parts, names, padding, keep original + page | |
+| CSV Cleaner | `csv-cleaner` | COMPLETE | 9 steps with change summary + page | test fixed: expected count |
+| Missing Value Analyzer | `csv-missing` | COMPLETE | per-column counts, placeholder tokens, complete rows + page | |
+
+**Family A complete (10/10).**
+| Statistics Calculator | `statistics-calculator` | COMPLETE | Tukey outliers, sample skew/kurtosis, t-based 95% CI, box plot SVG + page + screenshot | fixed: shorter number display, outliers labelled |
+| Standard Deviation Calculator | `standard-deviation` | COMPLETE | sample vs population, working table and steps + page | |
+| Percentile Calculator | `percentile-calculator` | COMPLETE | Excel INC/EXC + nearest rank vs known values, percentile rank + page | |
+| JSON Schema Generator | `json-schema` | COMPLETE | types, formats, merge of examples, required, anyOf, drafts + page | |
+
+**Family B complete (4/4).**
+| CSV Analyzer | `csv-analyzer` | COMPLETE | type detection, profiles, histograms + page | component |
+| Sort & Filter Data | `csv-sort-filter` | COMPLETE | natural/numeric sort with empties last, 8 filter conditions, search + page | |
+| CSV Charts | `csv-chart` | COMPLETE | bar/line/histogram/scatter/pie data, "Other" folding, nice ticks + page + desktop, phone and dark screenshots | dataviz skill: validated palette (light+dark vs our surfaces), legend for 2+ series, tooltips, data table, SVG/PNG; fixed: chart now drawn at container width (labels were 5 px on phones), better default grouping |
+| JSON Viewer | `json-viewer` | COMPLETE | paths, stats, search, parse-error location + page + screenshot | upgrades partial coverage; collapsible tree, 100-item paging |
+| JSON Studio | `json-studio` | COMPLETE | YAML and CSV writers + page | format/sort/minify, tree, convert |
+| CSV Studio | `csv-studio` | COMPLETE | page + phone screenshot | table/profile/clean/chart/export on shared data; export CSV, TSV, JSON, Markdown |
+
+**Family C complete (6/6). All 20 Data items built.**
+
+### 5. Security — COMPLETE
+
+14 inventory items: 11 built as `kit: "security"` (hub filter "Security & Tokens"), 3 already covered
+and **not duplicated**: `file-hash` → Hash Generator (file mode + checksum compare), `random-hex` and
+`random-base64` → Token Generator (hex / Base64URL secrets). EXIF Viewer upgrades the partial
+coverage from `exif-stripper`. A site-wide test (`tests/kit/no-duplicates.test.ts`) fails on any repeated
+slug or title; a similar-title scan found only intentional pairs plus two pre-existing ones (see Known issues).
+
+| Tool | Slug | Status | Tests | Notes |
+|---|---|---|---|---|
+| 2FA Code Generator (TOTP) | `totp-generator` | COMPLETE | RFC 6238 vectors (SHA-1/256/512), RFC 4226, otpauth parse/build + page | component: live code, next code, setup QR |
+| Encrypt File | `encrypt-file` | COMPLETE | round trip incl. name, wrong password, tamper detection + page | AES-256-GCM, PBKDF2-SHA256 600k (stored in header) |
+| Decrypt File | `decrypt-file` | COMPLETE | (shared engine) + page | |
+| PIN Generator | `pin-generator` | COMPLETE | weak-PIN rules, length clamps + page | |
+| Random String Generator | `random-string` | COMPLETE | sets, look-alikes, entropy, unbiased sampling + page | |
+| Text Redactor | `text-redactor` | COMPLETE | email/phone/Luhn cards/IBAN/IP/SSN/links/custom + page | fixed: phone before a full stop, emails inside links |
+| Passphrase Generator | `passphrase-generator` | COMPLETE | word list, shape, entropy, crack time + page | own ~1,000-word list |
+| Key Pair Generator | `key-pair-generator` | COMPLETE | OpenSSH blobs/fingerprints for 4 algorithms + page | PEM, JWK, OpenSSH |
+| RSA Key Generator | `rsa-key-generator` | COMPLETE | PKCS#8→PKCS#1, SPKI→PKCS#1 + page | |
+| SSH Key Generator | `ssh-key-generator` | COMPLETE | openssh-key-v1 structure + page + **verified with real ssh-keygen** (Ed25519, ECDSA, RSA: public key and fingerprint match) | |
+| EXIF Viewer | `exif-viewer` | COMPLETE | DMS, exposure and value formatting + page | exifr; GPS card; map link opens only on click |
+
+### 6. Design — NOT STARTED (planned)
+
+33 inventory items → **28 to build**; 5 JellyKit pages are near-duplicates and must NOT become separate
+tools on our site (owner's rule: no tool twice):
+- `responsive-font-calculator` → fold into `clamp-generator` (add a font-size preset)
+- `pattern-generator` + `css-pattern-generator` → build once as `css-pattern-generator`
+- `noise-texture-generator` → fold into `css-noise-generator` (offer CSS and PNG output)
+- `svg-tools` (viewer) + `svg-inspector` → build once as `svg-inspector`
+Existing tools that are related but different (keep both): `color-palette-extractor` (from a photo) vs
+`palette-generator` (harmonies); `random-color` vs `color-tools` (picker/converter).
+
+Suggested approach: add a `preview?: { html: string; css: string; height?: number }` field to `FormResult`,
+rendered by `FormWorkspace` in a sandboxed iframe (`sandbox=""`, no scripts) next to the `code` block, so most
+CSS generators (shadow, border radius, gradient, glassmorphism, neumorphism, neo-brutalism, buttons, blobs,
+patterns, text shadow) can be form specs. Build a shared colour engine first (parse any CSS colour; hex/rgb/
+hsl/hsv/oklch/cmyk; WCAG contrast; colour-blindness matrices). Components only where needed (colour picker,
+colour-blindness simulator for images, font preview with local files, SVG to PNG, SVG inspector, noise PNG).
+
+Batches: (1) units & type: px-to-rem, spacing-calculator, viewport-calculator, clamp-generator, type-scale,
+golden-ratio, grid-calculator; (2) colour: color-tools, contrast-checker, palette-generator,
+color-blindness-simulator; (3) CSS effects with preview; (4) backgrounds: gradient, mesh gradient, patterns,
+noise, blob, background-generator; (5) fonts: font-pairing, font-inspector; (6) SVG: svg-optimizer,
+svg-inspector, svg-to-png.
+
 ## Completed categories
 
 ### Text — COMPLETE (2026-12-11)
@@ -353,6 +440,24 @@ Category verification:
 - Responsive: 390 px checked on subnet calculator, HTTP client, JS playground, chmod, headers reference
 - Fixed during verification: HTTP client showed a "GET has no body" note on first load
 
+### Data and Security — COMPLETE (2026-12-12)
+
+Data: 20/20 built. Security: 11 built + 3 covered by existing tools (not duplicated).
+
+Verification:
+- Unit tests: full suite **679/679** (17 files); `npx tsc --noEmit` clean
+- Clean production build: 312 pages, shared JS 105 kB
+- Browser click test (production): 32/32 pages (developer hub + every Data and Security tool), 0 errors
+- SSH keys verified with the real `ssh-keygen` (Ed25519, ECDSA P-256, RSA 2048)
+- Layout audit (390/768/1440, dev server) over every kit page built before Data family C:
+  604 checks ok. Flags reviewed, none real: QR scanner's visually hidden file input (audit now skips
+  1×1 inputs), JWT token's wrapped inline spans (bounding boxes of wrapped inline text), and 3 pages the
+  dev server was slow to compile (they pass in production). Data family C and Security pages were checked by
+  screenshot (desktop, phone, dark) but **not yet by the layout audit** — run it on them (see CONTINUATION).
+- Fixed from screenshots: number display (4 decimals), box plot outlier labels, chart drawn at container
+  width (was 5 px labels on phones), JSON tree alignment, chart default grouping, two tap targets in the
+  shared shell (hub breadcrumb, home "Try it").
+
 ## Final regression requirement (Phase 6, requested by the owner)
 
 When every category is complete, run regression tests on **every tool on the site** (original 78 and all new ones): full `npx vitest run`, `npx tsc --noEmit`, a clean production build, a 200 check on every route, and `scripts/qa/click-test.mjs` on every tool page. Record the per-tool result here before the project is called done.
@@ -364,5 +469,9 @@ When every category is complete, run regression tests on **every tool on the sit
 | LaTeX Editor (`latex-editor`) | Text | Real compilation needs a WebAssembly TeX engine plus on-demand TeX Live packages (hundreds of MB) served from a package mirror. Needs a hosting decision (e.g. Cloudflare R2, given the 25 MiB asset limit) and a privacy decision about third-party package servers. |
 
 ## Known issues
+
+- Two near-duplicate pairs existed before this work (initial commit): `sql-query-formatter` vs `sql-formatter`,
+  and `css-beautifier` (Beautifier & Minifier) vs `css-minifier`. Left in place pending the owner's decision,
+  since removing a page drops its URL.
 
 - Port 3000 on the developer machine was serving a partly overwritten `.next` build (404/500). Fix: stop the server, delete `.next`, `npm run build`, `npm start` (or use `npm run dev`). Not a code defect: every route returns 200 on a clean build.

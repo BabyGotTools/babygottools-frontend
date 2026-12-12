@@ -94,7 +94,7 @@ export default function DeveloperToolsHubClient({
       <div className="w-full max-w-7xl mx-auto px-gutter-desktop py-space-md relative">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 mb-space-lg">
-          <Link href="/" className="text-label-mono-md font-label-mono-md text-outline hover:text-on-surface transition-colors">
+          <Link href="/" className="inline-flex items-center min-h-[32px] text-label-mono-md font-label-mono-md text-outline hover:text-on-surface transition-colors">
             Home
           </Link>
           <Icon name="chevron_right" size={14} className="text-outline-variant" />

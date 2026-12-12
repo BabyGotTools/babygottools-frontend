@@ -8,6 +8,8 @@
 
 import { expandKitTools } from "./kit/defineKitTool";
 import { kitDeveloperDefs } from "./kit/developer";
+import { kitDataDefs } from "./kit/data";
+import { kitSecurityDefs } from "./kit/security";
 import type {
   AccentTone,
   DevTool,
@@ -2223,6 +2225,7 @@ export const categoryLabels: Record<DevToolCategory, string> = {
   generators: "Generators & IDs",
   security: "Security & Tokens",
   parsers: "Parsers & Inspectors",
+  data: "Data & CSV",
 };
 
 export const categoryMeta: { key: DevToolCategory | "all"; label: string }[] = [
@@ -2232,12 +2235,15 @@ export const categoryMeta: { key: DevToolCategory | "all"; label: string }[] = [
   { key: "generators", label: "Generators & IDs" },
   { key: "security", label: "Security & Tokens" },
   { key: "parsers", label: "Parsers & Inspectors" },
+  { key: "data", label: "Data & CSV" },
 ];
 
 /** Base tools plus the kit Developer tools (data/kit/developer.ts). */
 export const devTools: DevTool[] = [
   ...baseDevTools,
   ...expandKitTools(kitDeveloperDefs, "developer", "encoders", baseDevTools),
+  ...expandKitTools(kitDataDefs, "data", "data", baseDevTools),
+  ...expandKitTools(kitSecurityDefs, "security", "security", baseDevTools),
 ];
 
 export const devToolCount = devTools.length;
