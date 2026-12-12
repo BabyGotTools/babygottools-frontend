@@ -33,7 +33,7 @@ the final phase.
 | 7 | Business | 23 | Calculators + printable documents (`pdf-lib` installed) | calculator workspace, document builder | COMPLETE (21 built, 2 folded in) |
 | 8 | Social | 17 | Canvas image templates and text formatters | canvas workspace | COMPLETE (16 built, 1 folded in) |
 | 9 | Files | 12 | File API + `fflate` (installed) | file input workspace | COMPLETE (9 built, 3 folded in) |
-| 10 | Images | 77 | Canvas processing; some need large models (background removal) | canvas workspace, file input | PENDING |
+| 10 | Images | 77 | Canvas processing; some need large models (background removal) | canvas workspace, file input | COMPLETE (64 built, 15 folded in) |
 | 11 | PDF | 39 | `pdf-lib` / `pdfjs-dist` installed; editors and redaction are complex | existing PDF shell | PENDING |
 | 12 | Media | 40 | Web Audio and MediaRecorder; video re-encoding needs ffmpeg.wasm (~30 MB) | file input, audio graph | PENDING |
 
@@ -514,6 +514,34 @@ image processor on the **Image** hub. Everything runs on the File API; `fflate` 
 | Hex Viewer | `hex-viewer` | COMPLETE | component | virtual scrolling, go to offset, search, data inspector |
 | Batch Image Processor | `batch-images` | COMPLETE | component | resize, convert, compress many images to a ZIP (Image hub) |
 
+### 10. Images — COMPLETE
+
+86 inventory items: 9 already covered or partial before this work, 77 missing → **64 built**, 15 folded into
+existing tools. The owner chose (2026-12-12) to give every preset of a shared tool its own page, as the Social
+image makers did: format pairs, single effects and window/device frames each get a page that opens the shared
+tool with that preset chosen and only its controls shown.
+
+Folded in, not built: `batch-compress`, `batch-convert`, `batch-resize` → `batch-images`; `image-optimizer` →
+`image-compressor` (already encodes WebP/AVIF); `circle-crop` → `profile-picture-maker`; `image-color-blindness` →
+`color-blindness-simulator` (has an image tab); `image-to-ico` → `favicon-generator` (builds a multi-size .ico);
+`remove-white-background` → `remove-background` (white is one of its colours); `image-pixelate` → `image-redact`
+(pixelate is one of its methods); `screenshot-stitch-horizontal`, `screenshot-stitch-vertical` → `image-combine`;
+`batch-crop`, `batch-rotate` → `image-transform` (one image or hundreds); `image-flip` → `image-rotate`;
+`image-metadata` → `exif-viewer` (Security hub; already reads EXIF, GPS, IPTC and XMP).
+
+All on the **Image** hub, kit `"images"`. Shared engines in `features/kit/images/` (pixel effects, geometry, colour
+keying, GIF via `gifenc`); AVIF/WebP encoding reuses `features/image-tools/engines/imageEngine.ts`.
+
+| Batch | Tools |
+|---|---|
+| A. Converters (11) | `image-convert` + presets `png-to-jpg`, `jpg-to-png`, `png-to-webp`, `jpg-to-webp`, `webp-to-jpg`, `webp-to-png`, `avif-to-jpg`, `avif-to-png`, `gif-to-png`, `bmp-to-png` |
+| B. Effects (21) | `image-effects` + presets `grayscale-image`, `sepia-filter`, `invert-image`, `threshold-image`, `posterize-image`, `solarize-image`, `gamma-correction`, `hue-shift`, `colorize-image`, `duotone-generator`, `blur-image`, `sharpen-image`, `edge-detection`, `emboss-image`, `film-grain`, `vignette-effect`, `halftone-generator`, `pixel-art-maker`, `photo-to-sketch`; and `image-filters` (film looks) |
+| C. Geometry (9) | `image-crop`, `image-transform`, `image-rotate`, `rounded-corners`, `image-border`, `image-split`, `image-combine`, `contact-sheet`, `sprite-sheet-generator` |
+| D. Text and covering (5) | `add-text-to-image`, `add-caption`, `meme-generator`, `image-watermark`, `image-redact` |
+| E. Screenshots (6) | `screenshot-studio` + presets `browser-mockup`, `macos-window-frame`, `windows-window-frame`, `phone-mockup`, `laptop-mockup` |
+| F. Backgrounds (3) | `remove-background`, `green-screen-remover`, `signature-extractor` |
+| G. Other (9) | `gif-maker`, `image-compare`, `image-dimensions`, `image-to-ascii`, `image-viewer`, `placeholder-image`, `text-favicon`, `app-icon-generator`, `photo-editor` |
+
 ## Completed categories
 
 ### Text — COMPLETE (2026-12-11)
@@ -663,6 +691,37 @@ Verification:
 - Screenshots: ZIP Extractor (desktop, phone dark), File Inspector (dark, extension-mismatch alert), Hex Viewer,
   Batch Rename (phone), Batch Image Processor. Fixed from them: ZIP folder count was 0 for archives without
   folder entries (now derived from paths), "1 path try" grammar
+
+### Images — COMPLETE (2026-12-12)
+
+64 built (86 inventory pages: 9 covered before, 15 folded in); none deferred. All on the Image hub (kit
+`"images"`, `data/kit/images.ts`). Preset pages (10 format pairs, 19 single effects, 5 frames) open a shared
+tool with that preset chosen, as the owner asked. Engines in `features/kit/images/`: `effects.ts` (pixel
+effects and adjustments), `registry.ts` (effect parameters, film looks), `geometry.ts` (ratios, crop, split,
+combine, contact sheet, sprite packing), `transform.ts`, `textdraw.ts`, `frames.ts` (window and device
+frames), `keying.ts` (solid-colour removal, chroma key, Otsu ink extraction), `ascii.ts`, `gif.ts` (with
+`gifenc`, MIT, new dependency), `compare.ts`, `dims.ts`, `placeholder.ts`, `appicons.ts`. Shared UI in
+`components/shared.tsx` (`useSingleImage`, `ImageDrop`, `PxView`, `ExportBar` with PNG/JPG/WebP/AVIF) and
+`components/ImageList.tsx` (ordered multi-image list). Every tool previews on a copy at most 1100 px long and
+applies the edit to the full image on download.
+
+The Image hub now has 85 tools with search but no filter tabs, like the Text and Utilities hubs. Tabs would need
+a sub-category field on hub cards (the `category` field also drives the JSON-LD type); left as a possible
+follow-up.
+
+Verification:
+- Unit tests: full suite **932/932** (24 files; 45 Images); `npx tsc --noEmit` clean
+- Clean production build: 449 prerendered routes (435 tool pages); only the circular-chunk warning `main` also has
+- Routes: all 64 `/tools/<slug>` and `/image-tools` return 200; sitemap has 436 `/tools/` URLs
+- Browser click test (production): 65/65 pages (hub + 64), 0 errors
+- Layout audit (production, 390/768/1440): 195/195 ok
+- Real downloads in Edge: GIF Maker (480 × 320, 5 frames at 500 ms, loops forever); App Icon Generator ZIP
+  (40 files, every `Contents.json` entry present, iOS icons opaque, Android foreground transparent); Text Favicon
+  package (`.ico` with 16/32/48 px, every PNG, manifest); PNG to JPG and Photo Editor and Grayscale kept the full
+  2400 × 1200
+- Screenshots: every tool with a sample loaded at desktop, phone and dark. Fixed from them (earlier batches):
+  crop dimming overlay escaping its box, frame shadow holes, Otsu picking the edge of a flat optimum; (batch G)
+  the print-resolution menu cutting off its label, the viewer growing past 760 px on tall screens
 
 ## Final regression requirement (Phase 6, requested by the owner)
 

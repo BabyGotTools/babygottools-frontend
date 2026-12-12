@@ -6,14 +6,14 @@ configured.
 
 | Field | Value |
 |---|---|
-| Last activity | 2026-12-12 (Files committed) |
-| Current category | Images (10 of 12) — not started |
-| Current tool | — (plan Images from `tool-inventory.md`, then write its plan into the progress doc) |
+| Last activity | 2026-12-12 (Images committed) |
+| Current category | PDF (11 of 12) — not started |
+| Current tool | — (plan PDF from `tool-inventory.md`, then write its plan into the progress doc) |
 | Current stage | RESEARCH |
-| Last completed task | Files category COMPLETE (9 tools) on branch `feat/files-tools`; related links across hubs fixed |
+| Last completed task | Images category COMPLETE (64 tools, 15 folded in) on branch `feat/images-tools` |
 | Current task | Hand-over to the next session |
-| Next pending task | Images research: batch-compress/convert/resize are covered by `batch-images`; check every item for overlaps |
-| Latest test results | 887/887 tests; tsc clean; production build 387 pages; 9/9 Files pages click-tested; layout audit 27/27 ok |
+| Next pending task | PDF research: check every item against the existing PDF tools (`/tools/pdf` and `data/pdfTools.ts`) first |
+| Latest test results | 932/932 tests; tsc clean; production build 449 routes; 65/65 Image pages click-tested; layout audit 195/195 ok |
 | Blocked | No |
 | Current tool complete | — |
 

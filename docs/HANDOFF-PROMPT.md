@@ -12,7 +12,7 @@ following the site's existing design (the redesigned home page theme: same shell
 ## Read these first, in this order (they are the source of truth, not your memory)
 
 1. `docs/CONTINUATION.md`: how tools are built (the "kit" layer), the batch workflow, QA scripts and rules.
-2. `docs/tool-development-progress.md`: category plan, per-tool status, the Files record (the latest category), known issues.
+2. `docs/tool-development-progress.md`: category plan, per-tool status, the Images record (the latest category), known issues.
 3. `docs/heartbeat.md`: last known state.
 4. `docs/tool-inventory.md`: all 549 JellyKit tools and whether we cover them.
 Then run `git log --oneline -8` and `git status`.
@@ -20,13 +20,13 @@ Then run `git log --oneline -8` and `git status`.
 ## Where things stand
 
 - Done and committed: Text (37), Utilities (78), Developer (72), Data (20), Security (11 + 3 covered by
-  existing tools), Design (29; 4 near-duplicate pages folded in), Business (21; 2 folded in), Social (16; 1 folded in), Files (9; 3 folded in).
-  887 unit tests pass; production build passes (387 pages). 371 tools on the site.
-- **Next: category 10, Images** (86 inventory items in `tool-inventory.md`). Check every item against existing
-  tools first: Batch Compressor, Batch Converter and Batch Resize are covered by `batch-images` (Files), and the
-  Image hub already has a resizer, compressor, EXIF stripper and the Social image makers. Write an Images plan
-  into the progress doc (builds, folds, batches), then build.
-- Then, in order: PDF, Media. After all categories: a full regression test of
+  existing tools), Design (29; 4 near-duplicate pages folded in), Business (21; 2 folded in), Social (16; 1 folded in), Files (9; 3 folded in),
+  Images (64; 15 folded in, including one page per converter, effect and frame preset as the owner asked).
+  932 unit tests pass; production build passes (449 routes). 435 tools on the site.
+- **Next: category 11, PDF** (see the PDF section of `tool-inventory.md`). The site already has a large PDF
+  workspace (`/tools/pdf`, `data/pdfTools.ts`, `features/pdf-tools/`): check every item against it first and
+  fold near-duplicates in. Write a PDF plan into the progress doc (builds, folds, batches), then build.
+- Then: Media. After all categories: a full regression test of
   every tool (see "Final regression requirement" in the progress doc), and revisit the deferred LaTeX Editor.
 
 ## How to work (rules the owner set)
@@ -61,4 +61,4 @@ Then run `git log --oneline -8` and `git status`.
 Two near-duplicate pairs existed before this work: `sql-query-formatter` vs `sql-formatter`, and
 `css-beautifier` vs `css-minifier`. Removing either drops a live URL, so they were left in place.
 
-Start by reading the docs, then research Images and write its plan into the progress doc before building.
+Start by reading the docs, then research PDF and write its plan into the progress doc before building.

@@ -56,6 +56,13 @@ Files (kit `"files"`): eight tools in `data/utilityTools.ts`, `batch-images` in 
 `data/kit/files.ts`). For any tool that takes files or folders, reuse `FilesDrop` from
 `features/kit/files/components/pick.tsx` (folder buttons and drag-drop of folders included); ZIP listing,
 signature detection and byte helpers are in `features/kit/files/`.
+Images (kit `"images"`, `data/kit/images.ts` → `data/imageTools.ts`): every tool is a component listed in
+`features/kit/images/slugs.ts` (slug → export name) and loaded by `components.ts`. Preset pages are one-line
+wrappers around a shared editor (`ImageConverter`, `EffectsEditor`, `ScreenshotStudio`). For any image tool,
+reuse `components/shared.tsx`: `useSingleImage` (full image + preview copy ≤ 1100 px), `ImageDrop` (with a
+sample image), `PxView`/`CanvasView` (checkerboard behind transparency), `ExportBar` (PNG/JPG/WebP/AVIF via the
+existing WASM encoders), and `ImageList.tsx` for several images in order. Pixel work uses the `Px` type from
+`effects.ts`; keep it pure so it can be unit-tested. GIFs: `gifenc` (types in `features/kit/images/gifenc.d.ts`).
 Related tools may point to any hub: `expandKitTools` keeps `relatedSlugs`, resolved on the tool page by
 `resolveRelated` (`data/related.ts`); `tests/kit/related.test.ts` fails on a dead slug.
 `KitWorkspace` wraps every loaded tool in `data-tool-ready`, which the click test waits for.

@@ -14,11 +14,11 @@ export const metadata: Metadata = {
     absolute: `Image & Media Tools — ${imageTools.length} Free In-Browser Utilities | Baby Got Tools`,
   },
   description:
-    "Compress, resize, convert and clean images right in your browser, and make social media images at every platform size: WebP/AVIF compression, favicons, Instagram posts, YouTube thumbnails, profile pictures and EXIF stripping. Zero uploads.",
+    "Edit, convert and create images right in your browser: PNG to JPG and WebP converters, compression, crop and resize, filters and effects, text and watermarks, GIF maker, screenshot mockups, background removal, favicons, app icons and social media images. Zero uploads.",
   alternates: { canonical: "/image-tools" },
   openGraph: {
     title: "Image & Media Tools — Baby Got Tools",
-    description: `${imageTools.length} client-side image utilities — compression, resizing, social media images, favicon generation, palette extraction and metadata stripping — running entirely inside your browser.`,
+    description: `${imageTools.length} client-side image tools — converters, compression, editing, effects, GIFs, mockups, icons and social media images — running entirely inside your browser.`,
     type: "website",
     url: "/image-tools",
     images: [OG_IMAGE],
@@ -45,8 +45,8 @@ export default function ImageToolsHubPage() {
         tools={hubCards}
         breadcrumbLabel="Image & Media Tools"
         title="Image & Media Tools"
-        intro="Everything you need to make images web-ready without uploading them anywhere: compress to WebP or AVIF with real WASM codecs, resize with aspect-ratio lock, generate complete favicon packages, inline images as base64, extract color palettes, strip GPS metadata from photos, and make social media posts, banners, thumbnails and profile pictures at each platform's exact size — all executed locally by your browser."
-        searchPlaceholder={`Search ${imageTools.length} image tools — try “webp”, “instagram”, “thumbnail”…`}
+        intro="Everything for images, without uploading them anywhere: convert between PNG, JPG, WebP and AVIF, compress and resize, crop, rotate and edit photos, add filters, text, captions and watermarks, make GIFs, screenshot mockups, favicons and app icons, remove plain backgrounds, and make social media images at each platform's exact size — all done by your browser on your device."
+        searchPlaceholder={`Search ${imageTools.length} image tools — try “png to jpg”, “gif”, “watermark”…`}
         searchAriaLabel="Search image tools"
         stats={[
           { label: "ACTIVE UTILITIES", value: String(imageTools.length), icon: "grid_view" },

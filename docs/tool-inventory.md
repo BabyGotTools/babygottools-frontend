@@ -513,7 +513,7 @@ A tool's category is JellyKit's primary category for it; some JellyKit tools are
 | Color Extractor | `color-extractor` | Pull the dominant colors out of an image (also in design) | COVERED | `color-palette-extractor` |  |
 | Favicon Generator | `favicon-generator` | favicon.ico, PNG favicons, Apple touch and PWA icons from a logo or letter (also in design, developer) | COVERED | `favicon-generator` |  |
 | Image Compressor | `image-compress` | Make images smaller with a live quality preview | COVERED | `image-compressor` |  |
-| Image Metadata | `image-metadata` | Inspect EXIF, camera, GPS and dimensions (also in security) | PARTIAL | `exif-stripper` | shows a summary, no full viewer |
+| Image Metadata | `image-metadata` | Inspect EXIF, camera, GPS and dimensions (also in security) | COVERED | `exif-viewer` | Security hub viewer reads EXIF, GPS, IPTC, XMP |
 | Image Optimizer | `image-optimizer` | One-click WebP optimization for the web | PARTIAL | `image-compressor` | no one-click WebP preset |
 | Image Resizer | `image-resize` | Resize by pixels or percentage with aspect lock | COVERED | `image-resizer` |  |
 | Image to Base64 | `image-to-base64` | Encode an image as a Base64 data URI for HTML or CSS (also in developer) | COVERED | `image-to-data-uri` |  |
